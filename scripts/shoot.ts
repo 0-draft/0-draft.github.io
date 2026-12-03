@@ -1,4 +1,4 @@
-// Takes the screenshot each live site's card shows in the index, into src/assets/shots/<repo>.png.
+// Takes the screenshot each live site shows in the index, into src/assets/shots/<repo>.png.
 // By default only repos without one are shot, so existing shots don't churn week to week;
 // pass --all to retake every one after the sites themselves have changed.
 import { access } from "node:fs/promises";

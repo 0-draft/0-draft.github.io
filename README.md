@@ -1,16 +1,16 @@
 # 0-draft.github.io
 
-<img alt="The 0-draft index" src="public/og.jpg">
+<img alt="The 0-draft seal, typeset from the names of its projects" src="public/og.jpg">
 
-Everything public in the [0-draft](https://github.com/0-draft) org, as one index: <https://0-draft.github.io/>.
+Everything public in the [0-draft](https://github.com/0-draft) org, on one page: <https://0-draft.github.io/>.
 
-A catalog row per project up top, then a section per group with a screenshot card for each. Press Preview and a project site opens in a frame over the page. The blackjack and baccarat tables are read live from the [casino](https://github.com/0-draft/casino) README, so you can place a bet from here. Light and dark follow the system, and the whole page works without JavaScript.
+The seal at the top is typeset from the names of the projects below; run the pointer or a finger through it and it redrafts itself. Each project is one row, its name set large; point at it and its screenshot comes along, press Preview and the site opens in a frame over the page. The blackjack and baccarat tables are read live from the [casino](https://github.com/0-draft/casino) README, so you can place a bet from here. Without JavaScript the plain seal and every project are still there.
 
 ## How it works
 
 - `scripts/sync.ts` pulls the org's public repos (archived repos, forks, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out), the live region of each README game, and the latest dev.to articles into `src/data/`. A source that fails keeps its previous file.
 - `src/data/groups.ts` decides which section a repo is in and what kind of thing it is. A new repo that isn't filed there shows up in a "New" section on the next build.
-- `src/lib/projects.ts` turns the groups into sections. `src/scripts/site.ts` adds the Preview dialog and the switch and fold for the README tables. It has no dependencies.
+- `src/lib/projects.ts` turns the groups into sections. `src/scripts/glyphs.ts` typesets the seal on a canvas. `src/scripts/site.ts` adds the Preview dialog, the screenshot that follows the pointer, the redrafting names, and the switch and fold for the README tables. Neither has dependencies.
 - `src/assets/shots/` holds a screenshot per project, named after the repo. `scripts/shoot.ts` takes the missing ones; `--all` retakes every one.
 
 ## CI

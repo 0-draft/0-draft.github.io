@@ -1,25 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { groups, kinds } from "../data/groups.ts";
 import repos from "../data/repos.json";
-import { ago, framable, host, kind, type Repo, sectionNo, sections, site } from "./projects.ts";
-
-const DAY = 86_400_000;
-const now = Date.parse("2026-10-24T00:00:00Z");
-const before = (days: number) => new Date(now - days * DAY).toISOString();
-
-describe("ago", () => {
-  it.each([
-    [0, "today"],
-    [1, "yesterday"],
-    [5, "5 days ago"],
-    [31, "a month ago"],
-    [95, "3 months ago"],
-    [400, "a year ago"],
-    [800, "2 years ago"],
-  ])("%i days → %s", (days, text) => {
-    expect(ago(before(days), now)).toBe(text);
-  });
-});
+import { framable, kind, type Repo, sections, site } from "./projects.ts";
 
 describe("framable", () => {
   const repo = (homepage: string | null) => ({ ...repos[0], homepage }) as Repo;
@@ -45,10 +27,6 @@ describe("site", () => {
     expect(site(repo(null))).toBeNull();
     expect(site(repo("https://0-draft.github.io/goi/"))).toBe("https://0-draft.github.io/goi/");
   });
-
-  it("prints the host without scheme or trailing slash", () => {
-    expect(host("https://0-draft.github.io/goi/")).toBe("0-draft.github.io/goi");
-  });
 });
 
 describe("sections", () => {
@@ -66,11 +44,6 @@ describe("sections", () => {
       expect(section?.repos.map((r) => r.name) ?? []).toEqual(synced);
     }
   });
-
-  it("numbers sections with two digits", () => {
-    expect(sectionNo(0)).toBe("01");
-    expect(sectionNo(11)).toBe("12");
-  });
 });
 
 describe("kind", () => {
@@ -78,5 +51,13 @@ describe("kind", () => {
     for (const name of groups.flatMap((g) => g.repos)) expect(kinds[name], name).toBeDefined();
     expect(kind({ ...repos[0], name: "zz-new", homepage: null } as Repo)).toBe("Repo");
     expect(kind({ ...repos[0], name: "zz-new", homepage: "https://0-draft.github.io/zz/" } as Repo)).toBe("Site");
+  });
+});
+
+describe("ids on the page", () => {
+  it("never give a repo the same id as a section or one of the page's own anchors", () => {
+    const own = ["work", "hero-title", "preview-title"];
+    const taken = new Set([...own, ...sections().flatMap((s) => [s.id, `${s.id}-title`])]);
+    for (const r of repos) expect(taken.has(r.name), r.name).toBe(false);
   });
 });

@@ -24,20 +24,6 @@ export function sections(): Section[] {
   return out.filter((s) => s.repos.length > 0);
 }
 
-// Section numbers in the index: 01, 02, ...
-export const sectionNo = (i: number) => String(i + 1).padStart(2, "0");
-
-export function ago(iso: string, now = Date.now()): string {
-  const days = Math.floor((now - Date.parse(iso)) / 86_400_000);
-  if (days < 1) return "today";
-  if (days === 1) return "yesterday";
-  if (days < 30) return `${days} days ago`;
-  const months = Math.floor(days / 30);
-  if (months < 12) return months === 1 ? "a month ago" : `${months} months ago`;
-  const years = Math.floor(months / 12);
-  return years === 1 ? "a year ago" : `${years} years ago`;
-}
-
 // Sites under the same Pages origin can be previewed in a frame; anything else is a normal link.
 export function framable(r: Repo): string | null {
   return r.homepage?.startsWith("https://0-draft.github.io/") ? r.homepage : null;
@@ -48,8 +34,6 @@ export function site(r: Repo): string | null {
   return r.homepage && !r.homepage.startsWith(r.url) ? r.homepage : null;
 }
 
-export const host = (url: string) => url.replace(/^https:\/\//, "").replace(/\/$/, "");
-
 export function kind(r: Repo): string {
-  return kinds[r.name] ?? (framable(r) ? "Site" : "Repo");
+  return kinds[r.name] ?? (site(r) ? "Site" : "Repo");
 }

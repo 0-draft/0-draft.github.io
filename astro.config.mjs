@@ -6,26 +6,21 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Inter",
+      name: "Archivo",
       cssVariable: "--font-sans",
-      weights: [400, 500, 600],
+      weights: ["100 900"],
+      styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Source Serif 4",
-      cssVariable: "--font-display",
-      weights: [400],
-      styles: ["normal", "italic"],
-      subsets: ["latin"],
-      fallbacks: ["Georgia", "serif"],
+      // The width axis: project names are set condensed, text at normal width.
+      options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
     },
     {
       provider: fontProviders.google(),
       name: "JetBrains Mono",
       cssVariable: "--font-mono",
-      weights: [400],
+      weights: [500],
+      styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["ui-monospace", "monospace"],
     },

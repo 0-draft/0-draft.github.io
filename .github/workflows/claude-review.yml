@@ -66,10 +66,12 @@ jobs:
             PR: ${{ github.event.pull_request.number }}
 
             This is https://0-draft.github.io/, a static Astro 7 site that indexes the 0-draft
-            org's public repos: a catalog of rows, then a section per group with a card per
-            project. scripts/sync.ts pulls repos, README game boards and dev.to articles into
-            src/data at build time. src/scripts/site.ts adds a Preview dialog (a sandboxed
-            iframe), the table switch and fold for the README games, and nothing else;
+            org's public repos: a hero where src/scripts/glyphs.ts typesets the seal on a canvas
+            from the project names, then one row per project in a section per group.
+            scripts/sync.ts pulls repos, README game boards and dev.to articles into src/data at
+            build time. src/scripts/site.ts adds a Preview dialog (a sandboxed iframe), the
+            screenshot that follows the pointer, the redrafting names, and the table switch and
+            fold for the README games;
             src/lib/readme.ts turns README HTML into data so nothing is injected as raw HTML;
             src/styles/site.css is plain layered CSS.
 
@@ -87,14 +89,14 @@ jobs:
                attribute, external host or iframe origin either breaks under the policy or
                quietly loosens it.
 
-            3. The page without JavaScript. Every project, both README tables and every
-               article must still be there; scripts only fold, switch and preview. Content
-               that disappears without JavaScript is a regression.
+            3. The page without JavaScript. The plain seal, every project, both README tables
+               and every article must still be there; scripts only draw, fold, switch and
+               preview. Content that disappears without JavaScript is a regression.
 
-            4. Input and focus. Each card is one link with Preview and Source above its hit
-               area; watch for buttons the card link swallows, focus not returning to Preview
-               when the dialog closes, the frame not unloading on close, and motion that
-               ignores prefers-reduced-motion.
+            4. Input, focus and motion. Watch for focus not returning to Preview when the
+               dialog closes, the frame not unloading on close, a redrafting name changing its
+               accessible name, the glyph canvas animating while idle or off screen, and motion
+               that ignores prefers-reduced-motion.
 
             5. Sync failure modes. A failing source must keep its previous file rather
                than emptying the page.

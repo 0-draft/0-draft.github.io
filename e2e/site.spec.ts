@@ -22,14 +22,50 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
-test("lists every synced repo once as a row and once in its section, without errors", async ({ page }) => {
+test("lists every synced repo once, without errors", async ({ page }) => {
   const errors = watchErrors(page);
   await open(page);
   for (const r of repos) {
     await expect(page.locator(`[id="${r.name}"]`), r.name).toHaveCount(1);
-    await expect(page.locator(".row-name", { hasText: new RegExp(`^${r.name}`) }), r.name).toHaveCount(1);
   }
   expect(errors).toEqual([]);
+});
+
+test("the seal is typeset from the project names, and the plain seal steps aside", async ({ page }) => {
+  await open(page);
+  const canvas = page.locator("canvas[data-glyphs]");
+  await expect(canvas).toHaveClass(/is-drawn/);
+  const words = await canvas.getAttribute("data-words");
+  for (const r of repos) expect(words, r.name).toContain(r.name);
+  await expect(page.locator(".seal-plain")).toHaveCSS("opacity", "0");
+  // Something was actually drawn.
+  const inked = await canvas.evaluate((c: HTMLCanvasElement) => {
+    const d = c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data ?? [];
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+    return n;
+  });
+  expect(inked).toBeGreaterThan(1000);
+});
+
+test("pointing at a project shows its screenshot beside the pointer and redrafts its name", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "no hover on a phone; the screenshot sits in the row there");
+  test.skip(!framable, "no project with a screenshot in the data");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(page);
+  const link = page.locator(`[id="${framable?.name}"] .project-link`);
+  await link.scrollIntoViewIfNeeded();
+  await link.hover();
+  await expect(page.locator(".peek")).toHaveClass(/is-on/);
+  await expect(page.locator(".peek")).toHaveCSS("background-image", /_astro/);
+  // The letters settle back on the real name, and the accessible name never changes.
+  await expect(link).toHaveAttribute("aria-label", framable?.name ?? "");
+  await expect(link).toHaveText(framable?.name ?? "");
+  await page.mouse.move(2, 2);
+  await expect(page.locator(".peek")).not.toHaveClass(/is-on/);
 });
 
 test("ships a CSP that only allows what the page needs", async ({ page }) => {
@@ -49,12 +85,14 @@ test("ships a CSP that only allows what the page needs", async ({ page }) => {
 test("Preview frames the site in a dialog, and Escape closes it and unloads the site", async ({ page }) => {
   test.skip(!framable, "no framable site in the data");
   await open(page);
-  const button = page.locator(`[id="${framable?.name}"]`).getByRole("button", { name: `Preview ${framable?.name}` });
+  const button = page
+    .locator(`[id="${framable?.name}"]`)
+    .getByRole("button", { name: `Preview ${framable?.name}`, exact: true });
   await button.click();
   const dialog = page.locator("dialog.preview");
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("iframe")).toHaveAttribute("src", framable?.homepage ?? "");
-  await expect(dialog.getByRole("button", { name: /^Close/ })).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(dialog.locator("iframe")).not.toHaveAttribute("src", /./);
@@ -72,12 +110,12 @@ test("pressing outside the preview closes it", async ({ page, isMobile }) => {
   await expect(page.locator("dialog.preview")).toBeHidden();
 });
 
-test("a project card links to its site, and its buttons stay pressable above that link", async ({ page }) => {
+test("a project links to its site and to its source", async ({ page }) => {
   test.skip(!framable, "no framable site in the data");
   await open(page);
   const card = page.locator(`[id="${framable?.name}"]`);
   await expect(card.locator(".project-link")).toHaveAttribute("href", framable?.homepage ?? "");
-  const source = card.getByRole("link", { name: `${framable?.name} source on GitHub` });
+  const source = card.getByRole("link", { name: `Source of ${framable?.name}`, exact: true });
   await source.scrollIntoViewIfNeeded();
   const box = await source.boundingBox();
   if (!box) throw new Error("no Source link");
@@ -104,22 +142,53 @@ test("the README games render as playable tables, one at a time", async ({ page 
   await expect(casino.locator('a[href*="/issues/new"]').first()).toBeAttached();
   await expect(casino.locator(".table-blackjack")).toBeVisible();
   await expect(casino.locator(".table-baccarat")).toBeHidden();
-  await casino.getByRole("button", { name: "Baccarat" }).click();
+  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
   await expect(casino.locator(".table-baccarat")).toBeVisible();
   await expect(casino.locator(".table-blackjack")).toBeHidden();
   await expect(page.locator('a[href*="0-draft/guestbook"], a[href*="0-draft/shogi"]')).toHaveCount(0);
 });
 
-test("the long table folds and unfolds", async ({ page }) => {
+test("a long table folds and unfolds, and a short one is left whole", async ({ page }) => {
   await open(page);
-  const tables = page.locator("#casino [data-tables]");
-  await expect(tables).toHaveClass(/is-folded/);
+  const casino = page.locator("#casino");
+  const tables = casino.locator("[data-tables]");
   const more = tables.locator(".tables-more");
+  // Pick whichever table is long enough to fold (baccarat, with its history, is).
+  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
+  const long = await tables.locator(".tables-inner").evaluate((el) => el.scrollHeight > 720);
+  test.skip(!long, "the README tables are short right now");
+  await expect(tables).toHaveClass(/is-folded/);
   await expect(more).toHaveText("Show the whole table");
   await more.click();
   await expect(tables).not.toHaveClass(/is-folded/);
   await expect(more).toHaveAttribute("aria-expanded", "true");
-  await expect(more).toHaveText("Fold the table");
+  await more.click();
+  await expect(tables).toHaveClass(/is-folded/);
+});
+
+test("the casino controls stay pressable with the pointer over the table", async ({ page, isMobile }) => {
+  test.skip(isMobile, "needs a hovering pointer");
+  await open(page);
+  const casino = page.locator("#casino");
+  const label = casino.locator(".table-blackjack .table-name");
+  await label.scrollIntoViewIfNeeded();
+  const box = await label.boundingBox();
+  if (!box) throw new Error("no table label");
+  await page.mouse.move(box.x + 4, box.y + box.height / 2);
+  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
+  await expect(casino.locator(".table-baccarat")).toBeVisible();
+  await expect(page).toHaveURL(/127\.0\.0\.1/);
+});
+
+test("the table switch works from the keyboard", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no hardware keyboard");
+  await open(page);
+  const casino = page.locator("#casino");
+  await casino.getByRole("radio", { name: "Blackjack", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toBeFocused();
+  await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toHaveAttribute("aria-checked", "true");
+  await expect(casino.locator(".table-baccarat")).toBeVisible();
 });
 
 test("nothing overflows sideways", async ({ page }) => {
@@ -134,13 +203,18 @@ test.describe("without JavaScript", () => {
   test("everything is still there", async ({ page }) => {
     // Only the markup matters here; don't wait on board images from raw.githubusercontent.com.
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { level: 1, name: "0-draft" })).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1, name: "0-draft", exact: true })).toBeAttached();
     for (const r of repos.filter((r) => r.name !== "dev.to")) {
-      await expect(page.getByRole("heading", { level: 3, name: r.name })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 3, name: r.name, exact: true })).toBeVisible();
     }
+    // The plain seal stands in for the typeset one.
+    await expect(page.locator(".seal-plain")).toBeVisible();
     // Both tables, unfolded, since nothing can switch or unfold them.
     await expect(page.locator(".table-blackjack")).toBeVisible();
     await expect(page.locator(".table-baccarat")).toBeVisible();
     await expect(page.locator(".tables-more")).toBeHidden();
+    // Preview needs a script; its buttons are not offered without one.
+    await expect(page.locator("[data-preview]").first()).toBeHidden();
+    await expect(page.locator(".article-list li").first()).toBeVisible();
   });
 });

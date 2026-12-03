@@ -6,7 +6,7 @@ import Project from "../components/Project.astro";
 import articles from "../data/articles.json";
 import games from "../data/games.json";
 import repos from "../data/repos.json";
-import { framable, kind, sectionNo, sections, site } from "../lib/projects.ts";
+import { framable, sections } from "../lib/projects.ts";
 import { type Block, GAMES, type GameName } from "../lib/readme.ts";
 import "../styles/site.css";
 
@@ -15,23 +15,26 @@ const boards = games as Record<string, Block[]>;
 // A repo whose README holds games shows them as live tables, one per README region.
 const tables = (name: string) => (Object.keys(GAMES) as GameName[]).filter((game) => GAMES[game].repo === name);
 const title = (game: string) => game[0].toUpperCase() + game.slice(1);
-const date = (iso: string, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) =>
-  new Date(iso).toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const description = "Raw outputs, researches, and unpolished tools. Everything here is v0.";
 const count = all.reduce((n, s) => n + s.repos.length, 0);
-const liveSites = repos.filter((r) => framable(r)).length;
+const live = repos.filter((r) => framable(r)).length;
 const latest =
   repos
     .map((r) => r.pushedAt)
     .sort()
     .at(-1) ?? new Date().toISOString();
 const writing = all.find((s) => s.repos.some((r) => r.name === "dev.to"));
-const devto = repos.find((r) => r.name === "dev.to");
-// Every project as one scannable row, newest push first; numbered in that order.
-const catalog = all
-  .flatMap((s) => s.repos.map((repo) => ({ repo, section: s.title })))
-  .sort((a, b) => b.repo.pushedAt.localeCompare(a.repo.pushedAt))
-  .map((entry, i) => ({ ...entry, n: String(i + 1).padStart(2, "0") }));
+// The seal is typeset from these: every project name, then the motto, over and over.
+const words = [
+  "0-draft",
+  "v0",
+  ...all.flatMap((s) => s.repos.map((r) => r.name)),
+  "raw outputs",
+  "researches",
+  "unpolished tools",
+].join(" ");
 ---
 
 <!doctype html>
@@ -45,93 +48,78 @@ const catalog = all
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-mono" preload />
   </head>
   <body>
-    <a class="skip" href="#index">Skip to the projects</a>
+    <a class="skip" href="#work">Skip to the projects</a>
 
     <header class="top">
-      <div class="wrap top-inner">
-        <a class="brand" href="/" aria-label="0-draft, home">
-          <Image src={seal} alt="" width={28} densities={[1, 2]} format="webp" />
-          <span>0-draft</span>
-        </a>
-        <nav class="top-nav" aria-label="Sections">
-          <a class="nav-wide" href="#catalog-title">Index</a>
-          <a href="#index">Projects</a>
-          {writing && <a href={`#${writing.id}`}>Writing</a>}
-          <a href="https://github.com/0-draft">GitHub<span class="ext" aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
+      <a class="brand" href="/" aria-label="0-draft, home">
+        <Image src={seal} alt="" width={30} densities={[1, 2]} format="webp" />
+        <span>0-draft</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        {writing && <a href={`#${writing.id}`}>Writing</a>}
+        <a href="https://github.com/0-draft">GitHub</a>
+      </nav>
     </header>
 
     <main>
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Index · updated {date(latest)}</p>
-        <h1 id="hero-title" class="vh">0-draft</h1>
-        <p class="hero-lede">
-          Raw outputs, researches, and unpolished tools. <span class="hero-muted">Everything here is v0.</span>
+      <section class="hero" aria-labelledby="hero-title" data-glyph-field>
+        <div class="hero-text">
+          <h1 id="hero-title">0-draft</h1>
+          <p class="hero-lede">Raw outputs, researches, and unpolished tools. Everything here is v0.</p>
+          <p class="hero-facts">
+            {count} projects, {live} of them live sites, last pushed {date(latest)}. Membership is open; the password is
+            a GitHub account.
+          </p>
+        </div>
+        <div class="hero-seal">
+          <Image
+            class="seal-plain"
+            src={seal}
+            alt="The 0-draft seal: a robot face under a black beret with a red heart"
+            width={640}
+            densities={[1, 2]}
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <canvas class="seal-glyphs" data-glyphs data-src={seal.src} data-words={words} aria-hidden="true"></canvas>
+        </div>
+        <p class="hero-hint" aria-hidden="true">
+          The seal is set in the names of everything below. Run the pointer, or a finger, through it.
         </p>
-        <dl class="stats">
-          <div><dt>Projects</dt><dd>{count}</dd></div>
-          <div><dt>Live sites</dt><dd>{liveSites}</dd></div>
-          <div><dt>Articles</dt><dd>{articles.length}</dd></div>
-          <div><dt>Languages</dt><dd>EN / JA</dd></div>
-        </dl>
       </section>
 
-      <section class="catalog wrap" aria-labelledby="catalog-title">
-        <header class="catalog-head">
-          <h2 id="catalog-title">All projects</h2>
-          <p class="no">{count} entries · newest push first</p>
-        </header>
-        <ol class="rows">
-          {
-            catalog.map(({ repo, section, n }) => (
-              <li>
-                <a class="row" href={site(repo) ?? repo.url}>
-                  <span class="row-no">{n}</span>
-                  <span class="row-name">
-                    {repo.name}
-                    <span class="row-arrow" aria-hidden="true">↗</span>
-                  </span>
-                  <span class="row-desc">{repo.description}</span>
-                  <span class="row-kind">{kind(repo)}</span>
-                  <span class="row-area">{section}</span>
-                  <time class="row-date" datetime={repo.pushedAt}>{date(repo.pushedAt, { month: "short", day: "numeric" })}</time>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <div class="index" id="index" tabindex="-1">
+      <div class="work" id="work" tabindex="-1">
         {
-          all.map((section, i) => (
-            <section class="section wrap" id={section.id} aria-labelledby={`${section.id}-title`}>
-              <header class="section-head">
-                <p class="no">{sectionNo(i)}</p>
+          all.map((section) => (
+            <section class="group" id={section.id} aria-labelledby={`${section.id}-title`}>
+              <header class="group-head">
                 <h2 id={`${section.id}-title`}>{section.title}</h2>
-                <p class="section-blurb">{section.blurb}</p>
+                <p>{section.blurb}</p>
               </header>
-              <div class="grid">
+              <ol class="rows">
                 {section.repos.map((repo) =>
                   tables(repo.name).length ? (
                     <Project repo={repo} wide>
                       <div class="tables" data-tables>
                         <div class="tables-inner">
                           {tables(repo.name).map((game) => (
-                            <section class:list={["table", `table-${game}`]} aria-label={`${title(game)} table`} data-name={title(game)}>
+                            <section
+                              class:list={["table", `table-${game}`]}
+                              aria-label={`${title(game)} table`}
+                              data-name={title(game)}
+                            >
                               <p class="table-name" aria-hidden="true">
                                 <span class="live-dot" />
-                                <span class="table-game">{title(game)} · </span>live from the README
+                                <span class="table-game">{title(game)}, </span>live from the README
                               </p>
                               <div data-game={game}>
                                 <Blocks blocks={boards[game] ?? []} />
@@ -145,33 +133,27 @@ const catalog = all
                       </div>
                     </Project>
                   ) : repo.name === "dev.to" ? (
-                    <article class="articles" id={repo.name} aria-labelledby="dev.to-title">
-                      <header class="articles-head">
-                        <h3 id="dev.to-title">
-                          <a href={devto?.homepage ?? repo.url}>dev.to/kanywst</a>
-                        </h3>
-                        <p>
-                          The latest {articles.length} articles ·{" "}
-                          <a href={repo.url}>source</a>
-                        </p>
-                      </header>
+                    <li class="articles" id={repo.name}>
+                      <h3 class="articles-head">
+                        <a href={repo.homepage ?? repo.url}>Articles on dev.to</a>
+                      </h3>
                       <ol class="article-list">
                         {articles.map((a) => (
                           <li>
                             <a href={a.url}>
-                              <time datetime={a.publishedAt}>{date(a.publishedAt)}</time>
                               <span class="article-title">{a.title}</span>
-                              <span class="article-min">{a.readingMinutes} min</span>
+                              <time datetime={a.publishedAt}>{date(a.publishedAt)}</time>
+                              <span class="article-min">{a.readingMinutes} min read</span>
                             </a>
                           </li>
                         ))}
                       </ol>
-                    </article>
+                    </li>
                   ) : (
                     <Project repo={repo} />
                   ),
                 )}
-              </div>
+              </ol>
             </section>
           ))
         }
@@ -179,22 +161,15 @@ const catalog = all
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-inner">
-        <div class="foot-brand">
-          <Image src={seal} alt="The 0-draft seal" width={56} densities={[1, 2]} format="webp" />
-          <p>
-            <strong>0-draft</strong>
-            <span>Membership is open. The password is a GitHub account.</span>
-          </p>
-        </div>
-        <ul class="foot-links">
-          <li><a href="https://github.com/0-draft">github.com/0-draft</a></li>
-          <li><a href="https://dev.to/kanywst">dev.to/kanywst</a></li>
-          <li><a href="https://github.com/0-draft/0-draft.github.io">Source of this page</a></li>
-        </ul>
-        <p class="foot-note">Synced from GitHub every day. Nothing here is finished.</p>
-      </div>
+      <Image src={seal} alt="" width={72} densities={[1, 2]} format="webp" />
+      <p>
+        0-draft is one engineer's drafts, kept in public on <a href="https://github.com/0-draft">GitHub</a> and written
+        up on <a href="https://dev.to/kanywst">dev.to</a>. This page rebuilds itself from the org every day (<a
+          href="https://github.com/0-draft/0-draft.github.io">source</a>).
+      </p>
     </footer>
+
+    <div class="peek" aria-hidden="true"></div>
 
     <dialog class="preview" aria-labelledby="preview-title">
       <div class="preview-bar">
@@ -202,8 +177,8 @@ const catalog = all
           <strong id="preview-title"></strong>
           <span class="preview-host"></span>
         </p>
-        <a class="action preview-open" href="/" target="_blank" rel="noopener">Open in a new tab<span aria-hidden="true"> ↗</span></a>
-        <button type="button" class="action preview-close" aria-keyshortcuts="Escape">Close <kbd>Esc</kbd></button>
+        <a class="preview-open" href="/" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" class="preview-close">Close</button>
       </div>
       <!-- Every project site shares this origin on GitHub Pages; without a sandbox, a bug in any of
            them could script this page through window.parent. -->
@@ -215,6 +190,7 @@ const catalog = all
     </dialog>
 
     <script>
+      import "../scripts/glyphs.ts";
       import "../scripts/site.ts";
       import "../scripts/boards.ts";
     </script>

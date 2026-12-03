@@ -1,5 +1,10 @@
-// Two small behaviours on top of a page that works without them:
-// a Preview dialog that frames a project site in place, and folding the long README tables.
+// Behaviour on top of a page that works without it: the Preview dialog, the screenshot that
+// follows the pointer over a project, names that redraft themselves when pointed at, and the
+// switch and fold for the long README tables.
+
+const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- Preview: a project site, framed over the page ---------- */
 
 const dialog = document.querySelector<HTMLDialogElement>("dialog.preview");
 const frame = dialog?.querySelector<HTMLIFrameElement>(".preview-frame");
@@ -29,64 +34,162 @@ dialog?.addEventListener("close", () => {
   trigger?.focus();
   trigger = null;
 });
-
 dialog?.querySelector(".preview-close")?.addEventListener("click", () => dialog.close());
-
 // A press on the backdrop (the dialog box itself, outside its content) closes it.
 dialog?.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
-
+// Hidden in the markup: without a script there is nothing for them to do.
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-preview]")) {
+  button.hidden = false;
   button.addEventListener("click", () => show(button));
 }
 
-// The README tables are long; show the top of them until asked. Without a script they stay whole.
-for (const box of document.querySelectorAll<HTMLElement>("[data-tables]")) {
-  const more = box.querySelector<HTMLButtonElement>(".tables-more");
-  if (!more) continue;
-  box.classList.add("is-folded");
-  more.hidden = false;
-  more.addEventListener("click", () => {
-    const folded = box.classList.toggle("is-folded");
-    more.setAttribute("aria-expanded", String(!folded));
-    more.textContent = folded ? "Show the whole table" : "Fold the table";
-    if (folded) box.scrollIntoView({ block: "nearest" });
-  });
-}
+/* ---------- Redraft: a name scrambles, then settles letter by letter ---------- */
 
-// More than one README table: show one at a time behind a segmented switch.
-for (const box of document.querySelectorAll<HTMLElement>("[data-tables]")) {
-  const tables = [...box.querySelectorAll<HTMLElement>(".table")];
-  if (tables.length < 2) continue;
-  const bar = document.createElement("div");
-  bar.className = "tables-switch";
-  bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label", "Table");
-  const buttons = tables.map((table, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = table.dataset.name ?? `Table ${i + 1}`;
-    b.addEventListener("click", () => pick(i));
-    bar.append(b);
-    return b;
-  });
-  const pick = (n: number) => {
-    tables.forEach((t, i) => {
-      t.hidden = i !== n;
-    });
-    buttons.forEach((b, i) => {
-      b.setAttribute("aria-pressed", String(i === n));
-    });
+const SCRAMBLE = "!#$%&*+-/0123456789<=>?@abcdefghijklmnopqrstuvwxyz";
+const timers = new WeakMap<HTMLElement, number>();
+
+function redraft(el: HTMLElement) {
+  if (still.matches) return;
+  const text = el.dataset.text ?? el.textContent ?? "";
+  el.dataset.text = text;
+  // The accessible name stays the real one while the letters are moving.
+  el.setAttribute("aria-label", text);
+  cancelAnimationFrame(timers.get(el) ?? 0);
+  const start = performance.now();
+  const step = (now: number) => {
+    const settled = Math.floor((now - start) / 28);
+    let out = "";
+    for (let i = 0; i < text.length; i++) {
+      out +=
+        i < settled || text[i] === "-" || text[i] === "." ? text[i] : SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0];
+    }
+    el.textContent = out;
+    if (settled < text.length) timers.set(el, requestAnimationFrame(step));
+    else el.textContent = text;
   };
-  box.prepend(bar);
-  box.classList.add("is-switched");
-  pick(0);
+  timers.set(el, requestAnimationFrame(step));
 }
 
-// A hairline under the top bar once the page has moved under it.
-const onScroll = () => document.documentElement.classList.toggle("scrolled", window.scrollY > 8);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+for (const el of document.querySelectorAll<HTMLElement>("[data-redraft]")) {
+  el.addEventListener("pointerenter", () => redraft(el));
+  el.addEventListener("focus", () => redraft(el));
+}
+
+/* ---------- Peek: the screenshot follows the pointer over a project ---------- */
+
+const peek = document.querySelector<HTMLElement>(".peek");
+const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+if (peek) {
+  const target = { x: 0, y: 0 };
+  const at = { x: 0, y: 0 };
+  let raf = 0;
+  let shown: string | null = null;
+  const follow = () => {
+    // A little lag behind the pointer, so the image feels carried rather than stuck on.
+    const k = still.matches ? 1 : 0.2;
+    at.x += (target.x - at.x) * k;
+    at.y += (target.y - at.y) * k;
+    peek.style.transform = `translate(${at.x}px, ${at.y}px)`;
+    if (Math.abs(target.x - at.x) > 0.5 || Math.abs(target.y - at.y) > 0.5) raf = requestAnimationFrame(follow);
+    else raf = 0;
+  };
+  const place = (e: PointerEvent) => {
+    const w = peek.offsetWidth;
+    const h = peek.offsetHeight;
+    // Above and to the right of the pointer, clear of the name it is pointing at; flipped
+    // to the left near the right edge and below near the top.
+    target.x = e.clientX + 32 + w > window.innerWidth ? e.clientX - 32 - w : e.clientX + 32;
+    target.y = e.clientY - 40 - h < 16 ? e.clientY + 48 : e.clientY - 40 - h;
+    if (!raf) raf = requestAnimationFrame(follow);
+  };
+  for (const row of document.querySelectorAll<HTMLElement>(".project[data-peek]")) {
+    const link = row.querySelector<HTMLElement>(".project-link");
+    if (!link) continue;
+    link.addEventListener("pointerenter", (e) => {
+      if (!fine.matches) return;
+      const src = row.dataset.peek ?? "";
+      if (shown !== src) {
+        peek.style.backgroundImage = `url("${src}")`;
+        shown = src;
+      }
+      // Start from where the pointer is instead of sliding in from the last row.
+      place(e);
+      at.x = target.x;
+      at.y = target.y;
+      peek.classList.add("is-on");
+    });
+    link.addEventListener("pointermove", place);
+    link.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
+  }
+  window.addEventListener("scroll", () => peek.classList.remove("is-on"), { passive: true });
+}
+
+/* ---------- README tables: switch between several, fold the long ones ---------- */
+
+// Taller than this, and the table is folded with a button to show the rest.
+const FOLD = 720;
+
+for (const box of document.querySelectorAll<HTMLElement>("[data-tables]")) {
+  const inner = box.querySelector<HTMLElement>(".tables-inner");
+  const more = box.querySelector<HTMLButtonElement>(".tables-more");
+  const tables = [...box.querySelectorAll<HTMLElement>(".table")];
+  let open = false;
+
+  // Fold only a table that is really long, and check again whenever it changes.
+  const measure = () => {
+    if (!inner || !more) return;
+    const long = inner.scrollHeight > FOLD;
+    box.classList.toggle("is-folded", long && !open);
+    more.hidden = !long;
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Fold the table" : "Show the whole table";
+  };
+  more?.addEventListener("click", () => {
+    open = !open;
+    measure();
+    if (!open) box.scrollIntoView({ block: "nearest" });
+  });
+  if (inner) new ResizeObserver(measure).observe(inner);
+
+  if (tables.length > 1) {
+    // One table at a time, picked like a radio button: arrows move between them.
+    const bar = document.createElement("div");
+    bar.className = "tables-switch";
+    bar.setAttribute("role", "radiogroup");
+    bar.setAttribute("aria-label", "Game");
+    const radios = tables.map((table, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.textContent = table.dataset.name ?? `Table ${i + 1}`;
+      b.addEventListener("click", () => pick(i));
+      b.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const n = (i + step + tables.length) % tables.length;
+        pick(n);
+        radios[n].focus();
+      });
+      bar.append(b);
+      return b;
+    });
+    const pick = (n: number) => {
+      tables.forEach((t, i) => {
+        t.hidden = i !== n;
+      });
+      radios.forEach((b, i) => {
+        b.setAttribute("aria-checked", String(i === n));
+        b.tabIndex = i === n ? 0 : -1;
+      });
+      measure();
+    };
+    box.prepend(bar);
+    box.classList.add("is-switched");
+    pick(0);
+  } else measure();
+}
 
 document.documentElement.classList.add("ready");
