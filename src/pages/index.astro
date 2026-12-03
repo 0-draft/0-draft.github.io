@@ -1,28 +1,47 @@
 ---
-import { Font, Image } from "astro:assets";
+import { Font, getImage, Image } from "astro:assets";
 import seal from "../assets/seal.png";
+import sealWhite from "../assets/seal-white.png";
 import Blocks from "../components/Blocks.astro";
-import Sheet from "../components/Sheet.astro";
+import Project from "../components/Project.astro";
 import articles from "../data/articles.json";
 import games from "../data/games.json";
-import { fileNo, home, shelves } from "../lib/desk.ts";
+import repos from "../data/repos.json";
+import { framable, sections } from "../lib/projects.ts";
 import { type Block, GAMES, type GameName } from "../lib/readme.ts";
-import "../styles/desk.css";
+import "../styles/site.css";
 
-const all = shelves();
+const all = sections();
 const boards = games as Record<string, Block[]>;
-// A repo whose README holds games shows them as boards, one per live region.
+// A repo whose README holds games shows them as live tables, one per README region.
 const tables = (name: string) => (Object.keys(GAMES) as GameName[]).filter((game) => GAMES[game].repo === name);
 const title = (game: string) => game[0].toUpperCase() + game.slice(1);
-const minutes = articles.reduce((n, a) => n + a.readingMinutes, 0);
-const shortDate = (iso: string) =>
+const date = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const description = "Raw outputs, researches, and unpolished tools. Everything here is v0.";
 const count = all.reduce((n, s) => n + s.repos.length, 0);
+const live = repos.filter((r) => framable(r)).length;
+const latest =
+  repos
+    .map((r) => r.pushedAt)
+    .sort()
+    .at(-1) ?? new Date().toISOString();
+// What the glyphs are sampled from: big enough for the finest grid, far smaller than the source.
+const sample = await getImage({ src: seal, width: 640, format: "png" });
+const writing = all.find((s) => s.repos.some((r) => r.name === "dev.to"));
+// The seal is typeset from these: every project name, then the motto, over and over.
+const words = [
+  "0-draft",
+  "v0",
+  ...all.flatMap((s) => s.repos.map((r) => r.name)),
+  "raw outputs",
+  "researches",
+  "unpolished tools",
+].join(" ");
 ---
 
 <!doctype html>
-<html lang="en" class="list">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,171 +51,150 @@ const count = all.reduce((n, s) => n + s.repos.length, 0);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0f0e0d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" preload />
   </head>
   <body>
-    <svg width="0" height="0" class="sprite" aria-hidden="true">
-      <symbol id="stamp" viewBox="0 0 172 76">
-        <rect x="3" y="3" width="166" height="70" rx="5" fill="none" stroke="currentColor" stroke-width="4.5"></rect>
-        <rect x="10" y="10" width="152" height="56" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <text x="86" y="44" text-anchor="middle" font-size="31" font-weight="900" letter-spacing="5" fill="currentColor">PROOF</text>
-        <text x="86" y="59" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.6" fill="currentColor">v0 · not for release</text>
-      </symbol>
-    </svg>
-    <a class="skip" href="#list" data-mode="list">Skip to the project list</a>
+    <a class="skip" href="#work">Skip to the projects</a>
 
-    <header class="hud hud-top">
-      <a class="brand" href="/" aria-label="0-draft, back to the start">
-        <Image src={seal} alt="" width={40} densities={[1, 2]} format="webp" />
+    <header class="top">
+      <a class="brand" href="/" aria-label="0-draft, home">
+        <Image src={sealWhite} alt="" width={30} densities={[1, 2]} format="webp" />
         <span>0-draft</span>
       </a>
-      <div class="hud-links">
-        <button type="button" class="pill" data-mode-toggle aria-pressed="false">List view</button>
-        <a class="pill" href="https://github.com/0-draft">GitHub</a>
-      </div>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        {writing && <a href={`#${writing.id}`}>Writing</a>}
+        <a href="https://github.com/0-draft">GitHub</a>
+      </nav>
     </header>
 
-    <main class="desk" id="desk" aria-label="The 0-draft desk">
-      <div class="surface" aria-hidden="true"></div>
-      <div class="world" id="world">
-        <section class="item home" id="home" data-x={home.x} data-y={home.y} data-tilt="0" data-group="home">
+    <main>
+      <section class="hero" aria-labelledby="hero-title" data-glyph-field>
+        <div class="hero-text">
+          <h1 id="hero-title">0-draft</h1>
+          <p class="hero-lede">Raw outputs, researches, and unpolished tools. Everything here is v0.</p>
+          <p class="hero-facts">
+            {count} projects, {live} of them live sites, last pushed <span class="nowrap">{date(latest)}</span>.
+            Membership is open; the password is a GitHub account.
+          </p>
+          <p class="hero-hint" aria-hidden="true">
+            The seal is set in the names of the projects below. Run the pointer through it, and pick a name to go to it.
+          </p>
+        </div>
+        <div class="hero-seal">
           <Image
-            class="home-seal"
-            src={seal}
+            class="seal-plain"
+            src={sealWhite}
             alt="The 0-draft seal: a robot face under a black beret with a red heart"
-            width={520}
+            width={640}
             densities={[1, 2]}
             format="webp"
             loading="eager"
             fetchpriority="high"
           />
-          <div class="home-copy">
-            <h1>0-draft</h1>
-            <p class="lede">Raw outputs, researches, and unpolished tools. Everything here is v0.</p>
-            <p class="hint">
-              <span class="hint-desk">Drag the desk to look around and pinch to zoom. Break a seal and the project opens right here.</span>
-              <span class="hint-list">{count} files on the desk right now, in {all.length} piles.</span>
-            </p>
-            <p class="password">
-              Membership is open. The password is
-              <button type="button" class="redacted" aria-pressed="false">
-                <span>a GitHub account</span>
-              </button>.
-            </p>
-          </div>
-        </section>
+          <canvas class="seal-glyphs" data-glyphs data-src={sample.src} data-words={words} aria-hidden="true"></canvas>
+        </div>
+      </section>
 
-        <div class="list-anchor" id="list" tabindex="-1"></div>
-
+      <div class="work" id="work" tabindex="-1">
         {
-          all.map((shelf, i) => (
-            <section class="shelf" id={`shelf-${shelf.id}`} aria-labelledby={`label-${shelf.id}`} data-group={shelf.id}>
-              <header
-                class="item label"
-                data-x={shelf.label.x}
-                data-y={shelf.label.y}
-                data-tilt="0"
-                data-group={shelf.id}
-              >
-                <span class="file-no">{fileNo(i)}</span>
-                <h2 id={`label-${shelf.id}`}>{shelf.title}</h2>
-                <p>{shelf.blurb}</p>
+          all.map((section) => (
+            <section class="group" id={section.id} aria-labelledby={`${section.id}-title`}>
+              <header class="group-head">
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p>{section.blurb}</p>
               </header>
-              <div class="pile">
-                {shelf.repos.map((repo) =>
+              <ol class="rows">
+                {section.repos.map((repo) =>
                   tables(repo.name).length ? (
-                    <Sheet repo={repo} group={shelf.id} kind="board">
-                      <div class="boards">
-                        {tables(repo.name).map((game) => (
-                          <section class:list={["board", `board-${game}`]} aria-label={title(game)}>
-                            <p class="board-name" aria-hidden="true">
-                              {title(game)}
-                            </p>
-                            <div data-game={game}>
-                              <Blocks blocks={boards[game] ?? []} />
-                            </div>
-                          </section>
-                        ))}
-                      </div>
-                    </Sheet>
-                  ) : repo.name === "dev.to" ? (
-                    <Sheet repo={repo} group={shelf.id} kind="receipt">
-                      <div class="receipt">
-                        <p class="r-head">
-                          <strong>dev.to/kanywst</strong>
-                          <span>Latest {articles.length} articles</span>
-                        </p>
-                        <ol class="r-lines">
-                          {articles.map((a) => (
-                            <li>
-                              <a href={a.url}>{a.title}</a>
-                              <span class="r-min">{a.readingMinutes} min</span>
-                              <span class="r-date">{shortDate(a.publishedAt)}</span>
-                            </li>
+                    <Project repo={repo} wide>
+                      <div class="tables" data-tables>
+                        <div class="tables-inner">
+                          {tables(repo.name).map((game) => (
+                            <section
+                              class:list={["table", `table-${game}`]}
+                              aria-label={`${title(game)} table`}
+                              data-name={title(game)}
+                            >
+                              <p class="table-name" aria-hidden="true">
+                                <span class="live-dot" />
+                                <span class="table-game">{title(game)}, </span>live from the README
+                              </p>
+                              <div data-game={game}>
+                                <Blocks blocks={boards[game] ?? []} />
+                              </div>
+                            </section>
                           ))}
-                        </ol>
-                        <p class="r-total">
-                          <span>Total reading</span>
-                          <span>{minutes} min</span>
-                        </p>
-                        <p class="r-thanks">Thanks for reading. Come back for v1.</p>
+                        </div>
+                        <button type="button" class="tables-more" hidden aria-expanded="false">
+                          Show the whole table
+                        </button>
                       </div>
-                    </Sheet>
+                    </Project>
+                  ) : repo.name === "dev.to" ? (
+                    <li class="articles" id={repo.name}>
+                      <h3 class="articles-head">
+                        <a href={repo.homepage ?? repo.url}>Articles on dev.to</a>
+                      </h3>
+                      <ol class="article-list">
+                        {articles.map((a) => (
+                          <li>
+                            <a href={a.url}>
+                              <span class="article-title">{a.title}</span>
+                              <time datetime={a.publishedAt}>{date(a.publishedAt)}</time>
+                              <span class="article-min">{a.readingMinutes} min read</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </li>
                   ) : (
-                    <Sheet repo={repo} group={shelf.id} />
+                    <Project repo={repo} />
                   ),
                 )}
-              </div>
+              </ol>
             </section>
           ))
         }
       </div>
-      <div class="scrim" aria-hidden="true"></div>
     </main>
 
+    <footer class="foot">
+      <Image src={sealWhite} alt="" width={72} densities={[1, 2]} format="webp" />
+      <p>
+        0-draft is one engineer's drafts, kept in public on <a href="https://github.com/0-draft">GitHub</a> and written
+        up on <a href="https://dev.to/kanywst">dev.to</a>. This page rebuilds itself from the org every day (<a
+          href="https://github.com/0-draft/0-draft.github.io">source</a>).
+      </p>
+    </footer>
 
-    <nav class="hud tray" aria-label="Move around the desk">
-      <div class="tray-go">
-        <button type="button" data-go="home">Home</button>
-        {all.map((s) => <button type="button" data-go={s.id}>{s.title}</button>)}
-      </div>
-      <div class="tray-zoom">
-        <button type="button" data-zoom="out" aria-label="Zoom out">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
-        </button>
-        <output class="zoom-read" aria-live="off">100%</output>
-        <button type="button" data-zoom="in" aria-label="Zoom in">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg>
-        </button>
-      </div>
-    </nav>
+    <div class="peek" aria-hidden="true"></div>
 
-    <button type="button" class="hud minimap" aria-label="Show the whole desk">
-      <svg aria-hidden="true"></svg>
-    </button>
-
-    <div class="live" hidden>
-      <div class="live-bar">
-        <strong class="live-title"></strong>
-        <a class="pill live-open" href="/" target="_blank" rel="noopener">Open in a new tab</a>
-        <button type="button" class="pill pill-wax live-close" aria-keyshortcuts="Escape">
-          Back to the desk <kbd>Esc</kbd>
-        </button>
+    <dialog class="preview" aria-labelledby="preview-title">
+      <div class="preview-bar">
+        <p class="preview-where">
+          <strong id="preview-title"></strong>
+          <span class="preview-host"></span>
+        </p>
+        <a class="preview-open" href="/" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" class="preview-close">Close</button>
       </div>
       <!-- Every project site shares this origin on GitHub Pages; without a sandbox, a bug in any of
            them could script this page through window.parent. -->
       <iframe
-        class="live-frame"
-        title="Live project"
+        class="preview-frame"
+        title="Project preview"
         sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
+    </dialog>
 
     <script>
-      import "../scripts/desk.ts";
+      import "../scripts/glyphs.ts";
+      import "../scripts/site.ts";
       import "../scripts/boards.ts";
     </script>
   </body>

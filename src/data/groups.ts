@@ -1,4 +1,4 @@
-// Hand-curated shelves. Any synced repo not listed here lands in the fallback shelf,
+// Hand-curated sections of the index. Any synced repo not listed here lands in the fallback section,
 // so a new repo shows up on the next build even before it is filed.
 export interface Group {
   id: string;
@@ -48,13 +48,31 @@ export const groups: Group[] = [
   {
     id: "tools",
     title: "Tools",
-    blurb: "Runs on your own machine.",
-    repos: ["ccretro"],
+    blurb: "Runs on your own machine, next to Claude Code.",
+    repos: ["ccretro", "claude-english-coach"],
   },
 ];
 
 export const fallback: Omit<Group, "repos"> = {
   id: "fresh",
-  title: "Just out of the oven",
-  blurb: "New here and not filed yet.",
+  title: "New",
+  blurb: "Just published and not filed yet.",
+};
+
+// What each project is, shown in the index. Anything not listed is a "Site" if it has one, else a "Repo".
+export const kinds: Record<string, string> = {
+  "aws-credentials": "Explainer",
+  "aws-connectivity": "Explainer",
+  "s3-atlas": "Atlas",
+  "authz-playground": "Playground",
+  "identity-deep-dive": "Tracker",
+  "vpn-is-the-door": "Report",
+  "php2shell-anatomy": "Advisory",
+  "why-hackers-dont-get-caught": "Explainer",
+  casino: "Game",
+  "dev.to": "Articles",
+  goi: "Reference",
+  wtfe: "Reference",
+  ccretro: "CLI",
+  "claude-english-coach": "Template",
 };

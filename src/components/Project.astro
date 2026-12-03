@@ -1,0 +1,56 @@
+---
+import { getImage } from "astro:assets";
+// One project in the index: its name set large, what it is, and the facts. On a desktop the
+// screenshot follows the pointer over the row (the .peek layer); on a phone it sits in the row.
+import type { ImageMetadata } from "astro";
+import { framable, kind, type Repo, site } from "../lib/projects.ts";
+
+interface Props {
+  repo: Repo;
+  wide?: boolean;
+}
+const { repo, wide = false } = Astro.props;
+
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
+const shot = shots[`../assets/shots/${repo.name}.png`]?.default;
+const image = shot ? await getImage({ src: shot, width: 960, format: "webp", quality: 80 }) : null;
+const live = framable(repo);
+const href = site(repo) ?? repo.url;
+const pushed = new Date(repo.pushedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+---
+
+<li class:list={["project", { "project-wide": wide }]} id={repo.name} data-peek={image?.src}>
+  <h3 class="project-name">
+    <a class="project-link" href={href} data-redraft>{repo.name}</a>
+  </h3>
+  <dl class="project-facts">
+    <div><dt>Kind</dt><dd>{kind(repo)}</dd></div>
+    {repo.language && <div><dt>Written in</dt><dd>{repo.language}</dd></div>}
+    <div><dt>Last push</dt><dd><time datetime={repo.pushedAt}>{pushed}</time></dd></div>
+  </dl>
+  <p class="project-desc">{repo.description}</p>
+  <p class="project-actions">
+    {
+      live && (
+        <button type="button" data-preview={live} data-title={repo.name} hidden>
+          Preview<span class="vh"> {repo.name}</span>
+        </button>
+      )
+    }
+    <a href={repo.url}>Source<span class="vh"> of {repo.name}</span></a>
+  </p>
+  {
+    image && (
+      <img
+        class="project-shot"
+        src={image.src}
+        width={image.attributes.width}
+        height={image.attributes.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  {Astro.slots.has("default") && <div class="project-extra"><slot /></div>}
+</li>

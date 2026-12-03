@@ -1,6 +1,6 @@
 name: shots
 
-# A new repo with a live site shows up on the desk as a blank sheet until it has a
+# A new repo with a live site shows up in the index with no picture until it has a
 # screenshot. Once a week this takes the missing ones and proposes them as a pull
 # request. Run it by hand with "retake all" after the sites themselves change.
 #

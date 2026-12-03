@@ -10,7 +10,7 @@ const ORG = "0-draft";
 const SKIP = new Set([".github", `${ORG}.github.io`]);
 const DEVTO_USER = "kanywst";
 // A repo that was merged into another or retired stays public for a month before it is archived.
-// Its description says so; it leaves the desk right away instead of waiting for the archive.
+// Its description says so; it leaves the index right away instead of waiting for the archive.
 const RETIRED = /^\[(Retired|Merged into [^\]]+)\]/;
 const data = (file: string) => new URL(`../src/data/${file}`, import.meta.url);
 
@@ -145,7 +145,7 @@ for (const [file, load] of [
 ] as const) {
   try {
     const value = await load();
-    // An empty answer is a failure too: an org rename or a token change must not empty the desk.
+    // An empty answer is a failure too: an org rename or a token change must not empty the page.
     if (Array.isArray(value) ? value.length === 0 : Object.keys(value).length === 0) {
       throw new Error("empty response");
     }

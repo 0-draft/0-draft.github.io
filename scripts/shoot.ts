@@ -1,5 +1,5 @@
-// Takes the screenshot each live site is printed with on the desk, into src/assets/shots/<repo>.png.
-// By default only repos without one are shot, so existing prints don't churn week to week;
+// Takes the screenshot each live site shows in the index, into src/assets/shots/<repo>.png.
+// By default only repos without one are shot, so existing shots don't churn week to week;
 // pass --all to retake every one after the sites themselves have changed.
 import { access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -14,7 +14,7 @@ const exists = (path: string) =>
     () => false,
   );
 
-// Only sites on the org's Pages origin are printed; the README games and dev.to render live instead.
+// Only sites on the org's Pages origin are shot; the README games and dev.to render live instead.
 const targets = repos.filter((r) => r.homepage?.startsWith("https://0-draft.github.io/"));
 
 const browser = await chromium.launch();
@@ -27,12 +27,12 @@ for (const r of targets) {
   if (!all && (await exists(path))) continue;
   attempted++;
   try {
-    // An error page must never be printed: without --all it would never be retaken.
+    // An error page must never be kept: without --all it would never be retaken.
     const res = await page.goto(r.homepage as string, { waitUntil: "networkidle", timeout: 45_000 });
     if (!res?.ok()) throw new Error(`HTTP ${res?.status() ?? "no response"}`);
     await page.waitForTimeout(1500);
     // Checked after the wait so a late client-side redirect is caught too:
-    // only print what is still on the org's Pages origin.
+    // only keep what is still on the org's Pages origin.
     if (!page.url().startsWith("https://0-draft.github.io/")) throw new Error(`redirected to ${page.url()}`);
     await page.screenshot({ path });
     taken++;
