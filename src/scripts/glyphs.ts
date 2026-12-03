@@ -156,7 +156,7 @@ function start(canvas: HTMLCanvasElement) {
     const band = cell * 6;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.font = `600 ${cell * 1.15}px ${family}`;
+    ctx.font = `400 ${cell * 1.15}px ${family}`;
     ctx.textBaseline = "top";
     const reach = cell * 18;
     let busy = t < 1 || (rt > -0.2 && rt < 1);
@@ -214,7 +214,7 @@ function start(canvas: HTMLCanvasElement) {
 
   // The lit name, set beside the pointer on a black slip so it reads over the glyphs.
   const label = (text: string) => {
-    ctx.font = `600 ${Math.max(14, cell * 1.9)}px ${family}`;
+    ctx.font = `400 ${Math.max(14, cell * 1.9)}px ${family}`;
     const w = ctx.measureText(text).width;
     const pad = 8;
     const h = Math.max(14, cell * 1.9) + pad * 1.4;
@@ -309,7 +309,7 @@ function start(canvas: HTMLCanvasElement) {
   const ready = () => {
     const face = getComputedStyle(canvas).getPropertyValue("--glyph-font").trim() || family;
     document.fonts
-      .load(`600 16px ${face}`)
+      .load(`400 16px ${face}`)
       .catch(() => undefined)
       .then(layout);
   };

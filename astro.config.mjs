@@ -4,22 +4,31 @@ import { defineConfig, fontProviders } from "astro/config";
 export default defineConfig({
   site: "https://0-draft.github.io",
   fonts: [
+    // Redaction: a court-document serif, worn down as if faxed and photocopied. The clean
+    // cut sets the text; a worn one (35) sets the names, like a draft run through the copier.
     {
       provider: fontProviders.google(),
-      name: "Archivo",
-      cssVariable: "--font-sans",
-      weights: ["100 900"],
-      styles: ["normal"],
+      name: "Redaction",
+      cssVariable: "--font-text",
+      weights: [400, 700],
+      styles: ["normal", "italic"],
       subsets: ["latin"],
-      fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
-      // The width axis: project names are set condensed, text at normal width.
-      options: { experimental: { variableAxis: { wdth: [["62", "125"]] } } },
+      fallbacks: ["Georgia", "Times New Roman", "serif"],
     },
     {
       provider: fontProviders.google(),
-      name: "JetBrains Mono",
+      name: "Redaction 35",
+      cssVariable: "--font-display",
+      weights: [700],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["Georgia", "Times New Roman", "serif"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Fragment Mono",
       cssVariable: "--font-mono",
-      weights: [500],
+      weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["ui-monospace", "monospace"],

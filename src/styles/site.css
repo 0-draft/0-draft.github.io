@@ -3,7 +3,8 @@
 /* ---------- tokens ----------
    The seal's own colours and nothing else: black ink, the white of the paper it is pressed
    into (here the type), and the red of the heart, kept for the heart, the live dot and focus.
-   One family, Archivo, used at two widths: condensed for names, normal for reading. */
+   One family, Redaction: a court-document serif worn down as if faxed and photocopied. The
+   clean cut is for reading; a worn cut sets the names, so they look run through the copier. */
 
 :root {
   --ink: #000;
@@ -15,8 +16,9 @@
   --felt: #12382a;
   --felt-paper: #eef0e9;
 
-  --sans: var(--font-sans), "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --text: var(--font-text), Georgia, "Times New Roman", serif;
+  --display: var(--font-display), var(--font-text), Georgia, serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
 
   --edge: clamp(20px, 4vw, 56px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -69,10 +71,9 @@
   body {
     background: var(--ink);
     color: var(--paper);
-    font-family: var(--sans);
+    font-family: var(--text);
     font-size: 17px;
     line-height: 1.5;
-    font-variation-settings: "wdth" 100;
     -webkit-font-smoothing: antialiased;
   }
   a {
@@ -126,7 +127,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
   .brand img {
@@ -164,9 +165,10 @@
     padding-bottom: 8px;
   }
   .hero h1 {
-    font-size: clamp(96px, 15vw, 248px);
-    font-weight: 800;
-    font-variation-settings: "wdth" 62;
+    font-size: clamp(64px, 10vw, 168px);
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 700;
     line-height: 0.8;
     letter-spacing: -0.02em;
     margin-left: -0.04em;
@@ -271,8 +273,8 @@
   }
   .group-head h2 {
     font-size: clamp(22px, 2vw, 28px);
+    font-family: var(--display);
     font-weight: 700;
-    font-variation-settings: "wdth" 62;
     line-height: 1.1;
   }
   .group-head p {
@@ -334,8 +336,8 @@
   .project-name {
     grid-area: name;
     font-size: clamp(40px, 5.6vw, 96px);
-    font-weight: 800;
-    font-variation-settings: "wdth" 62;
+    font-family: var(--display);
+    font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
@@ -588,7 +590,7 @@
     text-wrap: balance;
   }
   .b-text a {
-    font-weight: 600;
+    font-weight: 700;
     text-underline-offset: 3px;
   }
   .b-table {
@@ -600,7 +602,7 @@
   }
   .b-table th {
     padding: 4px 6px;
-    font-weight: 500;
+    font-weight: 400;
     text-align: left;
     opacity: 0.7;
   }
@@ -616,8 +618,8 @@
   .articles-head {
     grid-area: name;
     font-size: clamp(40px, 5.6vw, 96px);
-    font-weight: 800;
-    font-variation-settings: "wdth" 62;
+    font-family: var(--display);
+    font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.01em;
   }
@@ -714,8 +716,8 @@
     margin-right: auto;
   }
   .preview-where strong {
+    font-family: var(--display);
     font-weight: 700;
-    font-variation-settings: "wdth" 62;
     font-size: 22px;
     line-height: 1;
   }
