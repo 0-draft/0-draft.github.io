@@ -156,7 +156,7 @@
     min-height: 100svh;
     padding: 96px var(--edge) 72px;
     overflow: hidden;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
   }
   .hero-text {
     position: relative;
@@ -776,7 +776,8 @@
 }
 
 @media (forced-colors: active) {
-  .seal-glyphs {
+  .seal-glyphs,
+  .hero-hint {
     display: none;
   }
   .seal-plain {

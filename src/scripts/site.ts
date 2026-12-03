@@ -52,20 +52,19 @@ const SCRAMBLE = "abcdefghijklmnopqrstuvwxyz0123456789";
 const timers = new WeakMap<HTMLElement, number>();
 
 function redraft(el: HTMLElement) {
-  if (still.matches) return;
+  // Already moving: let it finish rather than start over on every re-entry.
+  if (still.matches || timers.has(el)) return;
   const text = el.dataset.text ?? el.textContent ?? "";
   el.dataset.text = text;
   // The accessible name stays the real one while the letters are moving.
   el.setAttribute("aria-label", text);
-  if (!timers.has(el)) {
-    // Hold the box at its real size, so the row below does not jump while the letters change.
-    const box = el.getBoundingClientRect();
-    el.style.width = `${box.width}px`;
-    el.style.height = `${box.height}px`;
-    // A one-line name stays on one line even if the stand-in letters run a little wider.
-    if (box.height < Number.parseFloat(getComputedStyle(el).fontSize) * 1.4) el.style.whiteSpace = "nowrap";
-  }
-  cancelAnimationFrame(timers.get(el) ?? 0);
+  // Hold the box at its real size, so the row below does not jump while the letters change
+  // and the pointer never falls off the name mid-way.
+  const box = el.getBoundingClientRect();
+  el.style.width = `${box.width}px`;
+  el.style.height = `${box.height}px`;
+  // A one-line name stays on one line even if the stand-in letters run a little wider.
+  if (box.height < Number.parseFloat(getComputedStyle(el).fontSize) * 1.4) el.style.whiteSpace = "nowrap";
   const start = performance.now();
   const step = (now: number) => {
     const settled = Math.floor((now - start) / 28);
@@ -139,7 +138,11 @@ if (peek) {
       at.y = target.y;
       peek.classList.add("is-on");
     });
-    link.addEventListener("pointermove", place);
+    link.addEventListener("pointermove", (e) => {
+      place(e);
+      // Back after a scroll hid it, without leaving the name first.
+      if (fine.matches) peek.classList.add("is-on");
+    });
     link.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
   }
   window.addEventListener("scroll", () => peek.classList.remove("is-on"), { passive: true });

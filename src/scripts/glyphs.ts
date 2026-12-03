@@ -93,10 +93,13 @@ function start(canvas: HTMLCanvasElement) {
 
   const layout = () => {
     const box = canvas.getBoundingClientRect();
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    // The first ResizeObserver call lands after the first layout; redoing it would cut the intro short.
+    if (cells.length && box.width === W && box.height === H && nextDpr === dpr) return;
     W = box.width;
     H = box.height;
     if (!W || !H || !img.naturalWidth) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = nextDpr;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     const style = getComputedStyle(canvas);
@@ -133,6 +136,8 @@ function start(canvas: HTMLCanvasElement) {
         loose: 0,
       };
     });
+    // Heart cells last, so the fill colour changes once per frame instead of per glyph.
+    cells.sort((a, b) => Number(a.heart) - Number(b.heart));
     if (!born) born = performance.now();
     canvas.classList.add("is-drawn");
     wake();
@@ -155,6 +160,8 @@ function start(canvas: HTMLCanvasElement) {
     ctx.textBaseline = "top";
     const reach = cell * 18;
     let busy = t < 1 || (rt > -0.2 && rt < 1);
+    // A pointer resting on the seal lets the glyphs settle, so the loop can stop.
+    const stirring = now - lastMove < 400;
     let fill = "";
     for (const c of cells) {
       let tx = c.hx;
@@ -162,11 +169,12 @@ function start(canvas: HTMLCanvasElement) {
       const dx = c.hx - pointer.x;
       const dy = c.hy - pointer.y;
       const d = Math.hypot(dx, dy);
-      if (d < reach && d > 0) {
+      if (d < reach && d > 0 && !still.matches) {
         const f = 1 - d / reach;
         tx += (dx / d) * f * reach * 0.6;
         ty += (dy / d) * f * reach * 0.6;
-        if (!still.matches && Math.random() < 0.55 * f) c.ch = noise();
+        if (!stirring) c.ch = c.home;
+        else if (Math.random() < 0.55 * f) c.ch = noise();
         c.loose = 1;
       } else if (c.loose > 0) {
         c.loose -= 0.02;
@@ -201,7 +209,7 @@ function start(canvas: HTMLCanvasElement) {
     ctx.globalAlpha = 1;
     if (lit >= 0) label(words[lit].text);
     // Keep drawing only while something is moving, so an idle page costs nothing.
-    if ((busy || now - lastMove < 400) && visible) wake();
+    if ((busy || stirring) && visible) wake();
   };
 
   // The lit name, set beside the pointer on a black slip so it reads over the glyphs.
@@ -284,8 +292,27 @@ function start(canvas: HTMLCanvasElement) {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(layout, 120);
   }).observe(canvas);
+  // Moving to a screen with another pixel density changes nothing in CSS pixels, so watch it.
+  const watchDensity = () => {
+    window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
+      "change",
+      () => {
+        layout();
+        watchDensity();
+      },
+      { once: true },
+    );
+  };
+  watchDensity();
 
-  const ready = () => document.fonts.ready.then(layout);
+  // The mono face is only used on the canvas, so fonts.ready does not wait for it: ask for it.
+  const ready = () => {
+    const face = getComputedStyle(canvas).getPropertyValue("--glyph-font").trim() || family;
+    document.fonts
+      .load(`600 16px ${face}`)
+      .catch(() => undefined)
+      .then(layout);
+  };
   if (img.complete && img.naturalWidth) ready();
   else img.addEventListener("load", ready, { once: true });
 }

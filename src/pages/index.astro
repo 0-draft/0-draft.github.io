@@ -1,5 +1,5 @@
 ---
-import { Font, Image } from "astro:assets";
+import { Font, getImage, Image } from "astro:assets";
 import seal from "../assets/seal.png";
 import sealWhite from "../assets/seal-white.png";
 import Blocks from "../components/Blocks.astro";
@@ -26,6 +26,8 @@ const latest =
     .map((r) => r.pushedAt)
     .sort()
     .at(-1) ?? new Date().toISOString();
+// What the glyphs are sampled from: big enough for the finest grid, far smaller than the source.
+const sample = await getImage({ src: seal, width: 640, format: "png" });
 const writing = all.find((s) => s.repos.some((r) => r.name === "dev.to"));
 // The seal is typeset from these: every project name, then the motto, over and over.
 const words = [
@@ -94,7 +96,7 @@ const words = [
             loading="eager"
             fetchpriority="high"
           />
-          <canvas class="seal-glyphs" data-glyphs data-src={seal.src} data-words={words} aria-hidden="true"></canvas>
+          <canvas class="seal-glyphs" data-glyphs data-src={sample.src} data-words={words} aria-hidden="true"></canvas>
         </div>
       </section>
 

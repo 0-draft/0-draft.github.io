@@ -77,6 +77,47 @@ test("a name picked out of the seal leads to its project", async ({ page, isMobi
   expect(onScreen).toBe(true);
 });
 
+test("a long name settles back while the pointer rests on it, and nothing below moves", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no hover on a phone");
+  const name = [...repos].sort((a, b) => b.name.length - a.name.length)[0].name;
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(page);
+  const link = page.locator(`[id="${name}"] .project-link`);
+  await link.scrollIntoViewIfNeeded();
+  const next = page.locator(`[id="${name}"] .project-desc`);
+  const before = await next.boundingBox();
+  const box = await link.boundingBox();
+  if (!box || !before) throw new Error("no boxes");
+  // The end of the name, where a changing width would slide the text out from under the pointer.
+  await page.mouse.move(box.x + box.width - 8, box.y + box.height - 8);
+  await page.waitForTimeout(120);
+  expect((await next.boundingBox())?.y).toBe(before.y);
+  await expect(link).toHaveText(name, { timeout: 3000 });
+});
+
+test("the seal stops drawing once the pointer rests", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no resting pointer on a phone");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const w = window as unknown as { frames_: number };
+    w.frames_ = 0;
+    const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (cb) => {
+      w.frames_++;
+      return raf(cb);
+    };
+  });
+  await open(page);
+  const box = await page.locator("canvas[data-glyphs]").boundingBox();
+  if (!box) throw new Error("no canvas box");
+  for (let i = 0; i < 10; i++) await page.mouse.move(box.x + box.width * (0.4 + i * 0.02), box.y + box.height / 2);
+  await page.waitForTimeout(4000);
+  const a = await page.evaluate(() => (window as unknown as { frames_: number }).frames_);
+  await page.waitForTimeout(1000);
+  const b = await page.evaluate(() => (window as unknown as { frames_: number }).frames_);
+  expect(b - a).toBe(0);
+});
+
 test("pointing at a project shows its screenshot beside the pointer and redrafts its name", async ({
   page,
   isMobile,
