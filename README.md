@@ -1,16 +1,16 @@
 # 0-draft.github.io
 
-<img alt="The 0-draft desk" src="public/og.jpg">
+<img alt="The 0-draft index" src="public/og.jpg">
 
-Everything public in the [0-draft](https://github.com/0-draft) org, pulled as proofs and laid out on a print-shop desk at night: <https://0-draft.github.io/>.
+Everything public in the [0-draft](https://github.com/0-draft) org, as one index: <https://0-draft.github.io/>.
 
-Drag the desk to look around and pinch (or press `+` and `-`) to zoom. Break the wax seal on a sheet and the real site opens right on the desk. The blackjack and baccarat tables are read live from the [casino](https://github.com/0-draft/casino) README, so you can place a bet from here. Prefer a plain page? Press "List view".
+A catalog row per project up top, then a section per group with a screenshot card for each. Press Preview and a project site opens in a frame over the page. The blackjack and baccarat tables are read live from the [casino](https://github.com/0-draft/casino) README, so you can place a bet from here. Light and dark follow the system, and the whole page works without JavaScript.
 
 ## How it works
 
 - `scripts/sync.ts` pulls the org's public repos (archived repos, forks, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out), the live region of each README game, and the latest dev.to articles into `src/data/`. A source that fails keeps its previous file.
-- `src/data/groups.ts` decides which pile a repo sits in. A new repo that isn't filed there shows up on its own pile on the next build.
-- `src/lib/desk.ts` holds where each sheet sits on the desk. `src/scripts/desk.ts` is the camera: pan, zoom, the minimap and the live frame. It has no dependencies.
+- `src/data/groups.ts` decides which section a repo is in and what kind of thing it is. A new repo that isn't filed there shows up in a "New" section on the next build.
+- `src/lib/projects.ts` turns the groups into sections. `src/scripts/site.ts` adds the Preview dialog and the switch and fold for the README tables. It has no dependencies.
 - `src/assets/shots/` holds a screenshot per project, named after the repo. `scripts/shoot.ts` takes the missing ones; `--all` retakes every one.
 
 ## CI
@@ -37,6 +37,5 @@ Astro 7, plain CSS, Node 24 or newer.
 
 ## Adding a repo
 
-1. Add its name to a group in `src/data/groups.ts`.
-2. Give it a spot in `src/lib/desk.ts`.
-3. Run `node scripts/shoot.ts`, or wait for the weekly shots workflow, to get its screenshot at `src/assets/shots/<repo>.png`.
+1. Add its name to a group in `src/data/groups.ts`, and its kind to `kinds` there.
+2. Run `node scripts/shoot.ts`, or wait for the weekly shots workflow, to get its screenshot at `src/assets/shots/<repo>.png`.

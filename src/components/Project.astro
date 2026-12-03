@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+// One project in the index: its screenshot (or a typeset stand-in), name, description and facts.
+// The whole card is a link to the project; Preview and Source sit above that link.
+import type { ImageMetadata } from "astro";
+import { ago, framable, kind, type Repo, site } from "../lib/projects.ts";
+
+interface Props {
+  repo: Repo;
+  wide?: boolean;
+}
+const { repo, wide = false } = Astro.props;
+
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
+const shot = shots[`../assets/shots/${repo.name}.png`]?.default;
+const live = framable(repo);
+const home = site(repo);
+const href = home ?? repo.url;
+---
+
+<article class:list={["project", { "project-wide": wide }]} id={repo.name} aria-labelledby={`${repo.name}-title`}>
+  <div class="project-media">
+    {
+      Astro.slots.has("default") ? (
+        <slot />
+      ) : shot ? (
+        <Image src={shot} alt="" width={960} densities={[1, 2]} quality={80} format="webp" />
+      ) : (
+        <div class="project-blank" aria-hidden="true">
+          <span class="blank-name">{repo.name}</span>
+          <span class="blank-kind">{repo.language ?? "repo"} · runs locally</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="project-body">
+    <h3 id={`${repo.name}-title`}>
+      <a class="project-link" href={href}>{repo.name}</a>
+      <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"></path></svg>
+    </h3>
+    <p class="project-desc">{repo.description}</p>
+    <ul class="project-facts" aria-label="Facts">
+      <li class="fact-kind">{kind(repo)}</li>
+      {repo.language && <li>{repo.language}</li>}
+      <li>Updated {ago(repo.pushedAt)}</li>
+      {repo.stars > 0 && <li>{repo.stars === 1 ? "1 star" : `${repo.stars} stars`}</li>}
+    </ul>
+    <p class="project-actions">
+      {
+        live && (
+          <button type="button" class="action" data-preview={live} data-title={repo.name} aria-label={`Preview ${repo.name}`}>
+            Preview
+          </button>
+        )
+      }
+      <a class="action" href={repo.url} aria-label={`${repo.name} source on GitHub`}>Source</a>
+    </p>
+  </div>
+</article>

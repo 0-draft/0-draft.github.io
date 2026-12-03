@@ -65,12 +65,13 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ github.event.pull_request.number }}
 
-            This is https://0-draft.github.io/, a static Astro 7 site that lays the 0-draft
-            org's public repos out on a pannable, zoomable desk. scripts/sync.ts pulls repos,
-            README game boards and dev.to articles into src/data at build time.
-            src/scripts/desk.ts is a dependency-free camera (pan, zoom, minimap, live
-            iframe); src/lib/readme.ts turns README HTML into data so nothing is injected as
-            raw HTML; src/styles/desk.css is plain layered CSS.
+            This is https://0-draft.github.io/, a static Astro 7 site that indexes the 0-draft
+            org's public repos: a catalog of rows, then a section per group with a card per
+            project. scripts/sync.ts pulls repos, README game boards and dev.to articles into
+            src/data at build time. src/scripts/site.ts adds a Preview dialog (a sandboxed
+            iframe), the table switch and fold for the README games, and nothing else;
+            src/lib/readme.ts turns README HTML into data so nothing is injected as raw HTML;
+            src/styles/site.css is plain layered CSS.
 
             Do not repeat what CI already does. Biome, astro check, the Vitest unit tests and
             Playwright (Chromium, WebKit, a phone, and no-JS) run on this PR already.
@@ -84,20 +85,19 @@ jobs:
 
             2. The CSP. astro.config.mjs hashes scripts and styles. A new inline style
                attribute, external host or iframe origin either breaks under the policy or
-               quietly loosens it. Positions are applied through the CSSOM for this reason.
+               quietly loosens it.
 
-            3. Two views, one DOM. The desk and the list view (also the no-JS view) share
-               markup. A change that only works with the camera running, a media query that
-               changes world-space layout in desk mode, or content that disappears without
-               JavaScript is a regression.
+            3. The page without JavaScript. Every project, both README tables and every
+               article must still be there; scripts only fold, switch and preview. Content
+               that disappears without JavaScript is a regression.
 
-            4. Input and focus. Pointer, wheel, pinch, Safari gesture events and the
-               keyboard all drive the same camera. Watch for drags that swallow link clicks,
-               focus that lands off screen, Escape not closing the live frame, and motion
-               that ignores prefers-reduced-motion.
+            4. Input and focus. Each card is one link with Preview and Source above its hit
+               area; watch for buttons the card link swallows, focus not returning to Preview
+               when the dialog closes, the frame not unloading on close, and motion that
+               ignores prefers-reduced-motion.
 
             5. Sync failure modes. A failing source must keep its previous file rather
-               than emptying the desk.
+               than emptying the page.
 
             Post findings as inline comments on the lines they concern. Use one
             top-level comment for the summary, posted with
