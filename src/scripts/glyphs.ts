@@ -1,9 +1,10 @@
 // The seal, typeset from the org's own words. The mascot image is sampled into a grid; every
 // inked cell gets the next character of a string made of the project names, so the robot is
 // literally drawn with what 0-draft has made. A pointer near it knocks glyphs loose and they
-// redraft themselves back into place. Without a script, or before this runs, the plain seal shows.
+// redraft themselves back into place; the name under the pointer lights up, and a click on it
+// goes to that project's row. Without a script, or before this runs, the plain seal shows.
 
-const NOISE = "!#$%&*+-/0123456789<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_{|}~";
+const NOISE = "abcdefghijklmnopqrstuvwxyz0123456789-_/<>";
 const noise = () => NOISE[(Math.random() * NOISE.length) | 0];
 
 interface Cell {
@@ -14,8 +15,14 @@ interface Cell {
   ch: string;
   home: string;
   heart: boolean;
-  ink: number;
+  alpha: number;
+  word: number;
   loose: number;
+}
+
+interface Word {
+  text: string;
+  target: HTMLElement | null;
 }
 
 function sample(img: HTMLImageElement, cols: number, rows: number) {
@@ -54,11 +61,21 @@ function sample(img: HTMLImageElement, cols: number, rows: number) {
 function start(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
   const src = canvas.dataset.src;
-  const words = `${canvas.dataset.words ?? "0-draft"} `;
   if (!ctx || !src) return;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const img = new Image();
   img.src = src;
+
+  // The words, each knowing the row it names (if any), and for every character which word it is in.
+  const words: Word[] = (canvas.dataset.words ?? "0-draft").split(" ").map((text) => ({
+    text,
+    target: document.getElementById(text)?.closest<HTMLElement>(".project, .articles") ?? null,
+  }));
+  const chars: { ch: string; word: number }[] = [];
+  words.forEach((w, i) => {
+    for (const ch of w.text) chars.push({ ch, word: i });
+    chars.push({ ch: " ", word: -1 });
+  });
 
   let cells: Cell[] = [];
   let cell = 8;
@@ -69,8 +86,10 @@ function start(canvas: HTMLCanvasElement) {
   let running = false;
   let visible = true;
   let lastMove = -1e9;
+  let lit = -1;
   const pointer = { x: -1e4, y: -1e4 };
-  const colors = { ink: "#f2f0ea", heart: "#e1252c" };
+  const colors = { ink: "#f2f0ea", heart: "#e1252c", back: "#000" };
+  let family = "monospace";
 
   const layout = () => {
     const box = canvas.getBoundingClientRect();
@@ -83,29 +102,34 @@ function start(canvas: HTMLCanvasElement) {
     const style = getComputedStyle(canvas);
     colors.ink = style.getPropertyValue("--glyph-ink").trim() || colors.ink;
     colors.heart = style.getPropertyValue("--glyph-heart").trim() || colors.heart;
+    colors.back = style.getPropertyValue("--glyph-back").trim() || colors.back;
+    family = style.getPropertyValue("--glyph-font").trim() || family;
     const size = Math.min(H, (W * img.naturalHeight) / img.naturalWidth);
-    // About 150 columns across, but never glyphs so small they turn to noise.
-    cell = Math.max(3, Math.round(size / 150));
+    // Big enough that the names can be read in the face, small enough that it is still a face.
+    cell = Math.max(5, Math.round(size / 105));
     const cols = Math.floor((size * img.naturalWidth) / img.naturalHeight / cell);
     const rows = Math.floor(size / cell);
     const ox = (W - cols * cell) / 2;
     const oy = (H - rows * cell) / 2;
     let k = 0;
     cells = sample(img, cols, rows).map((c) => {
-      const ch = words[k++ % words.length];
+      // Spaces are skipped so every inked cell carries a letter.
+      let at = chars[k++ % chars.length];
+      if (at.ch === " ") at = chars[k++ % chars.length];
       const hx = ox + c.x * cell;
       const hy = oy + c.y * cell;
       // The first time, glyphs fly in from anywhere; after a resize they just move.
-      const fresh = !born;
+      const fresh = !born && !still.matches;
       return {
         hx,
         hy,
-        x: fresh && !still.matches ? Math.random() * W : hx,
-        y: fresh && !still.matches ? Math.random() * H : hy,
-        ch,
-        home: ch,
+        x: fresh ? Math.random() * W : hx,
+        y: fresh ? Math.random() * H : hy,
+        ch: at.ch,
+        home: at.ch,
         heart: c.heart,
-        ink: c.ink,
+        alpha: c.heart ? 1 : Math.min(1, 0.35 + c.ink * 0.7),
+        word: at.word,
         loose: 0,
       };
     });
@@ -114,16 +138,24 @@ function start(canvas: HTMLCanvasElement) {
     wake();
   };
 
+  // Once the glyphs have landed, a single ring runs out from the middle: the seal shows it can move.
+  const RIPPLE_AT = 1500;
+  const RIPPLE_FOR = 1300;
+
   const draw = (now: number) => {
     running = false;
-    const t = still.matches ? 1 : Math.min(1, (now - born) / 1600);
+    const t = still.matches ? 1 : Math.min(1, (now - born) / 1400);
     const ease = 1 - (1 - t) ** 3;
+    const rt = still.matches ? 1 : (now - born - RIPPLE_AT) / RIPPLE_FOR;
+    const ring = rt > 0 && rt < 1 ? rt * Math.hypot(W, H) * 0.6 : -1;
+    const band = cell * 6;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.font = `500 ${cell * 1.08}px ${getComputedStyle(canvas).getPropertyValue("--glyph-font") || "monospace"}`;
+    ctx.font = `600 ${cell * 1.15}px ${family}`;
     ctx.textBaseline = "top";
-    const reach = cell * 10;
-    let busy = t < 1;
+    const reach = cell * 18;
+    let busy = t < 1 || (rt > -0.2 && rt < 1);
+    let fill = "";
     for (const c of cells) {
       let tx = c.hx;
       let ty = c.hy;
@@ -132,26 +164,60 @@ function start(canvas: HTMLCanvasElement) {
       const d = Math.hypot(dx, dy);
       if (d < reach && d > 0) {
         const f = 1 - d / reach;
-        tx += (dx / d) * f * reach * 0.38;
-        ty += (dy / d) * f * reach * 0.38;
-        if (!still.matches && Math.random() < 0.3 * f) c.ch = noise();
+        tx += (dx / d) * f * reach * 0.6;
+        ty += (dy / d) * f * reach * 0.6;
+        if (!still.matches && Math.random() < 0.55 * f) c.ch = noise();
         c.loose = 1;
       } else if (c.loose > 0) {
-        c.loose -= 0.025;
-        if (c.loose <= 0 || Math.random() < 0.06) c.ch = c.home;
+        c.loose -= 0.02;
+        if (c.loose <= 0 || Math.random() < 0.05) c.ch = c.home;
       }
-      const k = t < 1 ? 0.04 + ease * 0.22 : 0.16;
+      if (ring > 0) {
+        const cx = c.hx - W / 2;
+        const cy = c.hy - H / 2;
+        const r = Math.hypot(cx, cy) || 1;
+        const off = Math.abs(r - ring);
+        if (off < band) {
+          const f = (1 - off / band) * (1 - rt);
+          tx += (cx / r) * f * cell * 2.4;
+          ty += (cy / r) * f * cell * 2.4;
+          if (Math.random() < 0.4 * f) c.ch = noise();
+          c.loose = Math.max(c.loose, 0.5);
+        }
+      }
+      const k = t < 1 ? 0.04 + ease * 0.22 : 0.1;
       c.x += (tx - c.x) * k;
       c.y += (ty - c.y) * k;
       if (Math.abs(tx - c.x) > 0.3 || Math.abs(ty - c.y) > 0.3 || c.ch !== c.home) busy = true;
-      ctx.fillStyle = c.heart ? colors.heart : colors.ink;
-      ctx.globalAlpha = c.heart ? 1 : 0.38 + 0.62 * Math.min(1, c.ink);
-      const scrambling = t < 1 && Math.random() > ease;
-      ctx.fillText(scrambling ? noise() : c.ch, c.x, c.y);
+      const on = lit >= 0 && c.word === lit;
+      const color = c.heart ? colors.heart : colors.ink;
+      if (color !== fill) {
+        ctx.fillStyle = color;
+        fill = color;
+      }
+      ctx.globalAlpha = on ? 1 : lit >= 0 ? c.alpha * 0.55 : c.alpha;
+      ctx.fillText(t < 1 && Math.random() > ease ? noise() : c.ch, c.x, c.y);
     }
     ctx.globalAlpha = 1;
+    if (lit >= 0) label(words[lit].text);
     // Keep drawing only while something is moving, so an idle page costs nothing.
     if ((busy || now - lastMove < 400) && visible) wake();
+  };
+
+  // The lit name, set beside the pointer on a black slip so it reads over the glyphs.
+  const label = (text: string) => {
+    ctx.font = `600 ${Math.max(14, cell * 1.9)}px ${family}`;
+    const w = ctx.measureText(text).width;
+    const pad = 8;
+    const h = Math.max(14, cell * 1.9) + pad * 1.4;
+    let x = pointer.x + 18;
+    let y = pointer.y + 18;
+    if (x + w + pad * 2 > W) x = pointer.x - 18 - w - pad * 2;
+    if (y + h > H) y = pointer.y - 18 - h;
+    ctx.fillStyle = colors.back;
+    ctx.fillRect(x, y, w + pad * 2, h);
+    ctx.fillStyle = colors.ink;
+    ctx.fillText(text, x + pad, y + pad * 0.75);
   };
 
   const wake = () => {
@@ -160,16 +226,38 @@ function start(canvas: HTMLCanvasElement) {
     requestAnimationFrame(draw);
   };
 
+  // Which named word sits under the pointer: looked up by where the glyphs live, not where
+  // they have been pushed, so the answer does not jump around while they move.
+  const pick = () => {
+    let best = -1;
+    let bestD = (cell * 2.2) ** 2;
+    for (const c of cells) {
+      if (c.word < 0 || !words[c.word].target) continue;
+      const d = (c.hx + cell / 2 - pointer.x) ** 2 + (c.hy + cell / 2 - pointer.y) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = c.word;
+      }
+    }
+    if (best !== lit) {
+      lit = best;
+      canvas.style.cursor = lit >= 0 ? "pointer" : "";
+    }
+  };
+
   const move = (e: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
     pointer.x = e.clientX - box.left;
     pointer.y = e.clientY - box.top;
     lastMove = performance.now();
+    pick();
     wake();
   };
   const leave = () => {
     pointer.x = -1e4;
     pointer.y = -1e4;
+    lit = -1;
+    canvas.style.cursor = "";
     wake();
   };
   // The pointer is read off the whole hero, so the glyphs react before it reaches the seal itself.
@@ -178,6 +266,13 @@ function start(canvas: HTMLCanvasElement) {
   hero.addEventListener("pointerdown", move);
   hero.addEventListener("pointerleave", leave);
   hero.addEventListener("pointercancel", leave);
+  canvas.addEventListener("click", () => {
+    const row = lit >= 0 ? words[lit].target : null;
+    if (!row) return;
+    row.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "center" });
+    // The name redraws itself on arrival (site.ts), as if it came from the seal.
+    row.querySelector("[data-redraft]")?.dispatchEvent(new Event("redraft"));
+  });
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

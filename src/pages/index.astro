@@ -1,6 +1,7 @@
 ---
 import { Font, Image } from "astro:assets";
 import seal from "../assets/seal.png";
+import sealWhite from "../assets/seal-white.png";
 import Blocks from "../components/Blocks.astro";
 import Project from "../components/Project.astro";
 import articles from "../data/articles.json";
@@ -59,7 +60,7 @@ const words = [
 
     <header class="top">
       <a class="brand" href="/" aria-label="0-draft, home">
-        <Image src={seal} alt="" width={30} densities={[1, 2]} format="webp" />
+        <Image src={sealWhite} alt="" width={30} densities={[1, 2]} format="webp" />
         <span>0-draft</span>
       </a>
       <nav class="top-nav" aria-label="Sections">
@@ -75,14 +76,17 @@ const words = [
           <h1 id="hero-title">0-draft</h1>
           <p class="hero-lede">Raw outputs, researches, and unpolished tools. Everything here is v0.</p>
           <p class="hero-facts">
-            {count} projects, {live} of them live sites, last pushed {date(latest)}. Membership is open; the password is
-            a GitHub account.
+            {count} projects, {live} of them live sites, last pushed <span class="nowrap">{date(latest)}</span>.
+            Membership is open; the password is a GitHub account.
+          </p>
+          <p class="hero-hint" aria-hidden="true">
+            The seal is set in the names of the projects below. Run the pointer through it, and pick a name to go to it.
           </p>
         </div>
         <div class="hero-seal">
           <Image
             class="seal-plain"
-            src={seal}
+            src={sealWhite}
             alt="The 0-draft seal: a robot face under a black beret with a red heart"
             width={640}
             densities={[1, 2]}
@@ -92,9 +96,6 @@ const words = [
           />
           <canvas class="seal-glyphs" data-glyphs data-src={seal.src} data-words={words} aria-hidden="true"></canvas>
         </div>
-        <p class="hero-hint" aria-hidden="true">
-          The seal is set in the names of everything below. Run the pointer, or a finger, through it.
-        </p>
       </section>
 
       <div class="work" id="work" tabindex="-1">
@@ -161,7 +162,7 @@ const words = [
     </main>
 
     <footer class="foot">
-      <Image src={seal} alt="" width={72} densities={[1, 2]} format="webp" />
+      <Image src={sealWhite} alt="" width={72} densities={[1, 2]} format="webp" />
       <p>
         0-draft is one engineer's drafts, kept in public on <a href="https://github.com/0-draft">GitHub</a> and written
         up on <a href="https://dev.to/kanywst">dev.to</a>. This page rebuilds itself from the org every day (<a

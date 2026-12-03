@@ -48,6 +48,35 @@ test("the seal is typeset from the project names, and the plain seal steps aside
   expect(inked).toBeGreaterThan(1000);
 });
 
+test("a name picked out of the seal leads to its project", async ({ page, isMobile }) => {
+  test.skip(isMobile, "picked with a mouse here; a tap does the same");
+  await open(page);
+  const canvas = page.locator("canvas[data-glyphs]");
+  await expect(canvas).toHaveClass(/is-drawn/);
+  const box = await canvas.boundingBox();
+  if (!box) throw new Error("no canvas box");
+  // Sweep across the seal until the pointer lands on a project name.
+  let found = false;
+  for (let y = 0.2; y < 0.9 && !found; y += 0.05) {
+    for (let x = 0.2; x < 0.8 && !found; x += 0.03) {
+      await page.mouse.move(box.x + box.width * x, box.y + box.height * y);
+      found = (await canvas.evaluate((c) => c.style.cursor)) === "pointer";
+    }
+  }
+  expect(found).toBe(true);
+  await page.mouse.down();
+  await page.mouse.up();
+  // The page has scrolled to a row, and that row sits on screen.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+  const onScreen = await page.evaluate(() =>
+    [...document.querySelectorAll(".project, .articles")].some((r) => {
+      const b = r.getBoundingClientRect();
+      return b.top >= -1 && b.top < window.innerHeight / 2;
+    }),
+  );
+  expect(onScreen).toBe(true);
+});
+
 test("pointing at a project shows its screenshot beside the pointer and redrafts its name", async ({
   page,
   isMobile,
@@ -61,6 +90,13 @@ test("pointing at a project shows its screenshot beside the pointer and redrafts
   await link.hover();
   await expect(page.locator(".peek")).toHaveClass(/is-on/);
   await expect(page.locator(".peek")).toHaveCSS("background-image", /_astro/);
+  // It rides beside the name, never over it.
+  const peekBox = await page.locator(".peek").boundingBox();
+  const linkBox = await link.boundingBox();
+  if (peekBox && linkBox) {
+    const apart = peekBox.x >= linkBox.x + linkBox.width || peekBox.x + peekBox.width <= linkBox.x;
+    expect(apart).toBe(true);
+  }
   // The letters settle back on the real name, and the accessible name never changes.
   await expect(link).toHaveAttribute("aria-label", framable?.name ?? "");
   await expect(link).toHaveText(framable?.name ?? "");

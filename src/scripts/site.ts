@@ -47,7 +47,8 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("[data-preview
 
 /* ---------- Redraft: a name scrambles, then settles letter by letter ---------- */
 
-const SCRAMBLE = "!#$%&*+-/0123456789<=>?@abcdefghijklmnopqrstuvwxyz";
+// Lower-case letters and digits only, so the name keeps roughly its width while it moves.
+const SCRAMBLE = "abcdefghijklmnopqrstuvwxyz0123456789";
 const timers = new WeakMap<HTMLElement, number>();
 
 function redraft(el: HTMLElement) {
@@ -56,6 +57,14 @@ function redraft(el: HTMLElement) {
   el.dataset.text = text;
   // The accessible name stays the real one while the letters are moving.
   el.setAttribute("aria-label", text);
+  if (!timers.has(el)) {
+    // Hold the box at its real size, so the row below does not jump while the letters change.
+    const box = el.getBoundingClientRect();
+    el.style.width = `${box.width}px`;
+    el.style.height = `${box.height}px`;
+    // A one-line name stays on one line even if the stand-in letters run a little wider.
+    if (box.height < Number.parseFloat(getComputedStyle(el).fontSize) * 1.4) el.style.whiteSpace = "nowrap";
+  }
   cancelAnimationFrame(timers.get(el) ?? 0);
   const start = performance.now();
   const step = (now: number) => {
@@ -67,7 +76,13 @@ function redraft(el: HTMLElement) {
     }
     el.textContent = out;
     if (settled < text.length) timers.set(el, requestAnimationFrame(step));
-    else el.textContent = text;
+    else {
+      el.textContent = text;
+      el.style.width = "";
+      el.style.height = "";
+      el.style.whiteSpace = "";
+      timers.delete(el);
+    }
   };
   timers.set(el, requestAnimationFrame(step));
 }
@@ -75,6 +90,7 @@ function redraft(el: HTMLElement) {
 for (const el of document.querySelectorAll<HTMLElement>("[data-redraft]")) {
   el.addEventListener("pointerenter", () => redraft(el));
   el.addEventListener("focus", () => redraft(el));
+  el.addEventListener("redraft", () => redraft(el));
 }
 
 /* ---------- Peek: the screenshot follows the pointer over a project ---------- */
@@ -95,13 +111,15 @@ if (peek) {
     if (Math.abs(target.x - at.x) > 0.5 || Math.abs(target.y - at.y) > 0.5) raf = requestAnimationFrame(follow);
     else raf = 0;
   };
+  let name: DOMRect | null = null;
   const place = (e: PointerEvent) => {
     const w = peek.offsetWidth;
     const h = peek.offsetHeight;
-    // Above and to the right of the pointer, clear of the name it is pointing at; flipped
-    // to the left near the right edge and below near the top.
-    target.x = e.clientX + 32 + w > window.innerWidth ? e.clientX - 32 - w : e.clientX + 32;
-    target.y = e.clientY - 40 - h < 16 ? e.clientY + 48 : e.clientY - 40 - h;
+    // Beside the name, never over it, and level with the pointer: it rides along the row
+    // instead of covering the name being read or the row above.
+    const right = Math.max(e.clientX, name?.right ?? e.clientX) + 32;
+    target.x = right + w > window.innerWidth - 16 ? Math.max(16, (name?.left ?? e.clientX) - 32 - w) : right;
+    target.y = Math.min(Math.max(16, e.clientY - h / 2), window.innerHeight - 16 - h);
     if (!raf) raf = requestAnimationFrame(follow);
   };
   for (const row of document.querySelectorAll<HTMLElement>(".project[data-peek]")) {
@@ -114,6 +132,7 @@ if (peek) {
         peek.style.backgroundImage = `url("${src}")`;
         shown = src;
       }
+      name = link.getBoundingClientRect();
       // Start from where the pointer is instead of sliding in from the last row.
       place(e);
       at.x = target.x;

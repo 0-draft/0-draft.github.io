@@ -132,7 +132,6 @@
   .brand img {
     width: 30px;
     height: 30px;
-    filter: invert(1) hue-rotate(180deg);
   }
   .top-nav {
     display: flex;
@@ -181,11 +180,14 @@
     text-wrap: balance;
   }
   .hero-facts {
-    max-width: 44ch;
+    max-width: 40ch;
     margin-top: 24px;
     color: var(--dim);
     font-size: 15px;
     text-wrap: pretty;
+  }
+  .nowrap {
+    white-space: nowrap;
   }
   .hero-seal {
     position: relative;
@@ -194,6 +196,15 @@
     max-height: calc(100svh - 160px);
     aspect-ratio: 900 / 860;
     justify-self: end;
+  }
+  @media (min-width: 1600px) {
+    .hero {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .hero-seal {
+      max-height: calc(100svh - 120px);
+      justify-self: center;
+    }
   }
   .seal-plain,
   .seal-glyphs {
@@ -204,14 +215,13 @@
   }
   .seal-plain {
     object-fit: contain;
-    /* black lines on white, turned to white on black; the heart stays red */
-    filter: invert(1) hue-rotate(180deg);
     opacity: 0.9;
     transition: opacity 0.6s;
   }
   .seal-glyphs {
     --glyph-ink: var(--paper);
     --glyph-heart: var(--heart);
+    --glyph-back: var(--ink);
     --glyph-font: var(--mono);
     cursor: crosshair;
   }
@@ -219,13 +229,15 @@
     opacity: 0;
   }
   .hero-hint {
-    position: absolute;
-    right: var(--edge);
-    bottom: 28px;
-    max-width: 30ch;
-    color: var(--faint);
-    font-size: 13px;
-    text-align: right;
+    max-width: 40ch;
+    margin-top: 16px;
+    color: var(--dim);
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  /* Without the script the seal is a picture, and there is nothing to run a pointer through. */
+  html:not(.ready) .hero-hint {
+    display: none;
   }
   @media (max-width: 860px) {
     .hero {
@@ -238,10 +250,6 @@
       max-height: 62svh;
       justify-self: center;
     }
-    .hero-hint {
-      position: static;
-      text-align: left;
-    }
   }
 
   /* ---------- work ---------- */
@@ -252,7 +260,7 @@
     outline: none;
   }
   .group {
-    padding-top: clamp(96px, 12vw, 176px);
+    padding-top: clamp(72px, 8vw, 120px);
   }
   .group-head {
     display: grid;
@@ -262,8 +270,10 @@
     padding-bottom: 20px;
   }
   .group-head h2 {
-    font-size: 17px;
-    font-weight: 600;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    font-variation-settings: "wdth" 62;
+    line-height: 1.1;
   }
   .group-head p {
     max-width: 52ch;
@@ -282,13 +292,12 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 24px;
     align-items: center;
-    margin-top: clamp(120px, 16vw, 240px);
+    margin-top: clamp(80px, 10vw, 140px);
     padding: 40px var(--edge) 56px;
     border-top: 1px solid var(--rule);
   }
   .foot img {
     width: 72px;
-    filter: invert(1) hue-rotate(180deg);
   }
   .foot p {
     max-width: 62ch;
@@ -313,16 +322,18 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
     grid-template-areas:
       "name facts"
-      "desc actions"
+      "name actions"
+      "desc ."
       "shot shot"
       "extra extra";
-    gap: 14px var(--edge);
-    padding-block: 26px 30px;
+    grid-template-rows: auto 1fr;
+    gap: 12px var(--edge);
+    padding-block: 22px 24px;
     border-bottom: 1px solid var(--rule);
   }
   .project-name {
     grid-area: name;
-    font-size: clamp(44px, 6.6vw, 112px);
+    font-size: clamp(40px, 5.6vw, 96px);
     font-weight: 800;
     font-variation-settings: "wdth" 62;
     line-height: 0.9;
@@ -331,6 +342,7 @@
     transition: color 0.25s;
   }
   .project-link {
+    display: inline-block;
     text-decoration: none;
   }
   /* Pointing at one project pushes the rest back. */
@@ -349,8 +361,8 @@
     font-size: 14px;
   }
   .project-facts dt {
-    color: var(--faint);
-    font-size: 12px;
+    color: var(--dim);
+    font-size: 13px;
   }
   .project-facts dd {
     color: var(--paper);
@@ -368,6 +380,7 @@
     display: flex;
     gap: 20px;
     align-self: start;
+    margin-top: 4px;
     font-size: 15px;
   }
   .project-actions button,
@@ -403,6 +416,7 @@
     .articles {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "name" "facts" "desc" "shot" "actions" "extra";
+      grid-template-rows: none;
     }
     .project-facts {
       padding-top: 4px;
@@ -421,11 +435,13 @@
     top: 0;
     left: 0;
     z-index: 15;
-    width: min(440px, 32vw);
+    width: min(400px, 28vw);
     aspect-ratio: 16 / 10;
     background: center top / cover no-repeat var(--rule);
     border-radius: 3px;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12),
+      0 20px 60px rgb(0 0 0 / 0.6);
     pointer-events: none;
     opacity: 0;
     scale: 0.92;
@@ -463,8 +479,8 @@
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 160px;
-    background: linear-gradient(transparent, var(--felt) 80%);
+    height: 220px;
+    background: linear-gradient(transparent, var(--felt) 55%);
     pointer-events: none;
   }
   .tables-switch {
@@ -599,7 +615,7 @@
   /* ---------- articles ---------- */
   .articles-head {
     grid-area: name;
-    font-size: clamp(44px, 6.6vw, 112px);
+    font-size: clamp(40px, 5.6vw, 96px);
     font-weight: 800;
     font-variation-settings: "wdth" 62;
     line-height: 0.9;
