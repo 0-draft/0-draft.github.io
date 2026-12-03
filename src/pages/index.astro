@@ -1,5 +1,6 @@
 ---
 import { Font, getImage, Image } from "astro:assets";
+import devtoMark from "../assets/marks/dev.to.png";
 import seal from "../assets/seal.png";
 import sealWhite from "../assets/seal-white.png";
 import Blocks from "../components/Blocks.astro";
@@ -139,6 +140,7 @@ const words = [
                   ) : repo.name === "dev.to" ? (
                     <li class="articles" id={repo.name}>
                       <h3 class="articles-head">
+                        <Image class="mark" src={devtoMark} alt="" width={96} densities={[1, 2]} format="webp" />
                         <a href={repo.homepage ?? repo.url}>Articles on dev.to</a>
                       </h3>
                       <ol class="article-list">

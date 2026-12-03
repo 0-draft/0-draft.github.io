@@ -343,6 +343,19 @@
     overflow-wrap: anywhere;
     transition: color 0.25s;
   }
+  /* The project's seal, set before its name like a stamp at the head of a page. */
+  .project-name,
+  .articles-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.22em;
+  }
+  /* Level with the first line, so a name that wraps keeps its seal at the top. */
+  .mark {
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+  }
   .project-link {
     display: inline-block;
     text-decoration: none;
