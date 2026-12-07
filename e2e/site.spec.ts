@@ -132,12 +132,15 @@ test("pointing at a project shows its screenshot beside the pointer and redrafts
   await expect(page.locator(".peek")).toHaveClass(/is-on/);
   await expect(page.locator(".peek")).toHaveCSS("background-image", /_astro/);
   // It rides beside the name, never over it.
-  const peekBox = await page.locator(".peek").boundingBox();
-  const linkBox = await link.boundingBox();
-  if (peekBox && linkBox) {
-    const apart = peekBox.x >= linkBox.x + linkBox.width || peekBox.x + peekBox.width <= linkBox.x;
-    expect(apart).toBe(true);
-  }
+  await expect
+    .poll(async () => {
+      const peekBox = await page.locator(".peek").boundingBox();
+      const linkBox = await link.boundingBox();
+      return (
+        !!peekBox && !!linkBox && (peekBox.x >= linkBox.x + linkBox.width || peekBox.x + peekBox.width <= linkBox.x)
+      );
+    })
+    .toBe(true);
   // The letters settle back on the real name, and the accessible name never changes.
   await expect(link).toHaveAttribute("aria-label", framable?.name ?? "");
   await expect(link).toHaveText(framable?.name ?? "");
