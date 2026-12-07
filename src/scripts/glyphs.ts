@@ -147,7 +147,10 @@ function start(canvas: HTMLCanvasElement) {
   const RIPPLE_AT = 1500;
   const RIPPLE_FOR = 1300;
 
-  const draw = (now: number) => {
+  const draw = () => {
+    // Use the same clock as pointer events; WebKit's RAF timestamp can drift
+    // from performance.now(), which would keep the intro and settling loop alive.
+    const now = performance.now();
     running = false;
     const t = still.matches ? 1 : Math.min(1, (now - born) / 1400);
     const ease = 1 - (1 - t) ** 3;
