@@ -99,12 +99,12 @@ test("the seal stops drawing once the pointer rests", async ({ page, isMobile })
   test.skip(isMobile, "no resting pointer on a phone");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
-    const w = window as unknown as { frames_: number };
-    w.frames_ = 0;
-    const raf = window.requestAnimationFrame.bind(window);
-    window.requestAnimationFrame = (cb) => {
-      w.frames_++;
-      return raf(cb);
+    const w = window as unknown as { glyphPaints_: number };
+    w.glyphPaints_ = 0;
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (...args) {
+      w.glyphPaints_++;
+      return fillText.apply(this, args);
     };
   });
   await open(page);
@@ -112,9 +112,9 @@ test("the seal stops drawing once the pointer rests", async ({ page, isMobile })
   if (!box) throw new Error("no canvas box");
   for (let i = 0; i < 10; i++) await page.mouse.move(box.x + box.width * (0.4 + i * 0.02), box.y + box.height / 2);
   await page.waitForTimeout(4000);
-  const a = await page.evaluate(() => (window as unknown as { frames_: number }).frames_);
+  const a = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
   await page.waitForTimeout(1000);
-  const b = await page.evaluate(() => (window as unknown as { frames_: number }).frames_);
+  const b = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
   expect(b - a).toBe(0);
 });
 
