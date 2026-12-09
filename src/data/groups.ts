@@ -12,7 +12,7 @@ export const groups: Group[] = [
     id: "aws",
     title: "AWS, drawn",
     blurb: "Interactive maps of how AWS actually works, from credentials to cables. English and Japanese.",
-    repos: ["aws-credentials", "aws-connectivity", "s3-atlas"],
+    repos: ["aws-credentials", "aws-connectivity", "aws-s3"],
   },
   {
     id: "security",
@@ -22,7 +22,7 @@ export const groups: Group[] = [
     repos: [
       "authz-playground",
       "identity-deep-dive",
-      "vpn-is-the-door",
+      "ransomware-via-vpn",
       "php2shell-anatomy",
       "why-hackers-dont-get-caught",
     ],
@@ -31,7 +31,7 @@ export const groups: Group[] = [
     id: "games",
     title: "Played in the README",
     blurb: "Open an issue to place a bet or make a move. GitHub Actions deals the cards and redraws the table.",
-    repos: ["casino"],
+    repos: ["readme-casino"],
   },
   {
     id: "writing",
@@ -49,7 +49,7 @@ export const groups: Group[] = [
     id: "tools",
     title: "Tools",
     blurb: "Runs on your own machine, next to Claude Code.",
-    repos: ["ccretro", "claude-english-coach"],
+    repos: ["claude-code-retro", "claude-english-coach"],
   },
 ];
 
@@ -63,16 +63,16 @@ export const fallback: Omit<Group, "repos"> = {
 export const kinds: Record<string, string> = {
   "aws-credentials": "Explainer",
   "aws-connectivity": "Explainer",
-  "s3-atlas": "Atlas",
+  "aws-s3": "Atlas",
   "authz-playground": "Playground",
   "identity-deep-dive": "Tracker",
-  "vpn-is-the-door": "Report",
+  "ransomware-via-vpn": "Report",
   "php2shell-anatomy": "Advisory",
   "why-hackers-dont-get-caught": "Explainer",
-  casino: "Game",
+  "readme-casino": "Game",
   "dev.to": "Articles",
   goi: "Reference",
   wtfe: "Reference",
-  ccretro: "CLI",
+  "claude-code-retro": "CLI",
   "claude-english-coach": "Template",
 };

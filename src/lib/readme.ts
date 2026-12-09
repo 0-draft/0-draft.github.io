@@ -138,10 +138,10 @@ export function parseBlocks(region: string): Block[] {
   return blocks;
 }
 
-// Each game is one live region of a README. Blackjack and baccarat share 0-draft/casino's README.
+// Each game is one live region of a README. Blackjack and baccarat share 0-draft/readme-casino's README.
 export const GAMES = {
-  blackjack: { repo: "casino", marker: "BLACKJACK" },
-  baccarat: { repo: "casino", marker: "BACCARAT" },
+  blackjack: { repo: "readme-casino", marker: "BLACKJACK" },
+  baccarat: { repo: "readme-casino", marker: "BACCARAT" },
 } as const;
 
 export type GameName = keyof typeof GAMES;

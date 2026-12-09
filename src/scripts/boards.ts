@@ -84,7 +84,7 @@ const seen = new Map<GameName, string>();
 
 async function refresh() {
   const targets = document.querySelectorAll<HTMLElement>("[data-game]");
-  // Games that share a README (blackjack and baccarat in 0-draft/casino) share one request.
+  // Games that share a README (blackjack and baccarat in 0-draft/readme-casino) share one request.
   const readmes = new Map<string, Promise<string | null>>();
   const read = (url: string) => {
     if (!readmes.has(url)) {

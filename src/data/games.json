@@ -6,29 +6,29 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/label-dealer.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/label-dealer.svg",
             "alt": "dealer",
             "w": 52,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/7S.svg",
-            "alt": "seven of spades",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/7C.svg",
+            "alt": "seven of clubs",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/9S.svg",
-            "alt": "nine of spades",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/2H.svg",
+            "alt": "two of hearts",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/KC.svg",
-            "alt": "king of clubs",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/TC.svg",
+            "alt": "ten of clubs",
             "w": 44,
             "h": 62
           }
@@ -36,29 +36,29 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/label-player.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/label-player.svg",
             "alt": "player",
             "w": 52,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/3D.svg",
-            "alt": "three of diamonds",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/AS.svg",
+            "alt": "ace of spades",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/7S.svg",
-            "alt": "seven of spades",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/8D.svg",
+            "alt": "eight of diamonds",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/AC.svg",
-            "alt": "ace of clubs",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/blank.svg",
+            "alt": "",
             "w": 44,
             "h": 62
           }
@@ -69,7 +69,7 @@
       "kind": "text",
       "segs": [
         {
-          "text": "Hand 12: the dealer busted with 26, @kanywst had soft 21, and it paid 1u. Pick a chip to deal hand 13."
+          "text": "Hand 13: the dealer had 19, @deepak-dulal had soft 19, and it ended level. Pick a chip to deal hand 14."
         }
       ]
     },
@@ -78,36 +78,36 @@
       "rows": [
         [
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bj%7Cbet+1+13&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bj%7Cbet+1+14&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "bet 1 unit",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bj%7Cbet+2+13&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bj%7Cbet+2+14&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "bet 2 units",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bj%7Cbet+5+13&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bj%7Cbet+5+14&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "bet 5 units",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bj%7Cbet+10+13&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bj%7Cbet+10+14&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "bet 10 units",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bj%7Cbet+25+13&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bj%7Cbet+25+14&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "bet 25 units",
             "w": 44,
             "h": 44
@@ -127,11 +127,11 @@
       "kind": "text",
       "segs": [
         {
-          "text": "Shoe 1 · 4.8 decks left · out of it: 7 8 7 8 2 2 Q T T 5 K K 7 9 3 3 J 9 3 7 7 A 9 K · "
+          "text": "Shoe 1 · 4.7 decks left · out of it: 2 Q T T 5 K K 7 9 3 3 J 9 3 7 7 A 9 K A 7 8 2 T · "
         },
         {
-          "text": "all 65",
-          "href": "https://github.com/0-draft/casino/blob/main/.github/blackjack.json"
+          "text": "all 70",
+          "href": "https://github.com/0-draft/readme-casino/blob/main/.github/blackjack.json"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "kind": "text",
       "segs": [
         {
-          "text": "-2u over 12 hands · 1 player · 0.1u lost to mistakes"
+          "text": "-2u over 13 hands · 2 players · 0.1u lost to mistakes"
         }
       ]
     },
@@ -152,6 +152,35 @@
         ""
       ],
       "rows": [
+        [
+          [
+            {
+              "text": "13"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "@deepak-dulal",
+              "href": "https://github.com/deepak-dulal"
+            }
+          ],
+          [
+            {
+              "text": "soft 19 (A 8)"
+            }
+          ],
+          [
+            {
+              "text": "19 (7 2 T)"
+            }
+          ],
+          [
+            {
+              "text": "0u"
+            }
+          ]
+        ],
         [
           [
             {
@@ -209,35 +238,6 @@
               "text": "-25u"
             }
           ]
-        ],
-        [
-          [
-            {
-              "text": "10"
-            },
-            {
-              "text": " "
-            },
-            {
-              "text": "@kanywst",
-              "href": "https://github.com/kanywst"
-            }
-          ],
-          [
-            {
-              "text": "20 (T K)"
-            }
-          ],
-          [
-            {
-              "text": "22 bust (5 K 7)"
-            }
-          ],
-          [
-            {
-              "text": "+25u"
-            }
-          ]
         ]
       ]
     },
@@ -257,28 +257,28 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/seat-player-won.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/seat-player-won.svg",
             "alt": "player, won",
             "w": 60,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/4H.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/4H.svg",
             "alt": "four of hearts",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/5D.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/5D.svg",
             "alt": "five of diamonds",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/blank.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/blank.svg",
             "alt": "",
             "w": 44,
             "h": 62
@@ -287,28 +287,28 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/seat-banker.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/seat-banker.svg",
             "alt": "banker",
             "w": 60,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/7H.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/7H.svg",
             "alt": "seven of hearts",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/5D.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/5D.svg",
             "alt": "five of diamonds",
             "w": 44,
             "h": 62
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/blank.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/blank.svg",
             "alt": "",
             "w": 44,
             "h": 62
@@ -330,42 +330,42 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/spot-player.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/spot-player.svg",
             "alt": "player",
             "w": 84,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+player+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+player+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "1 on player",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+player+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+player+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "2 on player",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+player+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+player+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "5 on player",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+player+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+player+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "10 on player",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+player+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+player+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "25 on player",
             "w": 44,
             "h": 44
@@ -374,42 +374,42 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/spot-banker.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/spot-banker.svg",
             "alt": "banker",
             "w": 84,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+banker+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+banker+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "1 on banker",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+banker+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+banker+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "2 on banker",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+banker+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+banker+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "5 on banker",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+banker+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+banker+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "10 on banker",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+banker+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+banker+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "25 on banker",
             "w": 44,
             "h": 44
@@ -418,42 +418,42 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/spot-tie.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/spot-tie.svg",
             "alt": "tie",
             "w": 84,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+tie+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+tie+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "1 on tie",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+tie+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+tie+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "2 on tie",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+tie+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+tie+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "5 on tie",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+tie+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+tie+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "10 on tie",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+tie+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+tie+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "25 on tie",
             "w": 44,
             "h": 44
@@ -462,42 +462,42 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/spot-ppair.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/spot-ppair.svg",
             "alt": "player pair",
             "w": 84,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+ppair+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+ppair+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "1 on player pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+ppair+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+ppair+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "2 on player pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+ppair+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+ppair+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "5 on player pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+ppair+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+ppair+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "10 on player pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+ppair+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+ppair+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "25 on player pair",
             "w": 44,
             "h": 44
@@ -506,42 +506,42 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/spot-bpair.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/spot-bpair.svg",
             "alt": "banker pair",
             "w": 84,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+bpair+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip1.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+bpair+1+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip1.svg",
             "alt": "1 on banker pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+bpair+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip2.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+bpair+2+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip2.svg",
             "alt": "2 on banker pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+bpair+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip5.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+bpair+5+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip5.svg",
             "alt": "5 on banker pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+bpair+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip10.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+bpair+10+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip10.svg",
             "alt": "10 on banker pair",
             "w": 44,
             "h": 44
           },
           {
-            "href": "https://github.com/0-draft/casino/issues/new?title=bac%7Cbet+bpair+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/chip25.svg",
+            "href": "https://github.com/0-draft/readme-casino/issues/new?title=bac%7Cbet+bpair+25+4&body=Just+click+Submit+new+issue.+The+table+updates+in+about+30+seconds.",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/chip25.svg",
             "alt": "25 on banker pair",
             "w": 44,
             "h": 44
@@ -563,119 +563,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-B.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-B.svg",
             "alt": "banker",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
@@ -684,119 +684,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-B.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-B.svg",
             "alt": "banker",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
@@ -805,119 +805,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-P.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-P.svg",
             "alt": "player",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
@@ -926,119 +926,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
@@ -1047,119 +1047,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
@@ -1168,119 +1168,119 @@
         [
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22
           },
           {
             "href": null,
-            "src": "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards/bead-empty.svg",
+            "src": "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/bead-empty.svg",
             "alt": "",
             "w": 22,
             "h": 22

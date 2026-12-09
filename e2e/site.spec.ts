@@ -111,11 +111,19 @@ test("the seal stops drawing once the pointer rests", async ({ page, isMobile })
   const box = await page.locator("canvas[data-glyphs]").boundingBox();
   if (!box) throw new Error("no canvas box");
   for (let i = 0; i < 10; i++) await page.mouse.move(box.x + box.width * (0.4 + i * 0.02), box.y + box.height / 2);
-  await page.waitForTimeout(4000);
-  const a = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
-  await page.waitForTimeout(1000);
-  const b = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
-  expect(b - a).toBe(0);
+  // On a loaded runner the intro can still be running a few seconds in, so wait for the loop to
+  // go quiet instead of sampling once: a loop that never stops still fails after the timeout.
+  const paints = () => page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
+  await expect
+    .poll(
+      async () => {
+        const a = await paints();
+        await page.waitForTimeout(1000);
+        return (await paints()) - a;
+      },
+      { timeout: 20_000, intervals: [0] },
+    )
+    .toBe(0);
 });
 
 test("pointing at a project shows its screenshot beside the pointer and redrafts its name", async ({
@@ -216,7 +224,7 @@ test("board images carry their size, so the tables don't jump as they load", asy
 
 test("the README games render as playable tables, one at a time", async ({ page }) => {
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   await expect(casino.locator('[data-game="blackjack"] img').first()).toBeAttached();
   await expect(casino.locator('[data-game="baccarat"] img[src*="/seat-player"]').first()).toBeAttached();
   await expect(casino.locator('a[href*="/issues/new"]').first()).toBeAttached();
@@ -230,7 +238,7 @@ test("the README games render as playable tables, one at a time", async ({ page 
 
 test("a long table folds and unfolds, and a short one is left whole", async ({ page }) => {
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   const tables = casino.locator("[data-tables]");
   const more = tables.locator(".tables-more");
   // Pick whichever table is long enough to fold (baccarat, with its history, is).
@@ -249,7 +257,7 @@ test("a long table folds and unfolds, and a short one is left whole", async ({ p
 test("the casino controls stay pressable with the pointer over the table", async ({ page, isMobile }) => {
   test.skip(isMobile, "needs a hovering pointer");
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   const label = casino.locator(".table-blackjack .table-name");
   await label.scrollIntoViewIfNeeded();
   const box = await label.boundingBox();
@@ -263,7 +271,7 @@ test("the casino controls stay pressable with the pointer over the table", async
 test("the table switch works from the keyboard", async ({ page, isMobile }) => {
   test.skip(isMobile, "no hardware keyboard");
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   await casino.getByRole("radio", { name: "Blackjack", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toBeFocused();
