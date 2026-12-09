@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { liveRegion, parseBlocks, parseGame, readmeUrl } from "./readme.ts";
 
-const IMG = "https://raw.githubusercontent.com/0-draft/casino/main/.github/cards";
-const ISSUE = "https://github.com/0-draft/casino/issues/new?title=baccarat%7Cbet+player&amp;body=go";
+const IMG = "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards";
+const ISSUE = "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&amp;body=go";
 
 const readme = (body: string) =>
   `# Casino\n\n## Baccarat\n\n<!-- BACCARAT:START -->\n${body}\n<!-- BACCARAT:END -->\n\n## How it works\n`;
@@ -20,7 +20,7 @@ describe("liveRegion", () => {
 
 describe("parseBlocks", () => {
   it("reads a <pre> board into rows, linking only cells that open a move", () => {
-    const pre = `<pre><a href="${ISSUE}"><img src="${IMG}/seat-player.svg" align="top" alt="player"></a><a href="https://github.com/0-draft/casino#baccarat"><img src="${IMG}/empty.svg" align="top" alt=""></a>
+    const pre = `<pre><a href="${ISSUE}"><img src="${IMG}/seat-player.svg" align="top" alt="player"></a><a href="https://github.com/0-draft/readme-casino#baccarat"><img src="${IMG}/empty.svg" align="top" alt=""></a>
 <a href="${ISSUE}"><img src="${IMG}/4H.svg" align="top" alt="four of hearts"></a></pre>`;
     const [grid] = parseBlocks(pre);
     expect(grid).toEqual({
@@ -28,7 +28,7 @@ describe("parseBlocks", () => {
       rows: [
         [
           {
-            href: "https://github.com/0-draft/casino/issues/new?title=baccarat%7Cbet+player&body=go",
+            href: "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&body=go",
             src: `${IMG}/seat-player.svg`,
             alt: "player",
           },
@@ -36,7 +36,7 @@ describe("parseBlocks", () => {
         ],
         [
           {
-            href: "https://github.com/0-draft/casino/issues/new?title=baccarat%7Cbet+player&body=go",
+            href: "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&body=go",
             src: `${IMG}/4H.svg`,
             alt: "four of hearts",
           },
@@ -59,7 +59,7 @@ describe("parseBlocks", () => {
       kind: "text",
       segs: [
         { text: "Last move & more · " },
-        { text: "Resign", href: "https://github.com/0-draft/casino/issues/new?title=baccarat%7Cbet+player&body=go" },
+        { text: "Resign", href: "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&body=go" },
         { text: " " },
         { text: "bad" },
       ],
@@ -143,8 +143,8 @@ describe("parseGame", () => {
 });
 
 describe("readmeUrl", () => {
-  it("reads both tables from 0-draft/casino", () => {
-    const url = "https://raw.githubusercontent.com/0-draft/casino/main/README.md";
+  it("reads both tables from 0-draft/readme-casino", () => {
+    const url = "https://raw.githubusercontent.com/0-draft/readme-casino/main/README.md";
     expect(readmeUrl("blackjack")).toBe(url);
     expect(readmeUrl("baccarat")).toBe(url);
   });
