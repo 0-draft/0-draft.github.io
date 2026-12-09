@@ -59,7 +59,10 @@ describe("parseBlocks", () => {
       kind: "text",
       segs: [
         { text: "Last move & more · " },
-        { text: "Resign", href: "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&body=go" },
+        {
+          text: "Resign",
+          href: "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&body=go",
+        },
         { text: " " },
         { text: "bad" },
       ],
