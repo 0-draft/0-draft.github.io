@@ -111,11 +111,19 @@ test("the seal stops drawing once the pointer rests", async ({ page, isMobile })
   const box = await page.locator("canvas[data-glyphs]").boundingBox();
   if (!box) throw new Error("no canvas box");
   for (let i = 0; i < 10; i++) await page.mouse.move(box.x + box.width * (0.4 + i * 0.02), box.y + box.height / 2);
-  await page.waitForTimeout(4000);
-  const a = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
-  await page.waitForTimeout(1000);
-  const b = await page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
-  expect(b - a).toBe(0);
+  // On a loaded runner the intro can still be running a few seconds in, so wait for the loop to
+  // go quiet instead of sampling once: a loop that never stops still fails after the timeout.
+  const paints = () => page.evaluate(() => (window as unknown as { glyphPaints_: number }).glyphPaints_);
+  await expect
+    .poll(
+      async () => {
+        const a = await paints();
+        await page.waitForTimeout(1000);
+        return (await paints()) - a;
+      },
+      { timeout: 20_000, intervals: [0] },
+    )
+    .toBe(0);
 });
 
 test("pointing at a project shows its screenshot beside the pointer and redrafts its name", async ({
