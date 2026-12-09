@@ -1,105 +1,105 @@
 [
   {
-    "title": "What Coding Agents Leave in Public Git Repos",
-    "url": "https://dev.to/kanywst/what-coding-agents-leave-in-public-git-repos-nm1",
-    "publishedAt": "2026-11-04T13:38:24Z",
-    "reactions": 1,
+    "title": "Keycloak 26.8.2 fetches Client ID Metadata Documents from private addresses",
+    "url": "https://dev.to/kanywst/keycloak-2682-fetches-client-id-metadata-documents-from-private-addresses-5f5p",
+    "publishedAt": "2026-12-05T13:14:15Z",
+    "reactions": 0,
     "tags": [
+      "security",
+      "oauth",
+      "mcp",
+      "keycloak"
+    ],
+    "readingMinutes": 9
+  },
+  {
+    "title": "Giving an AI agent GitHub and AWS access without giving it a key",
+    "url": "https://dev.to/kanywst/giving-an-ai-agent-github-and-aws-access-without-giving-it-a-key-2770",
+    "publishedAt": "2026-12-05T13:12:01Z",
+    "reactions": 0,
+    "tags": [
+      "security",
       "ai",
-      "git",
-      "privacy",
-      "security"
-    ],
-    "readingMinutes": 3
-  },
-  {
-    "title": "Secret Scanners Look for Credentials. I Wanted One That Looks for Me.",
-    "url": "https://dev.to/kanywst/secret-scanners-look-for-credentials-i-wanted-one-that-looks-for-me-5adj",
-    "publishedAt": "2026-11-04T04:39:45Z",
-    "reactions": 0,
-    "tags": [
-      "showdev",
-      "git",
-      "privacy",
-      "security"
-    ],
-    "readingMinutes": 3
-  },
-  {
-    "title": "Ransomware in Japan: 61 of 92 Known Entry Points in 2025 Were VPN Appliances",
-    "url": "https://dev.to/kanywst/ransomware-in-japan-61-of-92-known-entry-points-in-2025-were-vpn-appliances-49gn",
-    "publishedAt": "2026-10-27T14:47:29Z",
-    "reactions": 0,
-    "tags": [
-      "showdev",
-      "security",
-      "ransomware",
-      "vpn"
-    ],
-    "readingMinutes": 4
-  },
-  {
-    "title": "Mandatum: Making an AI Agent's Authority a Chain You Can Verify",
-    "url": "https://dev.to/kanywst/mandatum-making-an-ai-agents-authority-a-chain-you-can-verify-1hoa",
-    "publishedAt": "2026-09-16T10:45:49Z",
-    "reactions": 1,
-    "tags": [
-      "showdev",
-      "go",
-      "security",
-      "authorization"
-    ],
-    "readingMinutes": 4
-  },
-  {
-    "title": "I Made Four Authorization Engines Answer the Same Questions",
-    "url": "https://dev.to/kanywst/i-made-four-authorization-engines-answer-the-same-questions-5a96",
-    "publishedAt": "2026-09-12T07:11:35Z",
-    "reactions": 1,
-    "tags": [
-      "showdev",
-      "authorization",
-      "security",
-      "webassembly"
-    ],
-    "readingMinutes": 3
-  },
-  {
-    "title": "Envoy AI Gateway: A Hands-On Tour You Can Run Before Touching Kubernetes",
-    "url": "https://dev.to/kanywst/envoy-ai-gateway-a-hands-on-tour-you-can-run-before-touching-kubernetes-136p",
-    "publishedAt": "2026-08-14T11:24:30Z",
-    "reactions": 0,
-    "tags": [
-      "ai",
-      "kubernetes",
-      "envoy",
-      "llm"
-    ],
-    "readingMinutes": 28
-  },
-  {
-    "title": "Let's Play Shogi: I Turned My GitHub Profile README Into a Playable Board",
-    "url": "https://dev.to/kanywst/lets-play-shogi-i-turned-my-github-profile-readme-into-a-playable-board-333c",
-    "publishedAt": "2026-08-13T11:18:30Z",
-    "reactions": 0,
-    "tags": [
-      "showdev",
       "github",
-      "python",
-      "automation"
+      "aws"
+    ],
+    "readingMinutes": 6
+  },
+  {
+    "title": "saysno: Finding Out Why AWS or Entra Refused Your GitHub Actions OIDC Token",
+    "url": "https://dev.to/kanywst/saysno-finding-out-why-aws-or-entra-refused-your-github-actions-oidc-token-3mhp",
+    "publishedAt": "2026-12-05T13:09:09Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "aws",
+      "githubactions",
+      "security"
+    ],
+    "readingMinutes": 6
+  },
+  {
+    "title": "agentroi: are your AI coding subscriptions paying off?",
+    "url": "https://dev.to/kanywst/agentroi-are-your-ai-coding-subscriptions-paying-off-55k2",
+    "publishedAt": "2026-12-05T11:44:31Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "ai",
+      "go",
+      "cli"
+    ],
+    "readingMinutes": 4
+  },
+  {
+    "title": "Introducing Dyokto: nine authorization projects in one org, and what the move broke",
+    "url": "https://dev.to/kanywst/introducing-dyokto-nine-authorization-projects-in-one-org-and-what-the-move-broke-5713",
+    "publishedAt": "2026-12-03T11:37:39Z",
+    "reactions": 0,
+    "tags": [
+      "opensource",
+      "security",
+      "authorization",
+      "github"
     ],
     "readingMinutes": 5
   },
   {
-    "title": "Mapping MCP, A2A, and ACP: Telling AI Agent Protocols Apart in 2026",
-    "url": "https://dev.to/kanywst/mapping-mcp-a2a-and-acp-telling-ai-agent-protocols-apart-in-2026-1hha",
-    "publishedAt": "2026-06-28T11:51:47Z",
+    "title": "One Chat Message, Followed From Send to Read",
+    "url": "https://dev.to/kanywst/one-chat-message-followed-from-send-to-read-18kg",
+    "publishedAt": "2026-11-21T15:35:06Z",
     "reactions": 1,
     "tags": [
-      "ai",
-      "agents",
-      "mcp",
-      "a2a"
+      "showdev",
+      "webdev",
+      "architecture",
+      "security"
+    ],
+    "readingMinutes": 4
+  },
+  {
+    "title": "A Blackjack Table That Lives in a README, Dealt by GitHub Actions",
+    "url": "https://dev.to/kanywst/a-blackjack-table-that-lives-in-a-readme-dealt-by-github-actions-5g63",
+    "publishedAt": "2026-11-15T00:45:48Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "python",
+      "githubactions",
+      "gamedev"
+    ],
+    "readingMinutes": 4
+  },
+  {
+    "title": "OpenID4VCI Deep Dive: 1.0 Final, the Errata, Interactive Authorization in 1.1, and Server-to-Server",
+    "url": "https://dev.to/kanywst/openid4vci-deep-dive-10-final-the-errata-interactive-authorization-in-11-and-server-to-server-19p4",
+    "publishedAt": "2026-11-14T22:31:48Z",
+    "reactions": 0,
+    "tags": [
+      "openid",
+      "oauth",
+      "identity",
+      "security"
     ],
     "readingMinutes": 12
   }

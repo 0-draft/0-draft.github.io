@@ -1,5 +1,248 @@
 [
   {
+    "name": "dev.to",
+    "description": "Dev.to Articles Management",
+    "url": "https://github.com/0-draft/dev.to",
+    "homepage": "https://dev.to/kanywst",
+    "language": "D2",
+    "topics": [
+      "automation",
+      "blog",
+      "cloud-native",
+      "dev-to",
+      "github-actions",
+      "markdown",
+      "security",
+      "supply-chain-security",
+      "technical-writing",
+      "zero-trust"
+    ],
+    "stars": 1,
+    "createdAt": "2026-01-08T10:38:03Z",
+    "pushedAt": "2026-12-09T11:46:08Z"
+  },
+  {
+    "name": "identity-deep-dive",
+    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
+    "url": "https://github.com/0-draft/identity-deep-dive",
+    "homepage": "https://0-draft.github.io/identity-deep-dive/",
+    "language": "Python",
+    "topics": [
+      "deep-dive",
+      "digital-credentials",
+      "identity",
+      "ietf",
+      "oauth2",
+      "openid",
+      "security",
+      "standards-monitoring",
+      "wimse",
+      "workload-identity"
+    ],
+    "stars": 0,
+    "createdAt": "2026-04-25T04:30:53Z",
+    "pushedAt": "2026-12-09T11:45:39Z"
+  },
+  {
+    "name": "claude-code-retro",
+    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
+    "url": "https://github.com/0-draft/claude-code-retro",
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [
+      "analytics",
+      "claude",
+      "claude-code",
+      "claude-code-plugin",
+      "developer-productivity",
+      "retrospective"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-01T16:54:14Z",
+    "pushedAt": "2026-12-09T11:44:12Z"
+  },
+  {
+    "name": "aws-s3",
+    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
+    "url": "https://github.com/0-draft/aws-s3",
+    "homepage": "https://0-draft.github.io/aws-s3/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "cloud",
+      "documentation",
+      "object-storage",
+      "s3"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T16:26:35Z",
+    "pushedAt": "2026-12-09T11:40:24Z"
+  },
+  {
+    "name": "ransomware-via-vpn",
+    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+    "url": "https://github.com/0-draft/ransomware-via-vpn",
+    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "data-visualization",
+      "edge-devices",
+      "explorable-explanation",
+      "incident-response",
+      "japan",
+      "known-exploited-vulnerabilities",
+      "ransomware",
+      "vpn"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-25T13:39:46Z",
+    "pushedAt": "2026-12-09T11:40:11Z"
+  },
+  {
+    "name": "ai-timeline",
+    "description": "AI products, usage, security and agent auth, recorded week by week with sources",
+    "url": "https://github.com/0-draft/ai-timeline",
+    "homepage": "https://0-draft.github.io/ai-timeline/",
+    "language": "Astro",
+    "topics": [
+      "agent-auth",
+      "ai",
+      "ai-agents",
+      "ai-security",
+      "astro",
+      "mcp",
+      "timeline"
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-05T10:42:03Z",
+    "pushedAt": "2026-12-09T11:37:57Z"
+  },
+  {
+    "name": "zanzibar-paper",
+    "description": "The Zanzibar paper (USENIX ATC '19) side by side with translations in 8 languages, paragraph by paragraph.",
+    "url": "https://github.com/0-draft/zanzibar-paper",
+    "homepage": "https://0-draft.github.io/zanzibar-paper/",
+    "language": "MDX",
+    "topics": [
+      "access-control",
+      "astro",
+      "authorization",
+      "bilingual",
+      "chinese",
+      "distributed-systems",
+      "github-pages",
+      "google",
+      "japanese",
+      "korean",
+      "paper",
+      "parallel-text",
+      "rebac",
+      "translation",
+      "usenix",
+      "zanzibar"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-12T14:41:36Z",
+    "pushedAt": "2026-12-09T11:37:56Z"
+  },
+  {
+    "name": "readme-casino",
+    "description": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
+    "url": "https://github.com/0-draft/readme-casino",
+    "homepage": "https://github.com/0-draft/readme-casino#casino",
+    "language": "Python",
+    "topics": [
+      "blackjack",
+      "game",
+      "github-actions",
+      "python",
+      "readme-game"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T13:58:28Z",
+    "pushedAt": "2026-12-09T11:37:54Z"
+  },
+  {
+    "name": "engineering-comics",
+    "description": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
+    "url": "https://github.com/0-draft/engineering-comics",
+    "homepage": "https://0-draft.github.io/engineering-comics/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "comics",
+      "creative-commons",
+      "github-pages",
+      "i18n",
+      "image-processing",
+      "japanese",
+      "playwright",
+      "programming-humor",
+      "software-engineering",
+      "translation",
+      "webcomics",
+      "xkcd"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-14T19:19:02Z",
+    "pushedAt": "2026-12-09T11:37:51Z"
+  },
+  {
+    "name": "php2shell-anatomy",
+    "description": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
+    "url": "https://github.com/0-draft/php2shell-anatomy",
+    "homepage": "https://0-draft.github.io/php2shell-anatomy/",
+    "language": "TypeScript",
+    "topics": [
+      "appsec",
+      "astro",
+      "cve",
+      "infosec",
+      "php",
+      "php-security",
+      "php2shell",
+      "rce",
+      "security",
+      "security-awareness",
+      "typescript",
+      "vulnerability",
+      "web-security",
+      "zero-day"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-21T13:09:42Z",
+    "pushedAt": "2026-12-09T11:30:56Z"
+  },
+  {
+    "name": "how-chat-apps-work",
+    "description": "How a chat message travels from send to read receipt, step by step: persistent connections, ACKs and idempotent retries, push notifications, E2EE, group fan-out. Interactive sequence diagrams in English and Japanese.",
+    "url": "https://github.com/0-draft/how-chat-apps-work",
+    "homepage": "https://0-draft.github.io/how-chat-apps-work/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "chat",
+      "end-to-end-encryption",
+      "explainer",
+      "github-pages",
+      "line",
+      "messaging",
+      "mls",
+      "push-notifications",
+      "sequence-diagram",
+      "signal-protocol",
+      "svelte",
+      "tls",
+      "websocket",
+      "whatsapp"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-17T13:58:46Z",
+    "pushedAt": "2026-12-08T17:51:01Z"
+  },
+  {
     "name": "aws-connectivity",
     "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
     "url": "https://github.com/0-draft/aws-connectivity",
@@ -19,7 +262,33 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-09T18:41:00Z",
-    "pushedAt": "2026-11-08T03:08:30Z"
+    "pushedAt": "2026-12-08T13:44:27Z"
+  },
+  {
+    "name": "why-hackers-dont-get-caught",
+    "description": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
+    "url": "https://github.com/0-draft/why-hackers-dont-get-caught",
+    "homepage": "https://0-draft.github.io/why-hackers-dont-get-caught/",
+    "language": "Astro",
+    "topics": [
+      "anonymity",
+      "astro",
+      "attribution",
+      "bilingual",
+      "cybercrime",
+      "cybersecurity",
+      "deanonymization",
+      "education",
+      "opsec",
+      "osint",
+      "privacy",
+      "threat-intelligence",
+      "tor",
+      "visual-explainer"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-05T18:28:41Z",
+    "pushedAt": "2026-12-07T13:30:02Z"
   },
   {
     "name": "aws-credentials",
@@ -43,113 +312,7 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-09T21:35:42Z",
-    "pushedAt": "2026-11-08T03:02:45Z"
-  },
-  {
-    "name": "dev.to",
-    "description": "Dev.to Articles Management",
-    "url": "https://github.com/0-draft/dev.to",
-    "homepage": "https://dev.to/kanywst",
-    "language": "D2",
-    "topics": [
-      "automation",
-      "blog",
-      "cloud-native",
-      "dev-to",
-      "github-actions",
-      "markdown",
-      "security",
-      "supply-chain-security",
-      "technical-writing",
-      "zero-trust"
-    ],
-    "stars": 1,
-    "createdAt": "2026-01-08T10:38:03Z",
-    "pushedAt": "2026-11-08T02:41:27Z"
-  },
-  {
-    "name": "claude-english-coach",
-    "description": "A template repo for learning English with Claude Code: corrections, a mistake log, vocab and quizzes in plain Markdown.",
-    "url": "https://github.com/0-draft/claude-english-coach",
-    "homepage": null,
-    "language": "HTML",
-    "topics": [
-      "claude-code",
-      "english-learning",
-      "fsrs",
-      "language-learning",
-      "repository-template",
-      "second-language-acquisition",
-      "spaced-repetition"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-07T14:24:10Z",
-    "pushedAt": "2026-11-08T02:28:14Z"
-  },
-  {
-    "name": "wtfe",
-    "description": "How software engineers in different countries think and work — every claim sourced and rated for confidence. English / 日本語.",
-    "url": "https://github.com/0-draft/wtfe",
-    "homepage": "https://0-draft.github.io/wtfe/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "bilingual",
-      "code-review",
-      "cross-cultural",
-      "culture-map",
-      "developer-survey",
-      "engineering-culture",
-      "hofstede",
-      "open-source",
-      "software-engineering"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-24T20:45:52Z",
-    "pushedAt": "2026-11-08T02:28:09Z"
-  },
-  {
-    "name": "why-hackers-dont-get-caught",
-    "description": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
-    "url": "https://github.com/0-draft/why-hackers-dont-get-caught",
-    "homepage": "https://0-draft.github.io/why-hackers-dont-get-caught/",
-    "language": "MDX",
-    "topics": [
-      "anonymity",
-      "astro",
-      "attribution",
-      "bilingual",
-      "cybercrime",
-      "cybersecurity",
-      "deanonymization",
-      "education",
-      "opsec",
-      "osint",
-      "privacy",
-      "threat-intelligence",
-      "tor",
-      "visual-explainer"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-05T18:28:41Z",
-    "pushedAt": "2026-11-08T02:28:08Z"
-  },
-  {
-    "name": "casino",
-    "description": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
-    "url": "https://github.com/0-draft/casino",
-    "homepage": "https://github.com/0-draft/casino#casino",
-    "language": "Python",
-    "topics": [
-      "blackjack",
-      "game",
-      "github-actions",
-      "python",
-      "readme-game"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T13:58:28Z",
-    "pushedAt": "2026-11-08T02:22:21Z"
+    "pushedAt": "2026-12-07T13:11:57Z"
   },
   {
     "name": "authz-playground",
@@ -176,132 +339,25 @@
     ],
     "stars": 1,
     "createdAt": "2026-09-12T05:34:04Z",
-    "pushedAt": "2026-11-08T01:42:32Z"
+    "pushedAt": "2026-12-06T13:37:50Z"
   },
   {
-    "name": "goi",
-    "description": "A route map of Japanese words worth using: idioms, proverbs and four-character compounds, each with its meaning, origin, an example and sources. English and Japanese.",
-    "url": "https://github.com/0-draft/goi",
-    "homepage": "https://0-draft.github.io/goi/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "dictionary",
-      "github-pages",
-      "idioms",
-      "japanese",
-      "japanese-language",
-      "kotowaza",
-      "vocabulary",
-      "yojijukugo"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-24T20:53:16Z",
-    "pushedAt": "2026-11-08T01:41:11Z"
-  },
-  {
-    "name": "identity-deep-dive",
-    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
-    "url": "https://github.com/0-draft/identity-deep-dive",
-    "homepage": "https://0-draft.github.io/identity-deep-dive/",
-    "language": "Python",
-    "topics": [
-      "deep-dive",
-      "digital-credentials",
-      "identity",
-      "ietf",
-      "oauth2",
-      "openid",
-      "security",
-      "standards-monitoring",
-      "wimse",
-      "workload-identity"
-    ],
-    "stars": 0,
-    "createdAt": "2026-04-25T04:30:53Z",
-    "pushedAt": "2026-11-07T21:58:29Z"
-  },
-  {
-    "name": "php2shell-anatomy",
-    "description": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
-    "url": "https://github.com/0-draft/php2shell-anatomy",
-    "homepage": "https://0-draft.github.io/php2shell-anatomy/",
-    "language": "TypeScript",
-    "topics": [
-      "appsec",
-      "astro",
-      "cve",
-      "infosec",
-      "php",
-      "php-security",
-      "php2shell",
-      "rce",
-      "security",
-      "security-awareness",
-      "typescript",
-      "vulnerability",
-      "web-security",
-      "zero-day"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-21T13:09:42Z",
-    "pushedAt": "2026-11-07T14:13:48Z"
-  },
-  {
-    "name": "ccretro",
-    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-    "url": "https://github.com/0-draft/ccretro",
+    "name": "claude-english-coach",
+    "description": "A template repo for learning English with Claude Code: corrections, a mistake log, vocab and quizzes in plain Markdown.",
+    "url": "https://github.com/0-draft/claude-english-coach",
     "homepage": null,
-    "language": "JavaScript",
+    "language": "HTML",
     "topics": [
-      "analytics",
-      "claude",
       "claude-code",
-      "claude-code-plugin",
-      "developer-productivity",
-      "retrospective"
+      "english-learning",
+      "fsrs",
+      "language-learning",
+      "repository-template",
+      "second-language-acquisition",
+      "spaced-repetition"
     ],
     "stars": 0,
-    "createdAt": "2026-11-01T16:54:14Z",
-    "pushedAt": "2026-11-05T18:45:45Z"
-  },
-  {
-    "name": "vpn-is-the-door",
-    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-    "url": "https://github.com/0-draft/vpn-is-the-door",
-    "homepage": "https://0-draft.github.io/vpn-is-the-door/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "data-visualization",
-      "edge-devices",
-      "explorable-explanation",
-      "incident-response",
-      "japan",
-      "known-exploited-vulnerabilities",
-      "ransomware",
-      "vpn"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-11-03T15:02:54Z"
-  },
-  {
-    "name": "s3-atlas",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/s3-atlas",
-    "homepage": "https://0-draft.github.io/s3-atlas/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-11-03T14:32:32Z"
+    "createdAt": "2026-11-07T14:24:10Z",
+    "pushedAt": "2026-12-03T23:25:21Z"
   }
 ]

@@ -216,7 +216,7 @@ test("board images carry their size, so the tables don't jump as they load", asy
 
 test("the README games render as playable tables, one at a time", async ({ page }) => {
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   await expect(casino.locator('[data-game="blackjack"] img').first()).toBeAttached();
   await expect(casino.locator('[data-game="baccarat"] img[src*="/seat-player"]').first()).toBeAttached();
   await expect(casino.locator('a[href*="/issues/new"]').first()).toBeAttached();
@@ -230,7 +230,7 @@ test("the README games render as playable tables, one at a time", async ({ page 
 
 test("a long table folds and unfolds, and a short one is left whole", async ({ page }) => {
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   const tables = casino.locator("[data-tables]");
   const more = tables.locator(".tables-more");
   // Pick whichever table is long enough to fold (baccarat, with its history, is).
@@ -249,7 +249,7 @@ test("a long table folds and unfolds, and a short one is left whole", async ({ p
 test("the casino controls stay pressable with the pointer over the table", async ({ page, isMobile }) => {
   test.skip(isMobile, "needs a hovering pointer");
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   const label = casino.locator(".table-blackjack .table-name");
   await label.scrollIntoViewIfNeeded();
   const box = await label.boundingBox();
@@ -263,7 +263,7 @@ test("the casino controls stay pressable with the pointer over the table", async
 test("the table switch works from the keyboard", async ({ page, isMobile }) => {
   test.skip(isMobile, "no hardware keyboard");
   await open(page);
-  const casino = page.locator("#casino");
+  const casino = page.locator("#readme-casino");
   await casino.getByRole("radio", { name: "Blackjack", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toBeFocused();
