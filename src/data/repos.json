@@ -1,82 +1,31 @@
 [
   {
-    "name": "dev.to",
-    "description": "Dev.to Articles Management",
-    "url": "https://github.com/0-draft/dev.to",
-    "homepage": "https://dev.to/kanywst",
-    "language": "D2",
-    "topics": [
-      "automation",
-      "blog",
-      "cloud-native",
-      "dev-to",
-      "github-actions",
-      "markdown",
-      "security",
-      "supply-chain-security",
-      "technical-writing",
-      "zero-trust"
-    ],
-    "stars": 1,
-    "createdAt": "2026-01-08T10:38:03Z",
-    "pushedAt": "2026-12-09T11:46:08Z"
-  },
-  {
-    "name": "identity-deep-dive",
-    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
-    "url": "https://github.com/0-draft/identity-deep-dive",
-    "homepage": "https://0-draft.github.io/identity-deep-dive/",
-    "language": "Python",
-    "topics": [
-      "deep-dive",
-      "digital-credentials",
-      "identity",
-      "ietf",
-      "oauth2",
-      "openid",
-      "security",
-      "standards-monitoring",
-      "wimse",
-      "workload-identity"
-    ],
-    "stars": 0,
-    "createdAt": "2026-04-25T04:30:53Z",
-    "pushedAt": "2026-12-09T11:45:39Z"
-  },
-  {
-    "name": "claude-code-retro",
-    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-    "url": "https://github.com/0-draft/claude-code-retro",
-    "homepage": null,
-    "language": "JavaScript",
-    "topics": [
-      "analytics",
-      "claude",
-      "claude-code",
-      "claude-code-plugin",
-      "developer-productivity",
-      "retrospective"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-01T16:54:14Z",
-    "pushedAt": "2026-12-09T11:44:12Z"
-  },
-  {
-    "name": "aws-s3",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/aws-s3",
-    "homepage": "https://0-draft.github.io/aws-s3/",
+    "name": "authz-side-by-side",
+    "description": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
+    "url": "https://github.com/0-draft/authz-side-by-side",
+    "homepage": "https://0-draft.github.io/authz-side-by-side/",
     "language": "TypeScript",
     "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
+      "abac",
+      "access-control",
+      "authorization",
+      "casbin",
+      "cedar",
+      "comparison",
+      "explainer",
+      "opa",
+      "openfga",
+      "policy-as-code",
+      "policy-engine",
+      "rbac",
+      "rebac",
+      "rego",
+      "webassembly",
+      "zanzibar"
     ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-12-09T11:40:24Z"
+    "stars": 1,
+    "createdAt": "2026-09-12T05:34:04Z",
+    "pushedAt": "2026-12-10T17:26:48Z"
   },
   {
     "name": "ransomware-via-vpn",
@@ -98,7 +47,122 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-12-09T11:40:11Z"
+    "pushedAt": "2026-12-10T16:37:36Z"
+  },
+  {
+    "name": "hypebreak",
+    "description": "A satirical hacker game in your browser: break back into the company that replaced you with this year's hype. Era modes 1999-2026.",
+    "url": "https://github.com/0-draft/hypebreak",
+    "homepage": "https://0-draft.github.io/hypebreak/",
+    "language": "TypeScript",
+    "topics": [
+      "browser-game",
+      "hacker-game",
+      "pixijs",
+      "satire",
+      "terminal",
+      "typescript",
+      "vite"
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-09T16:51:19Z",
+    "pushedAt": "2026-12-10T14:21:10Z"
+  },
+  {
+    "name": "identity-deep-dive",
+    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
+    "url": "https://github.com/0-draft/identity-deep-dive",
+    "homepage": "https://0-draft.github.io/identity-deep-dive/",
+    "language": "Python",
+    "topics": [
+      "deep-dive",
+      "digital-credentials",
+      "identity",
+      "ietf",
+      "oauth2",
+      "openid",
+      "security",
+      "standards-monitoring",
+      "wimse",
+      "workload-identity"
+    ],
+    "stars": 0,
+    "createdAt": "2026-04-25T04:30:53Z",
+    "pushedAt": "2026-12-10T03:12:44Z"
+  },
+  {
+    "name": "claude-code-retro",
+    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
+    "url": "https://github.com/0-draft/claude-code-retro",
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [
+      "analytics",
+      "claude",
+      "claude-code",
+      "claude-code-plugin",
+      "developer-productivity",
+      "retrospective"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-01T16:54:14Z",
+    "pushedAt": "2026-12-09T12:26:30Z"
+  },
+  {
+    "name": "dev.to",
+    "description": "Dev.to Articles Management",
+    "url": "https://github.com/0-draft/dev.to",
+    "homepage": "https://dev.to/kanywst",
+    "language": "D2",
+    "topics": [
+      "automation",
+      "blog",
+      "cloud-native",
+      "dev-to",
+      "github-actions",
+      "markdown",
+      "security",
+      "supply-chain-security",
+      "technical-writing",
+      "zero-trust"
+    ],
+    "stars": 1,
+    "createdAt": "2026-01-08T10:38:03Z",
+    "pushedAt": "2026-12-09T11:51:03Z"
+  },
+  {
+    "name": "aws-s3",
+    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
+    "url": "https://github.com/0-draft/aws-s3",
+    "homepage": "https://0-draft.github.io/aws-s3/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "cloud",
+      "documentation",
+      "object-storage",
+      "s3"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T16:26:35Z",
+    "pushedAt": "2026-12-09T11:48:58Z"
+  },
+  {
+    "name": "readme-casino",
+    "description": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
+    "url": "https://github.com/0-draft/readme-casino",
+    "homepage": "https://github.com/0-draft/readme-casino#casino",
+    "language": "Python",
+    "topics": [
+      "blackjack",
+      "game",
+      "github-actions",
+      "python",
+      "readme-game"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T13:58:28Z",
+    "pushedAt": "2026-12-09T11:48:52Z"
   },
   {
     "name": "ai-timeline",
@@ -146,23 +210,6 @@
     "stars": 0,
     "createdAt": "2026-11-12T14:41:36Z",
     "pushedAt": "2026-12-09T11:37:56Z"
-  },
-  {
-    "name": "readme-casino",
-    "description": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
-    "url": "https://github.com/0-draft/readme-casino",
-    "homepage": "https://github.com/0-draft/readme-casino#casino",
-    "language": "Python",
-    "topics": [
-      "blackjack",
-      "game",
-      "github-actions",
-      "python",
-      "readme-game"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T13:58:28Z",
-    "pushedAt": "2026-12-09T11:37:54Z"
   },
   {
     "name": "engineering-comics",
@@ -313,33 +360,6 @@
     "stars": 0,
     "createdAt": "2026-10-09T21:35:42Z",
     "pushedAt": "2026-12-07T13:11:57Z"
-  },
-  {
-    "name": "authz-playground",
-    "description": "Give Cedar, OPA/Rego, Casbin and ReBAC the same authorization rules, then watch where their answers diverge. Runs entirely in the browser.",
-    "url": "https://github.com/0-draft/authz-playground",
-    "homepage": "https://0-draft.github.io/authz-playground/",
-    "language": "TypeScript",
-    "topics": [
-      "abac",
-      "access-control",
-      "authorization",
-      "casbin",
-      "cedar",
-      "opa",
-      "openfga",
-      "playground",
-      "policy-as-code",
-      "policy-engine",
-      "rbac",
-      "rebac",
-      "rego",
-      "webassembly",
-      "zanzibar"
-    ],
-    "stars": 1,
-    "createdAt": "2026-09-12T05:34:04Z",
-    "pushedAt": "2026-12-06T13:37:50Z"
   },
   {
     "name": "claude-english-coach",
