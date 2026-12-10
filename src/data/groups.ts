@@ -20,7 +20,7 @@ export const groups: Group[] = [
     blurb:
       "Policy engines side by side, standards worth watching, a zero-day taken apart, and how attackers get in and stay hidden.",
     repos: [
-      "authz-playground",
+      "authz-side-by-side",
       "identity-deep-dive",
       "ransomware-via-vpn",
       "php2shell-anatomy",
@@ -64,7 +64,7 @@ export const kinds: Record<string, string> = {
   "aws-credentials": "Explainer",
   "aws-connectivity": "Explainer",
   "aws-s3": "Atlas",
-  "authz-playground": "Playground",
+  "authz-side-by-side": "Explainer",
   "identity-deep-dive": "Tracker",
   "ransomware-via-vpn": "Report",
   "php2shell-anatomy": "Advisory",
