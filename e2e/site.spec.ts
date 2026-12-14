@@ -215,11 +215,28 @@ test("a project links to its site and to its source", async ({ page }) => {
 });
 
 test("board images carry their size, so the tables don't jump as they load", async ({ page }) => {
+  // The page re-reads the README in the browser. Serve one with every card and seat, most of
+  // which the build never saw, so a board refreshed after a new deal is checked too.
+  const cards = "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards";
+  const deck = [..."23456789TJQKA"].flatMap((r) => [..."CDHS"].map((s) => `${r}${s}`));
+  const pieces = [...deck, "blank", "seat-player", "seat-banker", "seat-player-won", "seat-banker-won"];
+  const row = pieces
+    .map((f) => `<a href="https://github.com/0-draft/readme-casino"><img src="${cards}/${f}.svg" alt="${f}"></a>`)
+    .join("");
+  const region = (m: string) => `<!-- ${m}:START --><pre>${row}</pre><!-- ${m}:END -->`;
+  let served = false;
+  await page.route(/\/0-draft\/readme-casino\/main\/README\.md/, (route) => {
+    served = true;
+    return route.fulfill({ contentType: "text/plain", body: region("BLACKJACK") + region("BACCARAT") });
+  });
   await open(page);
-  const unsized = await page
-    .locator('[data-game="blackjack"] img, [data-game="baccarat"] img')
-    .evaluateAll((imgs) => imgs.filter((i) => !i.getAttribute("width") || !i.getAttribute("height")).length);
-  expect(unsized).toBe(0);
+  const imgs = page.locator('[data-game="blackjack"] img, [data-game="baccarat"] img');
+  await expect(imgs).toHaveCount(pieces.length * 2);
+  expect(served).toBe(true);
+  const unsized = await imgs.evaluateAll((all) =>
+    all.filter((i) => !i.getAttribute("width") || !i.getAttribute("height")).map((i) => i.getAttribute("alt")),
+  );
+  expect(unsized).toEqual([]);
 });
 
 test("the README games render as playable tables, one at a time", async ({ page }) => {

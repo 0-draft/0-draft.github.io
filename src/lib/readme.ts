@@ -104,6 +104,15 @@ function grid(pre: string): Cell[][] {
     .filter((row) => row.length > 0);
 }
 
+// Board images come in families that share one size: every card (and the blank card back) is
+// the same, so is every seat, chip, bead, label and betting spot. A card dealt after the build
+// takes its size from another member of its family instead of going unsized.
+export function sizeFamily(src: string): string {
+  const stem = (src.split("/").pop() ?? "").replace(/\.svg$/i, "");
+  if (/^([2-9TJQKA][CDHS]|blank)$/.test(stem)) return "card";
+  return stem.replace(/[-\d].*$/, "") || stem;
+}
+
 export function liveRegion(markdown: string, marker: string): string | null {
   const start = markdown.indexOf(`<!-- ${marker}:START -->`);
   const end = markdown.indexOf(`<!-- ${marker}:END -->`);
