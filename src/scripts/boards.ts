@@ -1,6 +1,6 @@
 // Keeps the README games current without a rebuild: re-reads each README from GitHub
 // when the page loads and whenever the tab comes back into focus (say, after submitting a move).
-import { type Block, type GameName, parseGame, readmeUrl, type Seg } from "../lib/readme.ts";
+import { type Block, type GameName, parseGame, readmeUrl, type Seg, sizeFamily } from "../lib/readme.ts";
 
 function link(href: string, text: string | Node): HTMLAnchorElement {
   const a = document.createElement("a");
@@ -15,16 +15,25 @@ function segs(list: Seg[]): Node[] {
   return list.map((s) => (s.href ? link(s.href, s.text) : document.createTextNode(s.text)));
 }
 
-// Image sizes come from the build (scripts/sync.ts); a refreshed board reuses them by src.
-function knownSizes(el: HTMLElement): Map<string, { w: number; h: number }> {
-  const sizes = new Map<string, { w: number; h: number }>();
-  for (const img of el.querySelectorAll("img")) {
-    if (img.width && img.height) sizes.set(img.src, { w: img.width, h: img.height });
+type Size = { w: number; h: number };
+
+// Image sizes come from the build (scripts/sync.ts); a refreshed board reuses them by src,
+// or, for an image the build never saw (a card dealt since), by its family's size.
+// Both boards are read, since they share images.
+function knownSizes(): (src: string) => Size | undefined {
+  const bySrc = new Map<string, Size>();
+  const byFamily = new Map<string, Size>();
+  for (const img of document.querySelectorAll<HTMLImageElement>("[data-game] img")) {
+    const w = Number(img.getAttribute("width"));
+    const h = Number(img.getAttribute("height"));
+    if (!w || !h) continue;
+    bySrc.set(img.src, { w, h });
+    byFamily.set(sizeFamily(img.src), { w, h });
   }
-  return sizes;
+  return (src) => bySrc.get(src) ?? byFamily.get(sizeFamily(src));
 }
 
-function render(blocks: Block[], sizes: Map<string, { w: number; h: number }>): Node[] {
+function render(blocks: Block[], sizeOf: (src: string) => Size | undefined): Node[] {
   return blocks.map((b) => {
     if (b.kind === "grid") {
       const grid = document.createElement("div");
@@ -35,7 +44,7 @@ function render(blocks: Block[], sizes: Map<string, { w: number; h: number }>): 
         for (const c of row) {
           const img = document.createElement("img");
           Object.assign(img, { src: c.src, alt: c.alt, decoding: "async", draggable: false });
-          const size = sizes.get(c.src);
+          const size = sizeOf(c.src);
           if (size) Object.assign(img, { width: size.w, height: size.h });
           if (c.href) {
             const a = link(c.href, img);
@@ -105,7 +114,7 @@ async function refresh() {
         seen.set(name, md);
         const blocks = parseGame(name, md);
         if (!blocks) return;
-        el.replaceChildren(...render(blocks, knownSizes(el)));
+        el.replaceChildren(...render(blocks, knownSizes()));
       } catch {
         // The build-time board stays up if GitHub can't be reached.
       }

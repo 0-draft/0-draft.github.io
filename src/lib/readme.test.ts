@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { liveRegion, parseBlocks, parseGame, readmeUrl } from "./readme.ts";
+import { liveRegion, parseBlocks, parseGame, readmeUrl, sizeFamily } from "./readme.ts";
 
 const IMG = "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards";
 const ISSUE = "https://github.com/0-draft/readme-casino/issues/new?title=baccarat%7Cbet+player&amp;body=go";
@@ -150,5 +150,22 @@ describe("readmeUrl", () => {
     const url = "https://raw.githubusercontent.com/0-draft/readme-casino/main/README.md";
     expect(readmeUrl("blackjack")).toBe(url);
     expect(readmeUrl("baccarat")).toBe(url);
+  });
+});
+
+describe("sizeFamily", () => {
+  const card = (f: string) => `https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards/${f}.svg`;
+
+  it("puts every card and the blank card back in one family", () => {
+    expect(new Set(["JS", "2C", "TD", "AH", "blank"].map((f) => sizeFamily(card(f))))).toEqual(new Set(["card"]));
+  });
+
+  it("groups the other pieces by their name", () => {
+    expect(sizeFamily(card("seat-player"))).toBe(sizeFamily(card("seat-banker-won")));
+    expect(sizeFamily(card("chip1"))).toBe(sizeFamily(card("chip25")));
+    expect(sizeFamily(card("bead-B"))).toBe(sizeFamily(card("bead-empty")));
+    expect(sizeFamily(card("spot-tie"))).toBe(sizeFamily(card("spot-bpair")));
+    expect(sizeFamily(card("seat-player"))).not.toBe(sizeFamily(card("spot-player")));
+    expect(sizeFamily(card("chip5"))).not.toBe(sizeFamily(card("5D")));
   });
 });
