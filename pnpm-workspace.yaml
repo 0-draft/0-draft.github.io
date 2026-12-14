@@ -3,3 +3,8 @@ overrides:
   # then satisfies @astrojs/astro2tsx's peer next to @emnapi/core 1.x and breaks
   # `astro check`. Keep the runtime on 1.x until both sides move to 2.x.
   "@emnapi/runtime": ^1.11.3
+  # svgo 4.1.0 (via astro) still asks for css-what ^7, which is open to
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. 8.x only
+  # turned ESM-only, which Node >=22 loads through require. Drop this once svgo
+  # moves to css-what 8.
+  css-what: ^8.1.0
