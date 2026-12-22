@@ -17,9 +17,7 @@ export interface Seg {
 }
 
 export type Block =
-  | { kind: "grid"; rows: Cell[][] }
-  | { kind: "text"; segs: Seg[] }
-  | { kind: "table"; head: string[]; rows: Seg[][][] };
+  { kind: "grid"; rows: Cell[][] } | { kind: "text"; segs: Seg[] } | { kind: "table"; head: string[]; rows: Seg[][][] };
 
 // Compared on parsed URLs, not string prefixes: a prefix check lets
 // "https://github.com.evil/", "https://github.com@evil/" or ".../0-draft/../someone/" through.
