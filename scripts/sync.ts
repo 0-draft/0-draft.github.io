@@ -1,5 +1,5 @@
 // Refreshes everything the site reads at build time:
-//   src/data/repos.json     public, unarchived, non-fork, not retired repos of the org
+//   src/data/repos.json     public, non-fork, not retired repos of the org; archived ones only while their site is up
 //   src/data/articles.json  latest dev.to articles
 // A source that fails keeps its previous file, so one flaky API never breaks the build.
 import { readFile, writeFile } from "node:fs/promises";
@@ -7,9 +7,11 @@ import { readFile, writeFile } from "node:fs/promises";
 const ORG = "0-draft";
 const SKIP = new Set([".github", `${ORG}.github.io`]);
 const DEVTO_USER = "kanywst";
-// A repo that was merged into another or retired stays public for a month before it is archived.
-// Its description says so; it leaves the index right away instead of waiting for the archive.
+// A repo that was merged into another or retired says so in its description and leaves the index,
+// even when its old Pages site is still up to redirect.
 const RETIRED = /^\[(Retired|Merged into [^\]]+)\]/;
+// Archiving a repo leaves its Pages site running, so a finished project with a site stays listed.
+const listed = (r: any) => !r.archived || (r.has_pages && https(r.homepage, `${ORG}.github.io`) !== null);
 const data = (file: string) => new URL(`../src/data/${file}`, import.meta.url);
 
 const ghHeaders: Record<string, string> = {
@@ -44,10 +46,11 @@ async function repos() {
     if (batch.length < 100) break;
   }
   return all
-    .filter((r) => !r.archived && !r.fork && !r.private && !SKIP.has(r.name) && !RETIRED.test(r.description ?? ""))
+    .filter((r) => listed(r) && !r.fork && !r.private && !SKIP.has(r.name) && !RETIRED.test(r.description ?? ""))
     .map((r) => ({
       name: r.name,
-      description: r.description ?? "",
+      // An archived repo's description can't be edited, so a leading "(Archived)" is dropped here.
+      description: (r.description ?? "").replace(/^\(Archived\)\s*/, ""),
       url: r.html_url,
       homepage: https(r.homepage),
       language: r.language,

@@ -31,7 +31,7 @@ const pushed = new Date(repo.pushedAt).toLocaleDateString("en-US", { month: "sho
     {repo.language && <div><dt>Written in</dt><dd>{repo.language}</dd></div>}
     <div><dt>Last push</dt><dd><time datetime={repo.pushedAt}>{pushed}</time></dd></div>
   </dl>
-  <p class="project-desc">{repo.description}</p>
+  {repo.description && <p class="project-desc">{repo.description}</p>}
   <p class="project-actions">
     {
       live && (

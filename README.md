@@ -8,7 +8,7 @@ The seal at the top is typeset from the names of the projects below; run the poi
 
 ## How it works
 
-- `scripts/sync.ts` pulls the org's public repos (archived repos, forks, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out) and the latest dev.to articles into `src/data/`. A source that fails keeps its previous file.
+- `scripts/sync.ts` pulls the org's public repos (forks, archived repos without a Pages site, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out) and the latest dev.to articles into `src/data/`. A source that fails keeps its previous file.
 - `src/data/groups.ts` decides which section a repo is in and what kind of thing it is. A new repo that isn't filed there shows up in a "New" section on the next build.
 - `src/lib/projects.ts` turns the groups into sections. `src/scripts/glyphs.ts` typesets the seal on a canvas. `src/scripts/site.ts` adds the Preview dialog, the screenshot that follows the pointer, and the redrafting names. Neither has dependencies.
 - `src/assets/shots/` holds a screenshot per project, named after the repo. `scripts/shoot.ts` takes the missing ones; `--all` retakes every one.
