@@ -1,5 +1,16 @@
 [
   {
+    "name": "aws-notes",
+    "description": "Private field notes for AWS networking, compute, and cost decisions",
+    "url": "https://github.com/0-draft/aws-notes",
+    "homepage": "https://0-draft.github.io/aws-notes/",
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "createdAt": "2026-12-19T07:08:44Z",
+    "pushedAt": "2026-12-23T18:44:19Z"
+  },
+  {
     "name": "ai-timeline",
     "description": "AI products, usage, security and agent auth, recorded week by week with sources",
     "url": "https://github.com/0-draft/ai-timeline",
@@ -16,7 +27,204 @@
     ],
     "stars": 1,
     "createdAt": "2026-12-05T10:42:03Z",
-    "pushedAt": "2026-12-23T17:27:24Z"
+    "pushedAt": "2026-12-23T18:44:04Z"
+  },
+  {
+    "name": "aws-s3",
+    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
+    "url": "https://github.com/0-draft/aws-s3",
+    "homepage": "https://0-draft.github.io/aws-s3/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "cloud",
+      "documentation",
+      "object-storage",
+      "s3"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T16:26:35Z",
+    "pushedAt": "2026-12-23T18:43:16Z"
+  },
+  {
+    "name": "ransomware-via-vpn",
+    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+    "url": "https://github.com/0-draft/ransomware-via-vpn",
+    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "data-visualization",
+      "edge-devices",
+      "explorable-explanation",
+      "incident-response",
+      "japan",
+      "known-exploited-vulnerabilities",
+      "ransomware",
+      "vpn"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-25T13:39:46Z",
+    "pushedAt": "2026-12-23T18:43:06Z"
+  },
+  {
+    "name": "i-ate-out",
+    "description": "Every place I eat, scored out of ten. Currently seeded with Tokyo spots that work on your own.",
+    "url": "https://github.com/0-draft/i-ate-out",
+    "homepage": "https://0-draft.github.io/i-ate-out/",
+    "language": "JavaScript",
+    "topics": [
+      "github-pages",
+      "leaflet",
+      "openstreetmap",
+      "ratings",
+      "restaurants",
+      "solo-dining",
+      "static-site",
+      "tokyo",
+      "vanilla-js"
+    ],
+    "stars": 0,
+    "createdAt": "2026-09-15T16:43:09Z",
+    "pushedAt": "2026-12-23T18:42:34Z"
+  },
+  {
+    "name": "muscle",
+    "description": "Evidence-graded hypertrophy notes and a training log reviewed by AI agents",
+    "url": "https://github.com/0-draft/muscle",
+    "homepage": "https://0-draft.github.io/muscle/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "evidence-based",
+      "hypertrophy",
+      "strength-training",
+      "training-log"
+    ],
+    "stars": 0,
+    "createdAt": "2026-09-23T13:00:49Z",
+    "pushedAt": "2026-12-23T18:39:21Z"
+  },
+  {
+    "name": "aws-deepdive",
+    "description": "Weekly deep-dive reports on AWS — IAM/identity focused, automatically collected via GitHub Actions and published as a static site.",
+    "url": "https://github.com/0-draft/aws-deepdive",
+    "homepage": "https://0-draft.github.io/aws-deepdive/",
+    "language": "Python",
+    "topics": [
+      "astro",
+      "aws",
+      "aws-iam",
+      "aws-security",
+      "cloud-trends",
+      "deep-dive",
+      "github-actions",
+      "iam-roles-anywhere",
+      "rss-aggregator",
+      "spiffe",
+      "weekly-digest",
+      "workload-identity"
+    ],
+    "stars": 0,
+    "createdAt": "2026-05-17T11:20:36Z",
+    "pushedAt": "2026-12-23T18:39:18Z"
+  },
+  {
+    "name": "chainscope",
+    "description": "A visual explainer for software supply chain security: six stages, six real attacks, six defenses.",
+    "url": "https://github.com/0-draft/chainscope",
+    "homepage": "https://0-draft.github.io/chainscope/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "devsecops",
+      "educational",
+      "presentation",
+      "sbom",
+      "security",
+      "sigstore",
+      "slsa",
+      "software-supply-chain",
+      "supply-chain-security",
+      "visualization"
+    ],
+    "stars": 0,
+    "createdAt": "2026-04-29T08:02:49Z",
+    "pushedAt": "2026-12-23T18:37:48Z"
+  },
+  {
+    "name": "aws-credentials",
+    "description": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
+    "url": "https://github.com/0-draft/aws-credentials",
+    "homepage": "https://0-draft.github.io/aws-credentials/",
+    "language": "TypeScript",
+    "topics": [
+      "assume-role",
+      "aws",
+      "aws-credentials",
+      "aws-sts",
+      "iam",
+      "oidc",
+      "saml",
+      "sigv4",
+      "sigv4a",
+      "sts",
+      "visualization",
+      "webcrypto"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-09T21:35:42Z",
+    "pushedAt": "2026-12-23T18:36:19Z"
+  },
+  {
+    "name": "aws-connectivity",
+    "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
+    "url": "https://github.com/0-draft/aws-connectivity",
+    "homepage": "https://0-draft.github.io/aws-connectivity/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "aws-networking",
+      "cloud-wan",
+      "direct-connect",
+      "hybrid-cloud",
+      "interactive-explainer",
+      "network-diagram",
+      "privatelink",
+      "site-to-site-vpn",
+      "transit-gateway"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-09T18:41:00Z",
+    "pushedAt": "2026-12-23T18:35:57Z"
+  },
+  {
+    "name": "ai-methods.sh",
+    "description": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
+    "url": "https://github.com/0-draft/ai-methods.sh",
+    "homepage": "https://0-draft.github.io/ai-methods.sh/",
+    "language": "Astro",
+    "topics": [
+      "agentic-coding",
+      "ai-dlc",
+      "ai-driven-development",
+      "aidd",
+      "astro",
+      "bmad-method",
+      "claude-code",
+      "coding-agents",
+      "context-engineering",
+      "knowledge-base",
+      "spec-driven-development",
+      "superpowers",
+      "technology-radar",
+      "vibe-coding"
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-14T13:31:35Z",
+    "pushedAt": "2026-12-23T18:35:20Z"
   },
   {
     "name": "draw-without-gemini",
@@ -110,17 +318,6 @@
     "pushedAt": "2026-12-23T16:48:01Z"
   },
   {
-    "name": "aws-notes",
-    "description": "Private field notes for AWS networking, compute, and cost decisions",
-    "url": "https://github.com/0-draft/aws-notes",
-    "homepage": "https://0-draft.github.io/aws-notes/",
-    "language": "HTML",
-    "topics": [],
-    "stars": 0,
-    "createdAt": "2026-12-19T07:08:44Z",
-    "pushedAt": "2026-12-23T16:47:56Z"
-  },
-  {
     "name": "php2shell-anatomy",
     "description": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
     "url": "https://github.com/0-draft/php2shell-anatomy",
@@ -191,93 +388,6 @@
     "pushedAt": "2026-12-23T16:21:20Z"
   },
   {
-    "name": "ransomware-via-vpn",
-    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-    "url": "https://github.com/0-draft/ransomware-via-vpn",
-    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "data-visualization",
-      "edge-devices",
-      "explorable-explanation",
-      "incident-response",
-      "japan",
-      "known-exploited-vulnerabilities",
-      "ransomware",
-      "vpn"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-12-22T13:20:08Z"
-  },
-  {
-    "name": "aws-connectivity",
-    "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-connectivity",
-    "homepage": "https://0-draft.github.io/aws-connectivity/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "aws-networking",
-      "cloud-wan",
-      "direct-connect",
-      "hybrid-cloud",
-      "interactive-explainer",
-      "network-diagram",
-      "privatelink",
-      "site-to-site-vpn",
-      "transit-gateway"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T18:41:00Z",
-    "pushedAt": "2026-12-22T13:09:52Z"
-  },
-  {
-    "name": "aws-s3",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/aws-s3",
-    "homepage": "https://0-draft.github.io/aws-s3/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-12-22T13:09:06Z"
-  },
-  {
-    "name": "ai-methods.sh",
-    "description": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
-    "url": "https://github.com/0-draft/ai-methods.sh",
-    "homepage": "https://0-draft.github.io/ai-methods.sh/",
-    "language": "Astro",
-    "topics": [
-      "agentic-coding",
-      "ai-dlc",
-      "ai-driven-development",
-      "aidd",
-      "astro",
-      "bmad-method",
-      "claude-code",
-      "coding-agents",
-      "context-engineering",
-      "knowledge-base",
-      "spec-driven-development",
-      "superpowers",
-      "technology-radar",
-      "vibe-coding"
-    ],
-    "stars": 0,
-    "createdAt": "2026-12-14T13:31:35Z",
-    "pushedAt": "2026-12-22T12:58:48Z"
-  },
-  {
     "name": "why-hackers-dont-get-caught",
     "description": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
     "url": "https://github.com/0-draft/why-hackers-dont-get-caught",
@@ -330,30 +440,6 @@
     "stars": 0,
     "createdAt": "2026-11-12T14:41:36Z",
     "pushedAt": "2026-12-21T15:19:53Z"
-  },
-  {
-    "name": "aws-credentials",
-    "description": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-credentials",
-    "homepage": "https://0-draft.github.io/aws-credentials/",
-    "language": "TypeScript",
-    "topics": [
-      "assume-role",
-      "aws",
-      "aws-credentials",
-      "aws-sts",
-      "iam",
-      "oidc",
-      "saml",
-      "sigv4",
-      "sigv4a",
-      "sts",
-      "visualization",
-      "webcrypto"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T21:35:42Z",
-    "pushedAt": "2026-12-21T15:19:43Z"
   },
   {
     "name": "claude-code-retro",
@@ -445,91 +531,5 @@
     "stars": 0,
     "createdAt": "2026-10-24T20:45:52Z",
     "pushedAt": "2026-11-14T21:40:14Z"
-  },
-  {
-    "name": "muscle",
-    "description": "Evidence-graded hypertrophy notes and a training log reviewed by AI agents",
-    "url": "https://github.com/0-draft/muscle",
-    "homepage": "https://0-draft.github.io/muscle/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "evidence-based",
-      "hypertrophy",
-      "strength-training",
-      "training-log"
-    ],
-    "stars": 0,
-    "createdAt": "2026-09-23T13:00:49Z",
-    "pushedAt": "2026-10-19T16:34:14Z"
-  },
-  {
-    "name": "i-ate-out",
-    "description": "Every place I eat, scored out of ten. Currently seeded with Tokyo spots that work on your own.",
-    "url": "https://github.com/0-draft/i-ate-out",
-    "homepage": "https://0-draft.github.io/i-ate-out/",
-    "language": "JavaScript",
-    "topics": [
-      "github-pages",
-      "leaflet",
-      "openstreetmap",
-      "ratings",
-      "restaurants",
-      "solo-dining",
-      "static-site",
-      "tokyo",
-      "vanilla-js"
-    ],
-    "stars": 0,
-    "createdAt": "2026-09-15T16:43:09Z",
-    "pushedAt": "2026-10-19T13:47:29Z"
-  },
-  {
-    "name": "aws-deepdive",
-    "description": "Weekly deep-dive reports on AWS — IAM/identity focused, automatically collected via GitHub Actions and published as a static site.",
-    "url": "https://github.com/0-draft/aws-deepdive",
-    "homepage": "https://0-draft.github.io/aws-deepdive/",
-    "language": "Python",
-    "topics": [
-      "astro",
-      "aws",
-      "aws-iam",
-      "aws-security",
-      "cloud-trends",
-      "deep-dive",
-      "github-actions",
-      "iam-roles-anywhere",
-      "rss-aggregator",
-      "spiffe",
-      "weekly-digest",
-      "workload-identity"
-    ],
-    "stars": 0,
-    "createdAt": "2026-05-17T11:20:36Z",
-    "pushedAt": "2026-07-27T13:59:23Z"
-  },
-  {
-    "name": "chainscope",
-    "description": "A visual explainer for software supply chain security: six stages, six real attacks, six defenses.",
-    "url": "https://github.com/0-draft/chainscope",
-    "homepage": "https://0-draft.github.io/chainscope/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "devsecops",
-      "educational",
-      "presentation",
-      "sbom",
-      "security",
-      "sigstore",
-      "slsa",
-      "software-supply-chain",
-      "supply-chain-security",
-      "visualization"
-    ],
-    "stars": 0,
-    "createdAt": "2026-04-29T08:02:49Z",
-    "pushedAt": "2026-06-23T14:18:46Z"
   }
 ]
