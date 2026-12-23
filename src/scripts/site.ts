@@ -1,6 +1,5 @@
 // Behaviour on top of a page that works without it: the Preview dialog, the screenshot that
-// follows the pointer over a project, names that redraft themselves when pointed at, and the
-// switch and fold for the long README tables.
+// follows the pointer over a project, and names that redraft themselves when pointed at.
 
 const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -146,72 +145,6 @@ if (peek) {
     link.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
   }
   window.addEventListener("scroll", () => peek.classList.remove("is-on"), { passive: true });
-}
-
-/* ---------- README tables: switch between several, fold the long ones ---------- */
-
-// Taller than this, and the table is folded with a button to show the rest.
-const FOLD = 720;
-
-for (const box of document.querySelectorAll<HTMLElement>("[data-tables]")) {
-  const inner = box.querySelector<HTMLElement>(".tables-inner");
-  const more = box.querySelector<HTMLButtonElement>(".tables-more");
-  const tables = [...box.querySelectorAll<HTMLElement>(".table")];
-  let open = false;
-
-  // Fold only a table that is really long, and check again whenever it changes.
-  const measure = () => {
-    if (!inner || !more) return;
-    const long = inner.scrollHeight > FOLD;
-    box.classList.toggle("is-folded", long && !open);
-    more.hidden = !long;
-    more.setAttribute("aria-expanded", String(open));
-    more.textContent = open ? "Fold the table" : "Show the whole table";
-  };
-  more?.addEventListener("click", () => {
-    open = !open;
-    measure();
-    if (!open) box.scrollIntoView({ block: "nearest" });
-  });
-  if (inner) new ResizeObserver(measure).observe(inner);
-
-  if (tables.length > 1) {
-    // One table at a time, picked like a radio button: arrows move between them.
-    const bar = document.createElement("div");
-    bar.className = "tables-switch";
-    bar.setAttribute("role", "radiogroup");
-    bar.setAttribute("aria-label", "Game");
-    const radios = tables.map((table, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("role", "radio");
-      b.textContent = table.dataset.name ?? `Table ${i + 1}`;
-      b.addEventListener("click", () => pick(i));
-      b.addEventListener("keydown", (e) => {
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (!step) return;
-        e.preventDefault();
-        const n = (i + step + tables.length) % tables.length;
-        pick(n);
-        radios[n].focus();
-      });
-      bar.append(b);
-      return b;
-    });
-    const pick = (n: number) => {
-      tables.forEach((t, i) => {
-        t.hidden = i !== n;
-      });
-      radios.forEach((b, i) => {
-        b.setAttribute("aria-checked", String(i === n));
-        b.tabIndex = i === n ? 0 : -1;
-      });
-      measure();
-    };
-    box.prepend(bar);
-    box.classList.add("is-switched");
-    pick(0);
-  } else measure();
 }
 
 document.documentElement.classList.add("ready");

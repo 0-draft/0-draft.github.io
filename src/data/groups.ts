@@ -17,21 +17,8 @@ export const groups: Group[] = [
   {
     id: "security",
     title: "Identity & security",
-    blurb:
-      "Policy engines side by side, standards worth watching, a zero-day taken apart, and how attackers get in and stay hidden.",
-    repos: [
-      "authz-side-by-side",
-      "identity-deep-dive",
-      "ransomware-via-vpn",
-      "php2shell-anatomy",
-      "why-hackers-dont-get-caught",
-    ],
-  },
-  {
-    id: "games",
-    title: "Played in the README",
-    blurb: "Open an issue to place a bet or make a move. GitHub Actions deals the cards and redraws the table.",
-    repos: ["readme-casino"],
+    blurb: "Policy engines side by side, standards worth watching, a zero-day taken apart, and how attackers get in.",
+    repos: ["authz-side-by-side", "identity-deep-dive", "ransomware-via-vpn", "php2shell-anatomy"],
   },
   {
     id: "writing",
@@ -40,16 +27,10 @@ export const groups: Group[] = [
     repos: ["dev.to"],
   },
   {
-    id: "culture",
-    title: "Words & ways",
-    blurb: "Japanese words worth using, and how engineers in other countries think and work. English and Japanese.",
-    repos: ["goi", "wtfe"],
-  },
-  {
     id: "tools",
     title: "Tools",
     blurb: "Runs on your own machine, next to Claude Code.",
-    repos: ["claude-code-retro", "claude-english-coach"],
+    repos: ["claude-code-retro"],
   },
 ];
 
@@ -68,11 +49,6 @@ export const kinds: Record<string, string> = {
   "identity-deep-dive": "Tracker",
   "ransomware-via-vpn": "Report",
   "php2shell-anatomy": "Advisory",
-  "why-hackers-dont-get-caught": "Explainer",
-  "readme-casino": "Game",
   "dev.to": "Articles",
-  goi: "Reference",
-  wtfe: "Reference",
   "claude-code-retro": "CLI",
-  "claude-english-coach": "Template",
 };

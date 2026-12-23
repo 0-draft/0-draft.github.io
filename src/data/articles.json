@@ -1,5 +1,44 @@
 [
   {
+    "title": "Spotify Was a Misheard Word: 161 Tech Name Origins, Each With Its Sources",
+    "url": "https://dev.to/kanywst/spotify-was-a-misheard-word-161-tech-name-origins-each-with-its-sources-3amk",
+    "publishedAt": "2026-12-17T16:17:02Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "astro",
+      "opensource",
+      "history"
+    ],
+    "readingMinutes": 4
+  },
+  {
+    "title": "Which AI Clients Can Sign In to an MCP Server, and Since When",
+    "url": "https://dev.to/kanywst/which-ai-clients-can-sign-in-to-an-mcp-server-and-since-when-pin",
+    "publishedAt": "2026-12-16T15:04:30Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "mcp",
+      "oauth",
+      "ai"
+    ],
+    "readingMinutes": 4
+  },
+  {
+    "title": "HYPEBREAK: A Fake-Terminal Hacker Game Where Your Replacement Is This Year's Hype",
+    "url": "https://dev.to/kanywst/hypebreak-a-fake-terminal-hacker-game-where-your-replacement-is-this-years-hype-2k39",
+    "publishedAt": "2026-12-16T03:28:07Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "gamedev",
+      "typescript",
+      "webdev"
+    ],
+    "readingMinutes": 4
+  },
+  {
     "title": "Keycloak 26.8.2 fetches Client ID Metadata Documents from private addresses",
     "url": "https://dev.to/kanywst/keycloak-2682-fetches-client-id-metadata-documents-from-private-addresses-5f5p",
     "publishedAt": "2026-12-05T13:14:15Z",
@@ -63,44 +102,5 @@
       "github"
     ],
     "readingMinutes": 5
-  },
-  {
-    "title": "One Chat Message, Followed From Send to Read",
-    "url": "https://dev.to/kanywst/one-chat-message-followed-from-send-to-read-18kg",
-    "publishedAt": "2026-11-21T15:35:06Z",
-    "reactions": 1,
-    "tags": [
-      "showdev",
-      "webdev",
-      "architecture",
-      "security"
-    ],
-    "readingMinutes": 4
-  },
-  {
-    "title": "A Blackjack Table That Lives in a README, Dealt by GitHub Actions",
-    "url": "https://dev.to/kanywst/a-blackjack-table-that-lives-in-a-readme-dealt-by-github-actions-5g63",
-    "publishedAt": "2026-11-15T00:45:48Z",
-    "reactions": 0,
-    "tags": [
-      "showdev",
-      "python",
-      "githubactions",
-      "gamedev"
-    ],
-    "readingMinutes": 4
-  },
-  {
-    "title": "OpenID4VCI Deep Dive: 1.0 Final, the Errata, Interactive Authorization in 1.1, and Server-to-Server",
-    "url": "https://dev.to/kanywst/openid4vci-deep-dive-10-final-the-errata-interactive-authorization-in-11-and-server-to-server-19p4",
-    "publishedAt": "2026-11-14T22:31:48Z",
-    "reactions": 0,
-    "tags": [
-      "openid",
-      "oauth",
-      "identity",
-      "security"
-    ],
-    "readingMinutes": 12
   }
 ]

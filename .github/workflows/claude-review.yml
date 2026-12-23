@@ -68,11 +68,9 @@ jobs:
             This is https://0-draft.github.io/, a static Astro 7 site that indexes the 0-draft
             org's public repos: a hero where src/scripts/glyphs.ts typesets the seal on a canvas
             from the project names, then one row per project in a section per group.
-            scripts/sync.ts pulls repos, README game boards and dev.to articles into src/data at
+            scripts/sync.ts pulls repos and dev.to articles into src/data at
             build time. src/scripts/site.ts adds a Preview dialog (a sandboxed iframe), the
-            screenshot that follows the pointer, the redrafting names, and the table switch and
-            fold for the README games;
-            src/lib/readme.ts turns README HTML into data so nothing is injected as raw HTML;
+            screenshot that follows the pointer, and the redrafting names;
             src/styles/site.css is plain layered CSS.
 
             Do not repeat what CI already does. Biome, astro check, the Vitest unit tests and
@@ -80,7 +78,7 @@ jobs:
 
             Look for what only a reader can catch:
 
-            1. Injection. Anything from a README, the GitHub API or dev.to must reach the
+            1. Injection. Anything from the GitHub API or dev.to must reach the
                page as text or as an allow-listed URL, never through innerHTML or set:html.
                Links are limited to https://github.com/ and images to the org's
                raw.githubusercontent.com paths; a widened allow list needs a reason.
@@ -89,9 +87,8 @@ jobs:
                attribute, external host or iframe origin either breaks under the policy or
                quietly loosens it.
 
-            3. The page without JavaScript. The plain seal, every project, both README tables
-               and every article must still be there; scripts only draw, fold, switch and
-               preview. Content that disappears without JavaScript is a regression.
+            3. The page without JavaScript. The plain seal, every project and every article
+               must still be there; scripts only draw and preview. Content that disappears without JavaScript is a regression.
 
             4. Input, focus and motion. Watch for focus not returning to Preview when the
                dialog closes, the frame not unloading on close, a redrafting name changing its

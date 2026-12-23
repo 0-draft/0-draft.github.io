@@ -1,6 +1,6 @@
 name: deploy
 
-# Every push to main, plus a daily rebuild so new repos, README game moves and
+# Every push to main, plus a daily rebuild so new repos and
 # dev.to articles show up without a commit. CI runs in full on freshly synced
 # data before anything is published.
 

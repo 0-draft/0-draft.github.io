@@ -14,7 +14,7 @@ const exists = (path: string) =>
     () => false,
   );
 
-// Only sites on the org's Pages origin are shot; the README games and dev.to render live instead.
+// Only sites on the org's Pages origin are shot; dev.to is shown as a list of articles instead.
 const targets = repos.filter((r) => r.homepage?.startsWith("https://0-draft.github.io/"));
 
 const browser = await chromium.launch();

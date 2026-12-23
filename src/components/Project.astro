@@ -7,9 +7,8 @@ import { framable, kind, type Repo, site } from "../lib/projects.ts";
 
 interface Props {
   repo: Repo;
-  wide?: boolean;
 }
-const { repo, wide = false } = Astro.props;
+const { repo } = Astro.props;
 
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
 const shot = shots[`../assets/shots/${repo.name}.png`]?.default;
@@ -22,7 +21,7 @@ const href = site(repo) ?? repo.url;
 const pushed = new Date(repo.pushedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 ---
 
-<li class:list={["project", { "project-wide": wide }]} id={repo.name} data-peek={image?.src}>
+<li class="project" id={repo.name} data-peek={image?.src}>
   <h3 class="project-name">
     {mark && <Image class="mark" src={mark} alt="" width={96} densities={[1, 2]} format="webp" />}
     <a class="project-link" href={href} data-redraft>{repo.name}</a>
@@ -56,5 +55,4 @@ const pushed = new Date(repo.pushedAt).toLocaleDateString("en-US", { month: "sho
       />
     )
   }
-  {Astro.slots.has("default") && <div class="project-extra"><slot /></div>}
 </li>

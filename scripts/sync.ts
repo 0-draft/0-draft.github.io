@@ -1,10 +1,8 @@
 // Refreshes everything the site reads at build time:
 //   src/data/repos.json     public, unarchived, non-fork, not retired repos of the org
-//   src/data/games.json     the live board of each README game
 //   src/data/articles.json  latest dev.to articles
 // A source that fails keeps its previous file, so one flaky API never breaks the build.
 import { readFile, writeFile } from "node:fs/promises";
-import { type Block, GAMES, type GameName, parseGame, readmeUrl } from "../src/lib/readme.ts";
 
 const ORG = "0-draft";
 const SKIP = new Set([".github", `${ORG}.github.io`]);
@@ -61,68 +59,6 @@ async function repos() {
     .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));
 }
 
-// Reads each board image's intrinsic size so the boards render at their final size from the start.
-// Sizes are cosmetic: an image that can't be read just goes unsized instead of failing the sync.
-async function sizeOf(src: string): Promise<{ w: number; h: number } | null> {
-  try {
-    const svg = await (await get(src)).text();
-    const w = Number(svg.match(/<svg[^>]*\swidth="(\d+(?:\.\d+)?)"/)?.[1]);
-    const h = Number(svg.match(/<svg[^>]*\sheight="(\d+(?:\.\d+)?)"/)?.[1]);
-    return w && h ? { w, h } : null;
-  } catch {
-    return null;
-  }
-}
-
-// Sizes the previous games.json already knew, so a transient fetch failure doesn't drop them.
-async function knownSizes(): Promise<Map<string, { w: number; h: number }>> {
-  const known = new Map<string, { w: number; h: number }>();
-  try {
-    const previous = JSON.parse(await readFile(data("games.json"), "utf8")) as Record<string, Block[]>;
-    for (const blocks of Object.values(previous)) {
-      for (const b of blocks) {
-        if (b.kind !== "grid") continue;
-        for (const c of b.rows.flat()) if (c.w && c.h) known.set(c.src, { w: c.w, h: c.h });
-      }
-    }
-  } catch {
-    // No previous file: everything is fetched.
-  }
-  return known;
-}
-
-async function sizeCells(blocks: Block[], known: Map<string, { w: number; h: number }>) {
-  const cells = blocks.flatMap((b) => (b.kind === "grid" ? b.rows.flat() : []));
-  const srcs = [...new Set(cells.map((c) => c.src))];
-  const sizes = new Map(
-    await Promise.all(srcs.map(async (src) => [src, (await sizeOf(src)) ?? known.get(src) ?? null] as const)),
-  );
-  for (const cell of cells) {
-    const size = sizes.get(cell.src);
-    if (size) Object.assign(cell, size);
-  }
-}
-
-async function games() {
-  const out: Record<string, Block[]> = {};
-  const known = await knownSizes();
-  const readmes = new Map<string, Promise<string>>();
-  for (const name of Object.keys(GAMES) as GameName[]) {
-    const url = readmeUrl(name);
-    if (!readmes.has(url))
-      readmes.set(
-        url,
-        get(url).then((res) => res.text()),
-      );
-    const md = await (readmes.get(url) as Promise<string>);
-    const blocks = parseGame(name, md);
-    if (!blocks?.length) throw new Error(`no ${GAMES[name].marker} region in ${GAMES[name].repo}/README.md`);
-    await sizeCells(blocks, known);
-    out[name] = blocks;
-  }
-  return out;
-}
-
 async function articles() {
   const res = await get(`https://dev.to/api/articles?username=${DEVTO_USER}&per_page=8`);
   return (await res.json())
@@ -140,7 +76,6 @@ async function articles() {
 let failed = 0;
 for (const [file, load] of [
   ["repos.json", repos],
-  ["games.json", games],
   ["articles.json", articles],
 ] as const) {
   try {
@@ -160,4 +95,4 @@ for (const [file, load] of [
     console.warn(`fail  ${file}: ${(err as Error).message} (${kept})`);
   }
 }
-if (failed === 3) process.exit(1);
+if (failed === 2) process.exit(1);

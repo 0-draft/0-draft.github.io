@@ -38,8 +38,8 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' https://raw.githubusercontent.com",
-        "connect-src 'self' https://raw.githubusercontent.com",
+        "img-src 'self'",
+        "connect-src 'self'",
         "frame-src https://0-draft.github.io",
         "object-src 'none'",
         "font-src 'self'",
