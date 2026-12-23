@@ -1,5 +1,107 @@
 [
   {
+    "name": "muscle",
+    "description": "Notes on building muscle, with every claim graded by the strength of its evidence, and a training log.",
+    "url": "https://github.com/0-draft/muscle",
+    "homepage": "https://0-draft.github.io/muscle/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "evidence-based",
+      "hypertrophy",
+      "strength-training",
+      "training-log"
+    ],
+    "stars": 0,
+    "createdAt": "2026-09-23T13:00:49Z",
+    "pushedAt": "2026-12-23T19:14:40Z"
+  },
+  {
+    "name": "aws-credentials",
+    "description": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
+    "url": "https://github.com/0-draft/aws-credentials",
+    "homepage": "https://0-draft.github.io/aws-credentials/",
+    "language": "TypeScript",
+    "topics": [
+      "assume-role",
+      "aws",
+      "aws-credentials",
+      "aws-sts",
+      "iam",
+      "oidc",
+      "saml",
+      "sigv4",
+      "sigv4a",
+      "sts",
+      "visualization",
+      "webcrypto"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-09T21:35:42Z",
+    "pushedAt": "2026-12-23T19:01:39Z"
+  },
+  {
+    "name": "aws-connectivity",
+    "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
+    "url": "https://github.com/0-draft/aws-connectivity",
+    "homepage": "https://0-draft.github.io/aws-connectivity/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "aws-networking",
+      "cloud-wan",
+      "direct-connect",
+      "hybrid-cloud",
+      "interactive-explainer",
+      "network-diagram",
+      "privatelink",
+      "site-to-site-vpn",
+      "transit-gateway"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-09T18:41:00Z",
+    "pushedAt": "2026-12-23T19:01:34Z"
+  },
+  {
+    "name": "aws-s3",
+    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
+    "url": "https://github.com/0-draft/aws-s3",
+    "homepage": "https://0-draft.github.io/aws-s3/",
+    "language": "TypeScript",
+    "topics": [
+      "aws",
+      "cloud",
+      "documentation",
+      "object-storage",
+      "s3"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-02T16:26:35Z",
+    "pushedAt": "2026-12-23T18:50:18Z"
+  },
+  {
+    "name": "ransomware-via-vpn",
+    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+    "url": "https://github.com/0-draft/ransomware-via-vpn",
+    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "data-visualization",
+      "edge-devices",
+      "explorable-explanation",
+      "incident-response",
+      "japan",
+      "known-exploited-vulnerabilities",
+      "ransomware",
+      "vpn"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-25T13:39:46Z",
+    "pushedAt": "2026-12-23T18:50:12Z"
+  },
+  {
     "name": "aws-notes",
     "description": "Private field notes for AWS networking, compute, and cost decisions",
     "url": "https://github.com/0-draft/aws-notes",
@@ -30,47 +132,8 @@
     "pushedAt": "2026-12-23T18:44:04Z"
   },
   {
-    "name": "aws-s3",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/aws-s3",
-    "homepage": "https://0-draft.github.io/aws-s3/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-12-23T18:43:16Z"
-  },
-  {
-    "name": "ransomware-via-vpn",
-    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-    "url": "https://github.com/0-draft/ransomware-via-vpn",
-    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "data-visualization",
-      "edge-devices",
-      "explorable-explanation",
-      "incident-response",
-      "japan",
-      "known-exploited-vulnerabilities",
-      "ransomware",
-      "vpn"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-12-23T18:43:06Z"
-  },
-  {
     "name": "i-ate-out",
-    "description": "Every place I eat, scored out of ten. Currently seeded with Tokyo spots that work on your own.",
+    "description": "Places in Tokyo to eat at on your own, with a score out of ten for each one I try.",
     "url": "https://github.com/0-draft/i-ate-out",
     "homepage": "https://0-draft.github.io/i-ate-out/",
     "language": "JavaScript",
@@ -90,25 +153,8 @@
     "pushedAt": "2026-12-23T18:42:34Z"
   },
   {
-    "name": "muscle",
-    "description": "Evidence-graded hypertrophy notes and a training log reviewed by AI agents",
-    "url": "https://github.com/0-draft/muscle",
-    "homepage": "https://0-draft.github.io/muscle/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "evidence-based",
-      "hypertrophy",
-      "strength-training",
-      "training-log"
-    ],
-    "stars": 0,
-    "createdAt": "2026-09-23T13:00:49Z",
-    "pushedAt": "2026-12-23T18:39:21Z"
-  },
-  {
     "name": "aws-deepdive",
-    "description": "Weekly deep-dive reports on AWS — IAM/identity focused, automatically collected via GitHub Actions and published as a static site.",
+    "description": "An index of AWS announcements, blog posts, security bulletins and releases from the first half of 2026, by week and by service.",
     "url": "https://github.com/0-draft/aws-deepdive",
     "homepage": "https://0-draft.github.io/aws-deepdive/",
     "language": "Python",
@@ -132,7 +178,7 @@
   },
   {
     "name": "chainscope",
-    "description": "A visual explainer for software supply chain security: six stages, six real attacks, six defenses.",
+    "description": "How a software package gets tampered with on the way to you: six points, each with a real attack.",
     "url": "https://github.com/0-draft/chainscope",
     "homepage": "https://0-draft.github.io/chainscope/",
     "language": "Astro",
@@ -153,52 +199,6 @@
     "stars": 0,
     "createdAt": "2026-04-29T08:02:49Z",
     "pushedAt": "2026-12-23T18:37:48Z"
-  },
-  {
-    "name": "aws-credentials",
-    "description": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-credentials",
-    "homepage": "https://0-draft.github.io/aws-credentials/",
-    "language": "TypeScript",
-    "topics": [
-      "assume-role",
-      "aws",
-      "aws-credentials",
-      "aws-sts",
-      "iam",
-      "oidc",
-      "saml",
-      "sigv4",
-      "sigv4a",
-      "sts",
-      "visualization",
-      "webcrypto"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T21:35:42Z",
-    "pushedAt": "2026-12-23T18:36:19Z"
-  },
-  {
-    "name": "aws-connectivity",
-    "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-connectivity",
-    "homepage": "https://0-draft.github.io/aws-connectivity/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "aws-networking",
-      "cloud-wan",
-      "direct-connect",
-      "hybrid-cloud",
-      "interactive-explainer",
-      "network-diagram",
-      "privatelink",
-      "site-to-site-vpn",
-      "transit-gateway"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T18:41:00Z",
-    "pushedAt": "2026-12-23T18:35:57Z"
   },
   {
     "name": "ai-methods.sh",
