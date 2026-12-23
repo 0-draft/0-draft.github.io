@@ -214,88 +214,6 @@ test("a project links to its site and to its source", async ({ page }) => {
   expect(hit).toBe(framable?.url);
 });
 
-test("board images carry their size, so the tables don't jump as they load", async ({ page }) => {
-  // The page re-reads the README in the browser. Serve one with every card and seat, most of
-  // which the build never saw, so a board refreshed after a new deal is checked too.
-  const cards = "https://raw.githubusercontent.com/0-draft/readme-casino/main/.github/cards";
-  const deck = [..."23456789TJQKA"].flatMap((r) => [..."CDHS"].map((s) => `${r}${s}`));
-  const pieces = [...deck, "blank", "seat-player", "seat-banker", "seat-player-won", "seat-banker-won"];
-  const row = pieces
-    .map((f) => `<a href="https://github.com/0-draft/readme-casino"><img src="${cards}/${f}.svg" alt="${f}"></a>`)
-    .join("");
-  const region = (m: string) => `<!-- ${m}:START --><pre>${row}</pre><!-- ${m}:END -->`;
-  let served = false;
-  await page.route(/\/0-draft\/readme-casino\/main\/README\.md/, (route) => {
-    served = true;
-    return route.fulfill({ contentType: "text/plain", body: region("BLACKJACK") + region("BACCARAT") });
-  });
-  await open(page);
-  const imgs = page.locator('[data-game="blackjack"] img, [data-game="baccarat"] img');
-  await expect(imgs).toHaveCount(pieces.length * 2);
-  expect(served).toBe(true);
-  const unsized = await imgs.evaluateAll((all) =>
-    all.filter((i) => !i.getAttribute("width") || !i.getAttribute("height")).map((i) => i.getAttribute("alt")),
-  );
-  expect(unsized).toEqual([]);
-});
-
-test("the README games render as playable tables, one at a time", async ({ page }) => {
-  await open(page);
-  const casino = page.locator("#readme-casino");
-  await expect(casino.locator('[data-game="blackjack"] img').first()).toBeAttached();
-  await expect(casino.locator('[data-game="baccarat"] img[src*="/seat-player"]').first()).toBeAttached();
-  await expect(casino.locator('a[href*="/issues/new"]').first()).toBeAttached();
-  await expect(casino.locator(".table-blackjack")).toBeVisible();
-  await expect(casino.locator(".table-baccarat")).toBeHidden();
-  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
-  await expect(casino.locator(".table-baccarat")).toBeVisible();
-  await expect(casino.locator(".table-blackjack")).toBeHidden();
-  await expect(page.locator('a[href*="0-draft/guestbook"], a[href*="0-draft/shogi"]')).toHaveCount(0);
-});
-
-test("a long table folds and unfolds, and a short one is left whole", async ({ page }) => {
-  await open(page);
-  const casino = page.locator("#readme-casino");
-  const tables = casino.locator("[data-tables]");
-  const more = tables.locator(".tables-more");
-  // Pick whichever table is long enough to fold (baccarat, with its history, is).
-  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
-  const long = await tables.locator(".tables-inner").evaluate((el) => el.scrollHeight > 720);
-  test.skip(!long, "the README tables are short right now");
-  await expect(tables).toHaveClass(/is-folded/);
-  await expect(more).toHaveText("Show the whole table");
-  await more.click();
-  await expect(tables).not.toHaveClass(/is-folded/);
-  await expect(more).toHaveAttribute("aria-expanded", "true");
-  await more.click();
-  await expect(tables).toHaveClass(/is-folded/);
-});
-
-test("the casino controls stay pressable with the pointer over the table", async ({ page, isMobile }) => {
-  test.skip(isMobile, "needs a hovering pointer");
-  await open(page);
-  const casino = page.locator("#readme-casino");
-  const label = casino.locator(".table-blackjack .table-name");
-  await label.scrollIntoViewIfNeeded();
-  const box = await label.boundingBox();
-  if (!box) throw new Error("no table label");
-  await page.mouse.move(box.x + 4, box.y + box.height / 2);
-  await casino.getByRole("radio", { name: "Baccarat", exact: true }).click();
-  await expect(casino.locator(".table-baccarat")).toBeVisible();
-  await expect(page).toHaveURL(/127\.0\.0\.1/);
-});
-
-test("the table switch works from the keyboard", async ({ page, isMobile }) => {
-  test.skip(isMobile, "no hardware keyboard");
-  await open(page);
-  const casino = page.locator("#readme-casino");
-  await casino.getByRole("radio", { name: "Blackjack", exact: true }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toBeFocused();
-  await expect(casino.getByRole("radio", { name: "Baccarat", exact: true })).toHaveAttribute("aria-checked", "true");
-  await expect(casino.locator(".table-baccarat")).toBeVisible();
-});
-
 test("nothing overflows sideways", async ({ page }) => {
   await open(page);
   const [scroll, width] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
@@ -306,7 +224,6 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("everything is still there", async ({ page }) => {
-    // Only the markup matters here; don't wait on board images from raw.githubusercontent.com.
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1, name: "0-draft", exact: true })).toBeAttached();
     for (const r of repos.filter((r) => r.name !== "dev.to")) {
@@ -314,10 +231,6 @@ test.describe("without JavaScript", () => {
     }
     // The plain seal stands in for the typeset one.
     await expect(page.locator(".seal-plain")).toBeVisible();
-    // Both tables, unfolded, since nothing can switch or unfold them.
-    await expect(page.locator(".table-blackjack")).toBeVisible();
-    await expect(page.locator(".table-baccarat")).toBeVisible();
-    await expect(page.locator(".tables-more")).toBeHidden();
     // Preview needs a script; its buttons are not offered without one.
     await expect(page.locator("[data-preview]").first()).toBeHidden();
     await expect(page.locator(".article-list li").first()).toBeVisible();

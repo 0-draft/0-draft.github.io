@@ -1,74 +1,5 @@
 [
   {
-    "name": "authz-side-by-side",
-    "description": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
-    "url": "https://github.com/0-draft/authz-side-by-side",
-    "homepage": "https://0-draft.github.io/authz-side-by-side/",
-    "language": "TypeScript",
-    "topics": [
-      "abac",
-      "access-control",
-      "authorization",
-      "casbin",
-      "cedar",
-      "comparison",
-      "explainer",
-      "opa",
-      "openfga",
-      "policy-as-code",
-      "policy-engine",
-      "rbac",
-      "rebac",
-      "rego",
-      "webassembly",
-      "zanzibar"
-    ],
-    "stars": 1,
-    "createdAt": "2026-09-12T05:34:04Z",
-    "pushedAt": "2026-12-10T17:26:48Z"
-  },
-  {
-    "name": "ransomware-via-vpn",
-    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-    "url": "https://github.com/0-draft/ransomware-via-vpn",
-    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "data-visualization",
-      "edge-devices",
-      "explorable-explanation",
-      "incident-response",
-      "japan",
-      "known-exploited-vulnerabilities",
-      "ransomware",
-      "vpn"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-12-10T16:37:36Z"
-  },
-  {
-    "name": "hypebreak",
-    "description": "A satirical hacker game in your browser: break back into the company that replaced you with this year's hype. Era modes 1999-2026.",
-    "url": "https://github.com/0-draft/hypebreak",
-    "homepage": "https://0-draft.github.io/hypebreak/",
-    "language": "TypeScript",
-    "topics": [
-      "browser-game",
-      "hacker-game",
-      "pixijs",
-      "satire",
-      "terminal",
-      "typescript",
-      "vite"
-    ],
-    "stars": 0,
-    "createdAt": "2026-12-09T16:51:19Z",
-    "pushedAt": "2026-12-10T14:21:10Z"
-  },
-  {
     "name": "identity-deep-dive",
     "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
     "url": "https://github.com/0-draft/identity-deep-dive",
@@ -88,128 +19,7 @@
     ],
     "stars": 0,
     "createdAt": "2026-04-25T04:30:53Z",
-    "pushedAt": "2026-12-10T03:12:44Z"
-  },
-  {
-    "name": "claude-code-retro",
-    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-    "url": "https://github.com/0-draft/claude-code-retro",
-    "homepage": null,
-    "language": "JavaScript",
-    "topics": [
-      "analytics",
-      "claude",
-      "claude-code",
-      "claude-code-plugin",
-      "developer-productivity",
-      "retrospective"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-01T16:54:14Z",
-    "pushedAt": "2026-12-09T12:26:30Z"
-  },
-  {
-    "name": "dev.to",
-    "description": "Dev.to Articles Management",
-    "url": "https://github.com/0-draft/dev.to",
-    "homepage": "https://dev.to/kanywst",
-    "language": "D2",
-    "topics": [
-      "automation",
-      "blog",
-      "cloud-native",
-      "dev-to",
-      "github-actions",
-      "markdown",
-      "security",
-      "supply-chain-security",
-      "technical-writing",
-      "zero-trust"
-    ],
-    "stars": 1,
-    "createdAt": "2026-01-08T10:38:03Z",
-    "pushedAt": "2026-12-09T11:51:03Z"
-  },
-  {
-    "name": "aws-s3",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/aws-s3",
-    "homepage": "https://0-draft.github.io/aws-s3/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-12-09T11:48:58Z"
-  },
-  {
-    "name": "readme-casino",
-    "description": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
-    "url": "https://github.com/0-draft/readme-casino",
-    "homepage": "https://github.com/0-draft/readme-casino#casino",
-    "language": "Python",
-    "topics": [
-      "blackjack",
-      "game",
-      "github-actions",
-      "python",
-      "readme-game"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T13:58:28Z",
-    "pushedAt": "2026-12-09T11:48:52Z"
-  },
-  {
-    "name": "ai-timeline",
-    "description": "AI products, usage, security and agent auth, recorded week by week with sources",
-    "url": "https://github.com/0-draft/ai-timeline",
-    "homepage": "https://0-draft.github.io/ai-timeline/",
-    "language": "Astro",
-    "topics": [
-      "agent-auth",
-      "ai",
-      "ai-agents",
-      "ai-security",
-      "astro",
-      "mcp",
-      "timeline"
-    ],
-    "stars": 0,
-    "createdAt": "2026-12-05T10:42:03Z",
-    "pushedAt": "2026-12-09T11:37:57Z"
-  },
-  {
-    "name": "zanzibar-paper",
-    "description": "The Zanzibar paper (USENIX ATC '19) side by side with translations in 8 languages, paragraph by paragraph.",
-    "url": "https://github.com/0-draft/zanzibar-paper",
-    "homepage": "https://0-draft.github.io/zanzibar-paper/",
-    "language": "MDX",
-    "topics": [
-      "access-control",
-      "astro",
-      "authorization",
-      "bilingual",
-      "chinese",
-      "distributed-systems",
-      "github-pages",
-      "google",
-      "japanese",
-      "korean",
-      "paper",
-      "parallel-text",
-      "rebac",
-      "translation",
-      "usenix",
-      "zanzibar"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-12T14:41:36Z",
-    "pushedAt": "2026-12-09T11:37:56Z"
+    "pushedAt": "2026-12-23T16:21:20Z"
   },
   {
     "name": "engineering-comics",
@@ -234,7 +44,7 @@
     ],
     "stars": 0,
     "createdAt": "2026-11-14T19:19:02Z",
-    "pushedAt": "2026-12-09T11:37:51Z"
+    "pushedAt": "2026-12-23T16:21:03Z"
   },
   {
     "name": "php2shell-anatomy",
@@ -260,7 +70,7 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-21T13:09:42Z",
-    "pushedAt": "2026-12-09T11:30:56Z"
+    "pushedAt": "2026-12-23T16:08:08Z"
   },
   {
     "name": "how-chat-apps-work",
@@ -287,7 +97,51 @@
     ],
     "stars": 0,
     "createdAt": "2026-11-17T13:58:46Z",
-    "pushedAt": "2026-12-08T17:51:01Z"
+    "pushedAt": "2026-12-23T16:05:58Z"
+  },
+  {
+    "name": "dev.to",
+    "description": "Dev.to Articles Management",
+    "url": "https://github.com/0-draft/dev.to",
+    "homepage": "https://dev.to/kanywst",
+    "language": "D2",
+    "topics": [
+      "automation",
+      "blog",
+      "cloud-native",
+      "dev-to",
+      "github-actions",
+      "markdown",
+      "security",
+      "supply-chain-security",
+      "technical-writing",
+      "zero-trust"
+    ],
+    "stars": 1,
+    "createdAt": "2026-01-08T10:38:03Z",
+    "pushedAt": "2026-12-22T16:52:25Z"
+  },
+  {
+    "name": "ransomware-via-vpn",
+    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+    "url": "https://github.com/0-draft/ransomware-via-vpn",
+    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "data-visualization",
+      "edge-devices",
+      "explorable-explanation",
+      "incident-response",
+      "japan",
+      "known-exploited-vulnerabilities",
+      "ransomware",
+      "vpn"
+    ],
+    "stars": 0,
+    "createdAt": "2026-10-25T13:39:46Z",
+    "pushedAt": "2026-12-22T13:20:08Z"
   },
   {
     "name": "aws-connectivity",
@@ -309,33 +163,50 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-09T18:41:00Z",
-    "pushedAt": "2026-12-08T13:44:27Z"
+    "pushedAt": "2026-12-22T13:09:52Z"
   },
   {
-    "name": "why-hackers-dont-get-caught",
-    "description": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
-    "url": "https://github.com/0-draft/why-hackers-dont-get-caught",
-    "homepage": "https://0-draft.github.io/why-hackers-dont-get-caught/",
-    "language": "Astro",
+    "name": "aws-s3",
+    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
+    "url": "https://github.com/0-draft/aws-s3",
+    "homepage": "https://0-draft.github.io/aws-s3/",
+    "language": "TypeScript",
     "topics": [
-      "anonymity",
-      "astro",
-      "attribution",
-      "bilingual",
-      "cybercrime",
-      "cybersecurity",
-      "deanonymization",
-      "education",
-      "opsec",
-      "osint",
-      "privacy",
-      "threat-intelligence",
-      "tor",
-      "visual-explainer"
+      "aws",
+      "cloud",
+      "documentation",
+      "object-storage",
+      "s3"
     ],
     "stars": 0,
-    "createdAt": "2026-11-05T18:28:41Z",
-    "pushedAt": "2026-12-07T13:30:02Z"
+    "createdAt": "2026-10-02T16:26:35Z",
+    "pushedAt": "2026-12-22T13:09:06Z"
+  },
+  {
+    "name": "ai-methods.sh",
+    "description": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
+    "url": "https://github.com/0-draft/ai-methods.sh",
+    "homepage": "https://0-draft.github.io/ai-methods.sh/",
+    "language": "Astro",
+    "topics": [
+      "agentic-coding",
+      "ai-dlc",
+      "ai-driven-development",
+      "aidd",
+      "astro",
+      "bmad-method",
+      "claude-code",
+      "coding-agents",
+      "context-engineering",
+      "knowledge-base",
+      "spec-driven-development",
+      "superpowers",
+      "technology-radar",
+      "vibe-coding"
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-14T13:31:35Z",
+    "pushedAt": "2026-12-22T12:58:48Z"
   },
   {
     "name": "aws-credentials",
@@ -359,25 +230,82 @@
     ],
     "stars": 0,
     "createdAt": "2026-10-09T21:35:42Z",
-    "pushedAt": "2026-12-07T13:11:57Z"
+    "pushedAt": "2026-12-21T15:19:43Z"
   },
   {
-    "name": "claude-english-coach",
-    "description": "A template repo for learning English with Claude Code: corrections, a mistake log, vocab and quizzes in plain Markdown.",
-    "url": "https://github.com/0-draft/claude-english-coach",
-    "homepage": null,
-    "language": "HTML",
+    "name": "ai-timeline",
+    "description": "AI products, usage, security and agent auth, recorded week by week with sources",
+    "url": "https://github.com/0-draft/ai-timeline",
+    "homepage": "https://0-draft.github.io/ai-timeline/",
+    "language": "Astro",
     "topics": [
+      "agent-auth",
+      "ai",
+      "ai-agents",
+      "ai-security",
+      "astro",
+      "mcp",
+      "timeline"
+    ],
+    "stars": 1,
+    "createdAt": "2026-12-05T10:42:03Z",
+    "pushedAt": "2026-12-21T15:15:55Z"
+  },
+  {
+    "name": "claude-code-retro",
+    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
+    "url": "https://github.com/0-draft/claude-code-retro",
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [
+      "analytics",
+      "claude",
       "claude-code",
-      "english-learning",
-      "fsrs",
-      "language-learning",
-      "repository-template",
-      "second-language-acquisition",
-      "spaced-repetition"
+      "claude-code-plugin",
+      "developer-productivity",
+      "retrospective"
     ],
     "stars": 0,
-    "createdAt": "2026-11-07T14:24:10Z",
-    "pushedAt": "2026-12-03T23:25:21Z"
+    "createdAt": "2026-11-01T16:54:14Z",
+    "pushedAt": "2026-12-21T14:56:21Z"
+  },
+  {
+    "name": "aws-notes",
+    "description": "Private field notes for AWS networking, compute, and cost decisions",
+    "url": "https://github.com/0-draft/aws-notes",
+    "homepage": "https://0-draft.github.io/aws-notes/",
+    "language": "HTML",
+    "topics": [],
+    "stars": 0,
+    "createdAt": "2026-12-19T07:08:44Z",
+    "pushedAt": "2026-12-21T01:40:22Z"
+  },
+  {
+    "name": "authz-side-by-side",
+    "description": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
+    "url": "https://github.com/0-draft/authz-side-by-side",
+    "homepage": "https://0-draft.github.io/authz-side-by-side/",
+    "language": "TypeScript",
+    "topics": [
+      "abac",
+      "access-control",
+      "authorization",
+      "casbin",
+      "cedar",
+      "comparison",
+      "explainer",
+      "opa",
+      "openfga",
+      "policy-as-code",
+      "policy-engine",
+      "rbac",
+      "rebac",
+      "rego",
+      "webassembly",
+      "zanzibar"
+    ],
+    "stars": 1,
+    "createdAt": "2026-09-12T05:34:04Z",
+    "pushedAt": "2026-12-20T14:05:10Z"
   }
 ]
