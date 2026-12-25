@@ -36,10 +36,11 @@ export default defineConfig({
   ],
   security: {
     csp: {
+      scriptDirective: { resources: ["'self'", "https://gc.zgo.at"] },
       directives: [
         "default-src 'self'",
         "img-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://kanywst.goatcounter.com",
         "frame-src https://0-draft.github.io",
         "object-src 'none'",
         "font-src 'self'",
