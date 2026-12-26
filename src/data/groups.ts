@@ -12,7 +12,7 @@ export const groups: Group[] = [
     id: "aws",
     title: "AWS, drawn",
     blurb: "Interactive maps of how AWS actually works, from credentials to cables. English and Japanese.",
-    repos: ["aws-credentials", "aws-connectivity", "aws-s3", "aws-deepdive"],
+    repos: ["aws-credentials", "aws-connectivity", "aws-s3", "aws-deepdive", "aws-notes"],
   },
   {
     id: "security",
@@ -30,6 +30,12 @@ export const groups: Group[] = [
     ],
   },
   {
+    id: "ai",
+    title: "AI, sourced",
+    blurb: "How people build with AI, what shipped each week, and how to make a logo after cancelling a subscription.",
+    repos: ["ai-methods.sh", "ai-timeline", "draw-without-gemini"],
+  },
+  {
     id: "systems",
     title: "How things work",
     blurb: "Everyday software, followed one step at a time.",
@@ -38,8 +44,9 @@ export const groups: Group[] = [
   {
     id: "culture",
     title: "Words & ways",
-    blurb: "Japanese words worth using, and how engineers in other countries think and work. English and Japanese.",
-    repos: ["goi", "wtfe"],
+    blurb:
+      "Japanese words worth using, how engineers in other countries think and work, and comics about the job. English and Japanese.",
+    repos: ["goi", "wtfe", "engineering-comics"],
   },
   {
     id: "games",
@@ -87,9 +94,14 @@ export const kinds: Record<string, string> = {
   "zanzibar-paper": "Translation",
   chainscope: "Explainer",
   "aws-deepdive": "Reports",
+  "aws-notes": "Notes",
+  "ai-methods.sh": "Guide",
+  "ai-timeline": "Tracker",
+  "draw-without-gemini": "Guide",
   "how-chat-apps-work": "Explainer",
   goi: "Reference",
   wtfe: "Reference",
+  "engineering-comics": "Comics",
   hypebreak: "Game",
   "smoke-and-felt": "Game",
   muscle: "Notes",
