@@ -1,118 +1,5 @@
 [
   {
-    "name": "muscle",
-    "description": "Notes on building muscle, with every claim graded by the strength of its evidence, and a training log.",
-    "url": "https://github.com/0-draft/muscle",
-    "homepage": "https://0-draft.github.io/muscle/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "evidence-based",
-      "hypertrophy",
-      "strength-training",
-      "training-log"
-    ],
-    "stars": 0,
-    "createdAt": "2026-09-23T13:00:49Z",
-    "pushedAt": "2026-12-23T19:14:40Z"
-  },
-  {
-    "name": "aws-credentials",
-    "description": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-credentials",
-    "homepage": "https://0-draft.github.io/aws-credentials/",
-    "language": "TypeScript",
-    "topics": [
-      "assume-role",
-      "aws",
-      "aws-credentials",
-      "aws-sts",
-      "iam",
-      "oidc",
-      "saml",
-      "sigv4",
-      "sigv4a",
-      "sts",
-      "visualization",
-      "webcrypto"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T21:35:42Z",
-    "pushedAt": "2026-12-23T19:01:39Z"
-  },
-  {
-    "name": "aws-connectivity",
-    "description": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
-    "url": "https://github.com/0-draft/aws-connectivity",
-    "homepage": "https://0-draft.github.io/aws-connectivity/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "aws-networking",
-      "cloud-wan",
-      "direct-connect",
-      "hybrid-cloud",
-      "interactive-explainer",
-      "network-diagram",
-      "privatelink",
-      "site-to-site-vpn",
-      "transit-gateway"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-09T18:41:00Z",
-    "pushedAt": "2026-12-23T19:01:34Z"
-  },
-  {
-    "name": "aws-s3",
-    "description": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-    "url": "https://github.com/0-draft/aws-s3",
-    "homepage": "https://0-draft.github.io/aws-s3/",
-    "language": "TypeScript",
-    "topics": [
-      "aws",
-      "cloud",
-      "documentation",
-      "object-storage",
-      "s3"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-02T16:26:35Z",
-    "pushedAt": "2026-12-23T18:50:18Z"
-  },
-  {
-    "name": "ransomware-via-vpn",
-    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-    "url": "https://github.com/0-draft/ransomware-via-vpn",
-    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "data-visualization",
-      "edge-devices",
-      "explorable-explanation",
-      "incident-response",
-      "japan",
-      "known-exploited-vulnerabilities",
-      "ransomware",
-      "vpn"
-    ],
-    "stars": 0,
-    "createdAt": "2026-10-25T13:39:46Z",
-    "pushedAt": "2026-12-23T18:50:12Z"
-  },
-  {
-    "name": "aws-notes",
-    "description": "Private field notes for AWS networking, compute, and cost decisions",
-    "url": "https://github.com/0-draft/aws-notes",
-    "homepage": "https://0-draft.github.io/aws-notes/",
-    "language": "HTML",
-    "topics": [],
-    "stars": 0,
-    "createdAt": "2026-12-19T07:08:44Z",
-    "pushedAt": "2026-12-23T18:44:19Z"
-  },
-  {
     "name": "ai-timeline",
     "description": "AI products, usage, security and agent auth, recorded week by week with sources",
     "url": "https://github.com/0-draft/ai-timeline",
@@ -129,76 +16,95 @@
     ],
     "stars": 1,
     "createdAt": "2026-12-05T10:42:03Z",
-    "pushedAt": "2026-12-23T18:44:04Z"
+    "pushedAt": "2026-12-26T16:26:33Z"
   },
   {
-    "name": "i-ate-out",
-    "description": "Places in Tokyo to eat at on your own, with a score out of ten for each one I try.",
-    "url": "https://github.com/0-draft/i-ate-out",
-    "homepage": "https://0-draft.github.io/i-ate-out/",
+    "name": "aws-notes",
+    "description": "AWS notes and four interactive guides: credentials, connectivity, S3 and the bill. Organized around decisions and who is responsible for what. English and Japanese.",
+    "url": "https://github.com/0-draft/aws-notes",
+    "homepage": "https://0-draft.github.io/aws-notes/",
     "language": "JavaScript",
     "topics": [
-      "github-pages",
-      "leaflet",
-      "openstreetmap",
-      "ratings",
-      "restaurants",
-      "solo-dining",
-      "static-site",
-      "tokyo",
-      "vanilla-js"
+      "architecture",
+      "aws",
+      "aws-networking",
+      "aws-pricing",
+      "cost-model",
+      "direct-connect",
+      "dynamodb",
+      "ecs",
+      "iam",
+      "interactive",
+      "notes",
+      "s3",
+      "sts",
+      "vpc"
     ],
     "stars": 0,
-    "createdAt": "2026-09-15T16:43:09Z",
-    "pushedAt": "2026-12-23T18:42:34Z"
+    "createdAt": "2026-12-19T07:08:44Z",
+    "pushedAt": "2026-12-26T16:16:13Z"
   },
   {
-    "name": "aws-deepdive",
-    "description": "An index of AWS announcements, blog posts, security bulletins and releases from the first half of 2026, by week and by service.",
-    "url": "https://github.com/0-draft/aws-deepdive",
-    "homepage": "https://0-draft.github.io/aws-deepdive/",
+    "name": "claude-code-retro",
+    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
+    "url": "https://github.com/0-draft/claude-code-retro",
+    "homepage": null,
+    "language": "JavaScript",
+    "topics": [
+      "analytics",
+      "claude",
+      "claude-code",
+      "claude-code-plugin",
+      "developer-productivity",
+      "retrospective"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-01T16:54:14Z",
+    "pushedAt": "2026-12-26T15:53:53Z"
+  },
+  {
+    "name": "dev.to",
+    "description": "Dev.to Articles Management",
+    "url": "https://github.com/0-draft/dev.to",
+    "homepage": "https://dev.to/kanywst",
+    "language": "D2",
+    "topics": [
+      "automation",
+      "blog",
+      "cloud-native",
+      "dev-to",
+      "github-actions",
+      "markdown",
+      "security",
+      "supply-chain-security",
+      "technical-writing",
+      "zero-trust"
+    ],
+    "stars": 1,
+    "createdAt": "2026-01-08T10:38:03Z",
+    "pushedAt": "2026-12-26T15:47:16Z"
+  },
+  {
+    "name": "identity-deep-dive",
+    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
+    "url": "https://github.com/0-draft/identity-deep-dive",
+    "homepage": "https://0-draft.github.io/identity-deep-dive/",
     "language": "Python",
     "topics": [
-      "astro",
-      "aws",
-      "aws-iam",
-      "aws-security",
-      "cloud-trends",
       "deep-dive",
-      "github-actions",
-      "iam-roles-anywhere",
-      "rss-aggregator",
-      "spiffe",
-      "weekly-digest",
+      "digital-credentials",
+      "identity",
+      "ietf",
+      "oauth2",
+      "openid",
+      "security",
+      "standards-monitoring",
+      "wimse",
       "workload-identity"
     ],
     "stars": 0,
-    "createdAt": "2026-05-17T11:20:36Z",
-    "pushedAt": "2026-12-23T18:39:18Z"
-  },
-  {
-    "name": "chainscope",
-    "description": "How a software package gets tampered with on the way to you: six points, each with a real attack.",
-    "url": "https://github.com/0-draft/chainscope",
-    "homepage": "https://0-draft.github.io/chainscope/",
-    "language": "Astro",
-    "topics": [
-      "astro",
-      "cybersecurity",
-      "devsecops",
-      "educational",
-      "presentation",
-      "sbom",
-      "security",
-      "sigstore",
-      "slsa",
-      "software-supply-chain",
-      "supply-chain-security",
-      "visualization"
-    ],
-    "stars": 0,
-    "createdAt": "2026-04-29T08:02:49Z",
-    "pushedAt": "2026-12-23T18:37:48Z"
+    "createdAt": "2026-04-25T04:30:53Z",
+    "pushedAt": "2026-12-26T15:33:48Z"
   },
   {
     "name": "ai-methods.sh",
@@ -224,18 +130,54 @@
     ],
     "stars": 0,
     "createdAt": "2026-12-14T13:31:35Z",
-    "pushedAt": "2026-12-23T18:35:20Z"
+    "pushedAt": "2026-12-26T15:28:24Z"
   },
   {
-    "name": "draw-without-gemini",
-    "description": "Making logos and illustrations after cancelling Gemini: free tiers, APIs, local models and two small scripts (EN/JA)",
-    "url": "https://github.com/0-draft/draw-without-gemini",
-    "homepage": null,
-    "language": "Python",
-    "topics": [],
+    "name": "ransomware-via-vpn",
+    "description": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+    "url": "https://github.com/0-draft/ransomware-via-vpn",
+    "homepage": "https://0-draft.github.io/ransomware-via-vpn/",
+    "language": "Astro",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "data-visualization",
+      "edge-devices",
+      "explorable-explanation",
+      "incident-response",
+      "japan",
+      "known-exploited-vulnerabilities",
+      "ransomware",
+      "vpn"
+    ],
     "stars": 0,
-    "createdAt": "2026-12-23T16:55:02Z",
-    "pushedAt": "2026-12-23T17:21:17Z"
+    "createdAt": "2026-10-25T13:39:46Z",
+    "pushedAt": "2026-12-25T20:13:36Z"
+  },
+  {
+    "name": "engineering-comics",
+    "description": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
+    "url": "https://github.com/0-draft/engineering-comics",
+    "homepage": "https://0-draft.github.io/engineering-comics/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "comics",
+      "creative-commons",
+      "github-pages",
+      "i18n",
+      "image-processing",
+      "japanese",
+      "playwright",
+      "programming-humor",
+      "software-engineering",
+      "translation",
+      "webcomics",
+      "xkcd"
+    ],
+    "stars": 0,
+    "createdAt": "2026-11-14T19:19:02Z",
+    "pushedAt": "2026-12-25T20:13:36Z"
   },
   {
     "name": "authz-side-by-side",
@@ -263,7 +205,110 @@
     ],
     "stars": 1,
     "createdAt": "2026-09-12T05:34:04Z",
-    "pushedAt": "2026-12-23T16:57:52Z"
+    "pushedAt": "2026-12-25T20:13:34Z"
+  },
+  {
+    "name": "muscle",
+    "description": "Notes on building muscle, with every claim graded by the strength of its evidence, and a training log.",
+    "url": "https://github.com/0-draft/muscle",
+    "homepage": "https://0-draft.github.io/muscle/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "evidence-based",
+      "hypertrophy",
+      "strength-training",
+      "training-log"
+    ],
+    "stars": 0,
+    "createdAt": "2026-09-23T13:00:49Z",
+    "pushedAt": "2026-12-23T19:31:43Z"
+  },
+  {
+    "name": "i-ate-out",
+    "description": "Places in Tokyo to eat at on your own, with a score out of ten for each one I try.",
+    "url": "https://github.com/0-draft/i-ate-out",
+    "homepage": "https://0-draft.github.io/i-ate-out/",
+    "language": "JavaScript",
+    "topics": [
+      "github-pages",
+      "leaflet",
+      "openstreetmap",
+      "ratings",
+      "restaurants",
+      "solo-dining",
+      "static-site",
+      "tokyo",
+      "vanilla-js"
+    ],
+    "stars": 0,
+    "createdAt": "2026-09-15T16:43:09Z",
+    "pushedAt": "2026-12-23T19:31:22Z"
+  },
+  {
+    "name": "aws-deepdive",
+    "description": "An index of AWS announcements, blog posts, security bulletins and releases from the first half of 2026, by week and by service.",
+    "url": "https://github.com/0-draft/aws-deepdive",
+    "homepage": "https://0-draft.github.io/aws-deepdive/",
+    "language": "Python",
+    "topics": [
+      "astro",
+      "aws",
+      "aws-iam",
+      "aws-security",
+      "cloud-trends",
+      "deep-dive",
+      "github-actions",
+      "iam-roles-anywhere",
+      "rss-aggregator",
+      "spiffe",
+      "weekly-digest",
+      "workload-identity"
+    ],
+    "stars": 0,
+    "createdAt": "2026-05-17T11:20:36Z",
+    "pushedAt": "2026-12-23T19:30:52Z"
+  },
+  {
+    "name": "chainscope",
+    "description": "How a software package gets tampered with on the way to you: six points, each with a real attack.",
+    "url": "https://github.com/0-draft/chainscope",
+    "homepage": "https://0-draft.github.io/chainscope/",
+    "language": "TypeScript",
+    "topics": [
+      "astro",
+      "cybersecurity",
+      "devsecops",
+      "educational",
+      "presentation",
+      "sbom",
+      "security",
+      "sigstore",
+      "slsa",
+      "software-supply-chain",
+      "supply-chain-security",
+      "visualization"
+    ],
+    "stars": 0,
+    "createdAt": "2026-04-29T08:02:49Z",
+    "pushedAt": "2026-12-23T19:29:24Z"
+  },
+  {
+    "name": "draw-without-gemini",
+    "description": "Making logos and illustrations after cancelling Gemini: free tiers, APIs, local models and two small scripts (EN/JA)",
+    "url": "https://github.com/0-draft/draw-without-gemini",
+    "homepage": null,
+    "language": "Python",
+    "topics": [
+      "ai-image-generation",
+      "free-tier",
+      "illustration",
+      "local-models",
+      "logo-design"
+    ],
+    "stars": 0,
+    "createdAt": "2026-12-23T16:55:02Z",
+    "pushedAt": "2026-12-23T17:21:17Z"
   },
   {
     "name": "how-chat-apps-work",
@@ -293,31 +338,6 @@
     "pushedAt": "2026-12-23T16:57:45Z"
   },
   {
-    "name": "engineering-comics",
-    "description": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
-    "url": "https://github.com/0-draft/engineering-comics",
-    "homepage": "https://0-draft.github.io/engineering-comics/",
-    "language": "TypeScript",
-    "topics": [
-      "astro",
-      "comics",
-      "creative-commons",
-      "github-pages",
-      "i18n",
-      "image-processing",
-      "japanese",
-      "playwright",
-      "programming-humor",
-      "software-engineering",
-      "translation",
-      "webcomics",
-      "xkcd"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-14T19:19:02Z",
-    "pushedAt": "2026-12-23T16:48:01Z"
-  },
-  {
     "name": "php2shell-anatomy",
     "description": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
     "url": "https://github.com/0-draft/php2shell-anatomy",
@@ -342,50 +362,6 @@
     "stars": 0,
     "createdAt": "2026-10-21T13:09:42Z",
     "pushedAt": "2026-12-23T16:47:52Z"
-  },
-  {
-    "name": "dev.to",
-    "description": "Dev.to Articles Management",
-    "url": "https://github.com/0-draft/dev.to",
-    "homepage": "https://dev.to/kanywst",
-    "language": "D2",
-    "topics": [
-      "automation",
-      "blog",
-      "cloud-native",
-      "dev-to",
-      "github-actions",
-      "markdown",
-      "security",
-      "supply-chain-security",
-      "technical-writing",
-      "zero-trust"
-    ],
-    "stars": 1,
-    "createdAt": "2026-01-08T10:38:03Z",
-    "pushedAt": "2026-12-23T16:35:32Z"
-  },
-  {
-    "name": "identity-deep-dive",
-    "description": "Collect, score, and surface deep-dive candidates across OAuth WG, WIMSE, and OpenID Foundation specs",
-    "url": "https://github.com/0-draft/identity-deep-dive",
-    "homepage": "https://0-draft.github.io/identity-deep-dive/",
-    "language": "Python",
-    "topics": [
-      "deep-dive",
-      "digital-credentials",
-      "identity",
-      "ietf",
-      "oauth2",
-      "openid",
-      "security",
-      "standards-monitoring",
-      "wimse",
-      "workload-identity"
-    ],
-    "stars": 0,
-    "createdAt": "2026-04-25T04:30:53Z",
-    "pushedAt": "2026-12-23T16:21:20Z"
   },
   {
     "name": "why-hackers-dont-get-caught",
@@ -440,24 +416,6 @@
     "stars": 0,
     "createdAt": "2026-11-12T14:41:36Z",
     "pushedAt": "2026-12-21T15:19:53Z"
-  },
-  {
-    "name": "claude-code-retro",
-    "description": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-    "url": "https://github.com/0-draft/claude-code-retro",
-    "homepage": null,
-    "language": "JavaScript",
-    "topics": [
-      "analytics",
-      "claude",
-      "claude-code",
-      "claude-code-plugin",
-      "developer-productivity",
-      "retrospective"
-    ],
-    "stars": 0,
-    "createdAt": "2026-11-01T16:54:14Z",
-    "pushedAt": "2026-12-21T14:56:21Z"
   },
   {
     "name": "hypebreak",
