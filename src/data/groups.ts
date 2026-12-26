@@ -12,7 +12,7 @@ export const groups: Group[] = [
     id: "aws",
     title: "AWS, drawn",
     blurb: "Interactive maps of how AWS actually works, from credentials to cables. English and Japanese.",
-    repos: ["aws-credentials", "aws-connectivity", "aws-s3", "aws-deepdive", "aws-notes"],
+    repos: ["aws-notes", "aws-deepdive"],
   },
   {
     id: "security",
@@ -83,9 +83,6 @@ export const fallback: Omit<Group, "repos"> = {
 
 // What each project is, shown in the index. Anything not listed is a "Site" if it has one, else a "Repo".
 export const kinds: Record<string, string> = {
-  "aws-credentials": "Explainer",
-  "aws-connectivity": "Explainer",
-  "aws-s3": "Atlas",
   "authz-side-by-side": "Explainer",
   "identity-deep-dive": "Tracker",
   "ransomware-via-vpn": "Report",
@@ -94,7 +91,7 @@ export const kinds: Record<string, string> = {
   "zanzibar-paper": "Translation",
   chainscope: "Explainer",
   "aws-deepdive": "Reports",
-  "aws-notes": "Notes",
+  "aws-notes": "Atlas",
   "ai-methods.sh": "Guide",
   "ai-timeline": "Tracker",
   "draw-without-gemini": "Guide",

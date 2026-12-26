@@ -9,7 +9,7 @@ const SKIP = new Set([".github", `${ORG}.github.io`]);
 const DEVTO_USER = "kanywst";
 // A repo that was merged into another or retired says so in its description and leaves the index,
 // even when its old Pages site is still up to redirect.
-const RETIRED = /^\[(Retired|Merged into [^\]]+)\]/;
+const RETIRED = /^\[(Retired|Merged into [^\]]+)\]|^\[Archived\] Merged into /;
 // Archiving a repo leaves its Pages site running, so a finished project with a site stays listed.
 const listed = (r: any) => !r.archived || (r.has_pages && https(r.homepage, `${ORG}.github.io`) !== null);
 const data = (file: string) => new URL(`../src/data/${file}`, import.meta.url);

@@ -1,5 +1,31 @@
 [
   {
+    "title": "I Looked Up Where Six Web Design Rules Come From",
+    "url": "https://dev.to/kanywst/i-looked-up-where-six-web-design-rules-come-from-19p2",
+    "publishedAt": "2026-12-25T19:57:59Z",
+    "reactions": 1,
+    "tags": [
+      "showdev",
+      "webdev",
+      "design",
+      "ai"
+    ],
+    "readingMinutes": 2
+  },
+  {
+    "title": "Where 267 Japanese Founders Worked Before",
+    "url": "https://dev.to/kanywst/where-267-japanese-founders-worked-before-9e9",
+    "publishedAt": "2026-12-23T16:35:24Z",
+    "reactions": 0,
+    "tags": [
+      "showdev",
+      "startup",
+      "dataset",
+      "astro"
+    ],
+    "readingMinutes": 2
+  },
+  {
     "title": "Spotify Was a Misheard Word: 161 Tech Name Origins, Each With Its Sources",
     "url": "https://dev.to/kanywst/spotify-was-a-misheard-word-161-tech-name-origins-each-with-its-sources-3amk",
     "publishedAt": "2026-12-17T16:17:02Z",
@@ -76,31 +102,5 @@
       "security"
     ],
     "readingMinutes": 6
-  },
-  {
-    "title": "agentroi: are your AI coding subscriptions paying off?",
-    "url": "https://dev.to/kanywst/agentroi-are-your-ai-coding-subscriptions-paying-off-55k2",
-    "publishedAt": "2026-12-05T11:44:31Z",
-    "reactions": 0,
-    "tags": [
-      "showdev",
-      "ai",
-      "go",
-      "cli"
-    ],
-    "readingMinutes": 4
-  },
-  {
-    "title": "Introducing Dyokto: nine authorization projects in one org, and what the move broke",
-    "url": "https://dev.to/kanywst/introducing-dyokto-nine-authorization-projects-in-one-org-and-what-the-move-broke-5713",
-    "publishedAt": "2026-12-03T11:37:39Z",
-    "reactions": 0,
-    "tags": [
-      "opensource",
-      "security",
-      "authorization",
-      "github"
-    ],
-    "readingMinutes": 5
   }
 ]
