@@ -2,26 +2,18 @@
 
 <img alt="The 0-draft seal, typeset from the names of its projects" src="public/og.jpg">
 
-Everything public in the [0-draft](https://github.com/0-draft) org, on one page: <https://0-draft.github.io/>.
+The [0-draft](https://github.com/0-draft) home page. It lists every public project in the org, with a screenshot and a preview: <https://0-draft.github.io/>.
 
-The seal at the top is typeset from the names of the projects below; run the pointer or a finger through it and it redrafts itself. Each project is one row, its name set large; point at it and its screenshot comes along, press Preview and the site opens in a frame over the page. Without JavaScript the plain seal and every project are still there.
+A daily job syncs the org's public repos and the latest dev.to articles, then deploys. Forks, archived repos without a Pages site, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out. If a source fails, the page keeps the previous data.
 
-## How it works
+## Adding a repo
 
-- `scripts/sync.ts` pulls the org's public repos (forks, archived repos without a Pages site, and repos whose description starts with `[Retired]` or `[Merged into ...]` are left out) and the latest dev.to articles into `src/data/`. A source that fails keeps its previous file.
-- `src/data/groups.ts` decides which section a repo is in and what kind of thing it is. A new repo that isn't filed there shows up in a "New" section on the next build.
-- `src/lib/projects.ts` turns the groups into sections. `src/scripts/glyphs.ts` typesets the seal on a canvas. `src/scripts/site.ts` adds the Preview dialog, the screenshot that follows the pointer, and the redrafting names. Neither has dependencies.
-- `src/assets/shots/` holds a screenshot per project, named after the repo. `scripts/shoot.ts` takes the missing ones; `--all` retakes every one.
-
-## CI
-
-- `ci.yml` runs on every pull request: Biome, actionlint, `astro check`, Vitest, a build, and Playwright against that build in Chromium, WebKit, a phone and with JavaScript off.
-- `deploy.yml` runs the same CI on freshly synced data on every push to main and once a day, then deploys to Pages.
-- `claude-review.yml` reviews pull requests. It needs a `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`.
-- `shots.yml` takes screenshots for new live sites every Monday and proposes them as a pull request. Run it by hand with "retake all" after the sites change.
-- Dependabot proposes npm and Actions updates every Monday, grouped and held for three days after release.
+1. Add its name to a group in `src/data/groups.ts`, and its kind to `kinds` there. Until then it shows up in a "New" section.
+2. Run `node scripts/shoot.ts` to take its screenshot, `src/assets/shots/<repo>.png`. The Monday workflow `shots.yml` also takes missing ones and opens a pull request. Run it by hand with "retake all" after the sites change.
 
 ## Develop
+
+Requires Node 22.23.4 or newer and pnpm.
 
 ```sh
 pnpm install
@@ -33,9 +25,6 @@ pnpm build
 pnpm e2e       # playwright against dist/
 ```
 
-Astro 7, plain CSS, Node 24 or newer.
+`scripts/sync.ts` writes `src/data/`, `src/lib/projects.ts` turns the groups into sections, and `src/scripts/` holds the seal and the preview dialog.
 
-## Adding a repo
-
-1. Add its name to a group in `src/data/groups.ts`, and its kind to `kinds` there.
-2. Run `node scripts/shoot.ts`, or wait for the weekly shots workflow, to get its screenshot at `src/assets/shots/<repo>.png`.
+`claude-review.yml` needs a `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`.
